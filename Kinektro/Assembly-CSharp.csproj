@@ -71,9 +71,11 @@
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoTimeScrubControl.cs" />
     <Compile Include="Assets\KinectUDP\SkeletonOverlay2D.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoPlayerRenderTexture.cs" />
+    <Compile Include="Assets\Scripts_Code\XRHeadsetRecovery.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Rotator.cs" />
     <Compile Include="Assets\Scripts_Code\BPMDisplayUI.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRKnob.cs" />
+    <Compile Include="Assets\Scripts_Code\KinektroGameScene.cs" />
     <Compile Include="Assets\KinectUDP\PoseData.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BooleanToggleVisualsController.cs" />
     <Compile Include="Assets\Scripts_Code\BotonColorSwap.cs" />
@@ -97,8 +99,10 @@
     <Compile Include="Assets\Scripts_Code\ShelfSocketTrigger.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\CalloutGazeController.cs" />
     <Compile Include="Assets\Scripts_Code\VR_Fader.cs" />
+    <Compile Include="Assets\Scripts_Code\KinektroSession.cs" />
     <Compile Include="Assets\KinectUDP\JointAngleCalculator.cs" />
     <Compile Include="Assets\Scripts_Code\DJControlVisualConfig.cs" />
+    <Compile Include="Assets\Scripts_Code\CanvasXRButton.cs" />
     <Compile Include="Assets\Scripts_Code\DJPipelineChart.cs" />
     <Compile Include="Assets\KinectUDP\MockKinectSource.cs" />
     <Compile Include="Assets\Scripts_Code\VinylData.cs" />
@@ -124,6 +128,7 @@
     <Compile Include="Assets\KinectUDP\TutorialCalibracionJugadorB.cs" />
     <Compile Include="Assets\Scripts_Code\DJ_DeckController.cs" />
     <Compile Include="Assets\KinectUDP\PoseMapperUI.cs" />
+    <Compile Include="Assets\Scripts_Code\DJPracticeTutorial.cs" />
     <Compile Include="Assets\Scripts_Code\VinylDataImporter.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\AnchorVisuals.cs" />
     <Compile Include="Assets\KinectUDP\PoseRecorder.cs" />

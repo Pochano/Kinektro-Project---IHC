@@ -22,6 +22,9 @@ public class KinectUdpReceiver : MonoBehaviour, IJointDataSource
 
     private string handStateLeft = "Unknown";
     private string handStateRight = "Unknown";
+    private float lastJointFrameTime;
+    public int JointFrameVersion { get; private set; }
+    public bool HasRecentJointData => JointFrameVersion != 0 && Time.unscaledTime - lastJointFrameTime <= 0.5f;
 
     void Start()
     {
@@ -79,6 +82,7 @@ public class KinectUdpReceiver : MonoBehaviour, IJointDataSource
     private void ParseMessage(string message)
     {
         string[] joints = message.Split(';');
+        bool hasJoints = false;
 
         foreach (string jointEntry in joints)
         {
@@ -113,6 +117,13 @@ public class KinectUdpReceiver : MonoBehaviour, IJointDataSource
             float z = float.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture);
 
             jointPositions[jointName] = new Vector3(x, y, z);
+            hasJoints = true;
+        }
+
+        if (hasJoints)
+        {
+            JointFrameVersion++;
+            lastJointFrameTime = Time.unscaledTime;
         }
 
         if (jointPositions.ContainsKey("HandRight"))
@@ -155,10 +166,10 @@ public class KinectUdpReceiver : MonoBehaviour, IJointDataSource
         return "Unknown";
     }
 
-    void OnApplicationQuit()
+    void OnDestroy()
     {
         running = false;
-        udpClient.Close();
+        udpClient?.Close();
 
         if (receiveThread != null && receiveThread.IsAlive)
         {

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Pipeline_Prueba1
   m_EditorClassIdentifier: 
   trackName: 
+  referenceChannel: 2
   nodes:
   - targetTime: 7
     targetControl: 3

@@ -329,13 +329,14 @@ public class BasicTutorialManager : MonoBehaviour
         if (Time.time - lastInteractionTime < interactionCooldown) return;
         lastInteractionTime = Time.time;
 
+        ClearLoopSettingsOnly();
         songInstance.setTimelinePosition(0);
-        songInstance.setPaused(true);
+        songInstance.setPaused(false);
 
         if (playButtonObj != null)
         {
             var playBtnScript = playButtonObj.GetComponent<VR_Boton>();
-            if (playBtnScript != null) playBtnScript.ForceUnpress();
+            if (playBtnScript != null) playBtnScript.SetToggleState(true);
         }
 
         if (currentStep == BasicTutorialStep.PlayAndCue)

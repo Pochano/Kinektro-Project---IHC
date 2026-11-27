@@ -48,6 +48,14 @@ public class DJ_Manager : MonoBehaviour
     public LoopState loopStateCh2 = LoopState.Off;
     private int loopStartMsCh2 = -1;
     private int loopEndMsCh2 = -1;
+    private int pipelineReferenceChannel;
+    private bool fixedPipelineClock;
+    private int pipelineLoopOffsetMs;
+
+    private bool IsFixedClockChannel(int channel) => fixedPipelineClock && channel == pipelineReferenceChannel;
+
+    private FMOD.Studio.EventInstance pausedByHeadsetCh1;
+    private FMOD.Studio.EventInstance pausedByHeadsetCh2;
 
     void Start()
     {
@@ -67,10 +75,47 @@ public class DJ_Manager : MonoBehaviour
     {
         if (!isLoopActive || !instance.isValid() || startMs < 0 || endMs <= startMs) return;
 
-        instance.getTimelinePosition(out int currentPos);
-        if (currentPos >= endMs)
+        if (instance.getTimelinePosition(out int currentPos) != FMOD.RESULT.OK || currentPos < endMs)
+            return;
+
+        if (IsFixedClockChannel(channel))
         {
-            instance.setTimelinePosition(startMs);
+            if (instance.getPaused(out bool paused) != FMOD.RESULT.OK || paused) return;
+
+            // Keep the chart moving forward while FMOD repeats the audio range.
+            int seekPosition = startMs + (currentPos - endMs) % (endMs - startMs);
+            if (instance.setTimelinePosition(seekPosition) == FMOD.RESULT.OK)
+            {
+                RuntimeManager.StudioSystem.flushCommands();
+                pipelineLoopOffsetMs += currentPos - seekPosition;
+            }
+            return;
+        }
+
+        instance.setTimelinePosition(startMs);
+    }
+
+    internal void ApplyTutorialLoopStep(TutorialLoopStep step, float markerTime)
+    {
+        if (!IsFixedClockChannel(1)) return;
+
+        int markerMs = Mathf.RoundToInt(markerTime * 1000f) - pipelineLoopOffsetMs;
+        switch (step)
+        {
+            case TutorialLoopStep.In:
+                loopStartMsCh1 = markerMs;
+                loopStateCh1 = LoopState.RecordingIn;
+                break;
+            case TutorialLoopStep.Out:
+                if (loopStateCh1 == LoopState.RecordingIn && markerMs > loopStartMsCh1)
+                {
+                    loopEndMsCh1 = markerMs;
+                    loopStateCh1 = LoopState.Active;
+                }
+                break;
+            case TutorialLoopStep.Exit:
+                ClearLoop(1);
+                break;
         }
     }
 
@@ -78,6 +123,8 @@ public class DJ_Manager : MonoBehaviour
 
     public LoopState HandleLoopButton(int channel)
     {
+        if (IsFixedClockChannel(channel)) return LoopState.Off;
+
         FMOD.Studio.EventInstance instance = (channel == 1) ? songInstanceCh1 : songInstanceCh2;
         if (!instance.isValid()) return LoopState.Off;
 
@@ -149,7 +196,13 @@ public class DJ_Manager : MonoBehaviour
     {
         if (fuserBeatbarUI == null) return;
 
-        if (deckChannel1 != null && deckChannel1.currentVinyl != null && songInstanceCh1.isValid())
+        if (pipelineReferenceChannel != 0)
+        {
+            FMOD.Studio.EventInstance reference = GetSongInstance(pipelineReferenceChannel);
+            fuserBeatbarUI.LinkFMODInstance(reference);
+            fuserBeatbarUI.SetPlayingState(reference.isValid());
+        }
+        else if (deckChannel1 != null && deckChannel1.currentVinyl != null && songInstanceCh1.isValid())
         {
             fuserBeatbarUI.LinkFMODInstance(songInstanceCh1);
             fuserBeatbarUI.SetPlayingState(true);
@@ -188,6 +241,8 @@ public class DJ_Manager : MonoBehaviour
 
     private void SeekTimeline(int channel, int deltaMs)
     {
+        if (IsFixedClockChannel(channel)) return;
+
         FMOD.Studio.EventInstance instance = (channel == 1) ? songInstanceCh1 : songInstanceCh2;
         if (!instance.isValid()) return;
 
@@ -214,6 +269,8 @@ public class DJ_Manager : MonoBehaviour
 
     public void SetPitch(int channel, float faderNormalizedValue)
     {
+        if (IsFixedClockChannel(channel)) return;
+
         float speedMultiplier = Mathf.Lerp(0.5f, 1.5f, Mathf.Clamp01(faderNormalizedValue));
 
         if (channel == 1)
@@ -239,14 +296,75 @@ public class DJ_Manager : MonoBehaviour
 
     // --- REPRODUCCIÓN MULTI-CANAL ---
 
+    private FMOD.Studio.EventInstance GetSongInstance(int channel) =>
+        channel == 1 ? songInstanceCh1 : songInstanceCh2;
+
+    public bool TryStartPipelineReference(int channel, out FMOD.Studio.EventInstance reference,
+        EventReference track = default, bool fixedClock = false)
+    {
+        reference = default;
+        if (channel != 1 && channel != 2) return false;
+
+        TurntableDeck deck = channel == 1 ? deckChannel1 : deckChannel2;
+        int songIndex = channel == 1 ? currentSongIndexCh1 : currentSongIndexCh2;
+        DJ_DeckController controller = deck != null ? deck.deckController : null;
+        if (songIndex < 0 && controller != null)
+            songIndex = controller.currentSongIndex >= 0 ? controller.currentSongIndex : controller.defaultSongIndex;
+        if (songIndex < 0) songIndex = 0;
+        if (!track.IsNull)
+        {
+            songIndex = songEvents != null
+                ? System.Array.FindIndex(songEvents, entry => entry.Guid.Equals(track.Guid))
+                : -1;
+            if (songIndex < 0) return false;
+        }
+
+        if (fixedClock) SetPitch(channel, 0.5f);
+        pipelineReferenceChannel = channel;
+        PlaySong(channel, songIndex, restart: true);
+        reference = GetSongInstance(channel);
+        if (reference.isValid())
+        {
+            fixedPipelineClock = fixedClock;
+            if (controller != null) controller.NotifyPipelinePlaybackStarted();
+            return true;
+        }
+
+        EndPipelineReference();
+        return false;
+    }
+
+    public bool IsPipelineReference(FMOD.Studio.EventInstance instance) =>
+        pipelineReferenceChannel != 0 && GetSongInstance(pipelineReferenceChannel).handle == instance.handle;
+
+    internal bool TryGetPipelinePositionMs(FMOD.Studio.EventInstance instance, out int positionMs)
+    {
+        if (instance.getTimelinePosition(out positionMs) != FMOD.RESULT.OK) return false;
+        positionMs += pipelineLoopOffsetMs;
+        return true;
+    }
+
+    public void EndPipelineReference()
+    {
+        fixedPipelineClock = false;
+        pipelineLoopOffsetMs = 0;
+        pipelineReferenceChannel = 0;
+        UpdateMasterBeatbar();
+    }
+
     public void PlaySong(int channel, int songIndex)
+    {
+        if (!IsFixedClockChannel(channel)) PlaySong(channel, songIndex, restart: false);
+    }
+
+    private void PlaySong(int channel, int songIndex, bool restart)
     {
         if (songEvents == null || songIndex < 0 || songIndex >= songEvents.Length || songEvents[songIndex].IsNull)
             return;
 
         if (channel == 1)
         {
-            if (currentSongIndexCh1 == songIndex && songInstanceCh1.isValid())
+            if (!restart && currentSongIndexCh1 == songIndex && songInstanceCh1.isValid())
             {
                 TogglePlayPause(1);
                 return;
@@ -269,7 +387,7 @@ public class DJ_Manager : MonoBehaviour
         }
         else if (channel == 2)
         {
-            if (currentSongIndexCh2 == songIndex && songInstanceCh2.isValid())
+            if (!restart && currentSongIndexCh2 == songIndex && songInstanceCh2.isValid())
             {
                 TogglePlayPause(2);
                 return;
@@ -288,6 +406,8 @@ public class DJ_Manager : MonoBehaviour
 
     public void TogglePlayPause(int channel)
     {
+        if (IsFixedClockChannel(channel)) return;
+
         FMOD.Studio.EventInstance instance = (channel == 1) ? songInstanceCh1 : songInstanceCh2;
 
         if (!instance.isValid() && channel == 1)
@@ -303,8 +423,52 @@ public class DJ_Manager : MonoBehaviour
         }
     }
 
+    public bool RestartSongFromCue(int channel, int fallbackSongIndex)
+    {
+        if (channel != 1 && channel != 2) return false;
+
+        FMOD.Studio.EventInstance instance = GetSongInstance(channel);
+        if (!instance.isValid())
+        {
+            PlaySong(channel, fallbackSongIndex, restart: true);
+            instance = GetSongInstance(channel);
+        }
+
+        if (!instance.isValid() || instance.getPlaybackState(out var state) != FMOD.RESULT.OK)
+            return false;
+
+        if ((state == FMOD.Studio.PLAYBACK_STATE.STOPPED ||
+             state == FMOD.Studio.PLAYBACK_STATE.STOPPING) && instance.start() != FMOD.RESULT.OK)
+            return false;
+
+        if (instance.setTimelinePosition(0) != FMOD.RESULT.OK ||
+            instance.setPaused(false) != FMOD.RESULT.OK)
+            return false;
+
+        ClearLoop(channel);
+        if (channel == pipelineReferenceChannel) pipelineLoopOffsetMs = 0;
+        RuntimeManager.StudioSystem.flushCommands();
+        return true;
+    }
+
+    private void ClearLoop(int channel)
+    {
+        if (channel == 1)
+        {
+            loopStateCh1 = LoopState.Off;
+            loopStartMsCh1 = loopEndMsCh1 = -1;
+        }
+        else if (channel == 2)
+        {
+            loopStateCh2 = LoopState.Off;
+            loopStartMsCh2 = loopEndMsCh2 = -1;
+        }
+    }
+
     public void StopSong(int channel)
     {
+        if (IsFixedClockChannel(channel)) return;
+
         FMOD.Studio.EventInstance instance = (channel == 1) ? songInstanceCh1 : songInstanceCh2;
 
         if (instance.isValid())
@@ -317,16 +481,37 @@ public class DJ_Manager : MonoBehaviour
         {
             currentSongIndexCh1 = -1;
             songInstanceCh1 = default;
-            loopStateCh1 = LoopState.Off;
         }
         else if (channel == 2)
         {
             currentSongIndexCh2 = -1;
             songInstanceCh2 = default;
-            loopStateCh2 = LoopState.Off;
         }
 
+        ClearLoop(channel);
         UpdateMasterBeatbar();
+    }
+
+    internal void SetHeadsetPaused(bool paused)
+    {
+        SetHeadsetPauseOnDeck(songInstanceCh1, paused, ref pausedByHeadsetCh1);
+        SetHeadsetPauseOnDeck(songInstanceCh2, paused, ref pausedByHeadsetCh2);
+    }
+
+    private static void SetHeadsetPauseOnDeck(FMOD.Studio.EventInstance current, bool pause,
+        ref FMOD.Studio.EventInstance pausedByHeadset)
+    {
+        if (pause)
+        {
+            if (current.isValid() && current.getPaused(out bool wasPaused) == FMOD.RESULT.OK &&
+                !wasPaused && current.setPaused(true) == FMOD.RESULT.OK)
+                pausedByHeadset = current;
+        }
+        else
+        {
+            if (pausedByHeadset.handle == current.handle && current.isValid()) current.setPaused(false);
+            pausedByHeadset = default;
+        }
     }
 
     // --- CONTROLES DE VOLUMEN Y CROSSFADER ---
@@ -426,6 +611,7 @@ public class DJ_Manager : MonoBehaviour
 
     private void OnDestroy()
     {
+        fixedPipelineClock = false;
         StopSong(1);
         StopSong(2);
     }

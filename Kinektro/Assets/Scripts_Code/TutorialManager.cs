@@ -45,6 +45,12 @@ public class TutorialManager : MonoBehaviour
 
     private void Start()
     {
+        if (DJPracticeTutorial.IsActive)
+        {
+            if (tutorialCanvas != null) tutorialCanvas.SetActive(false);
+            Instance = null;
+            return;
+        }
         if (nextButton != null)
         {
             // Evento UI Tradicional / Clic

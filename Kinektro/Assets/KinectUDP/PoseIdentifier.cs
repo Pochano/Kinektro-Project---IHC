@@ -31,6 +31,9 @@ public class PoseIdentifier : MonoBehaviour
     // pedido por el pipeline) puedan consultar "que pose esta reconociendo ahora mismo
     // el jugador" sin tener que suscribirse a los UnityEvents.
     public string PoseActualReconocida => ultimaPoseReconocida;
+    public int SampleVersion { get; private set; }
+    public bool HasTrackedPoseSample { get; private set; }
+    private int lastJointFrameVersion;
 
     void Start()
     {
@@ -43,7 +46,7 @@ public class PoseIdentifier : MonoBehaviour
 
     void Update()
     {
-        temporizador += Time.deltaTime;
+        temporizador += Time.unscaledDeltaTime;
         if (temporizador < intervaloSegundos) return;
         temporizador = 0f;
 
@@ -54,29 +57,43 @@ public class PoseIdentifier : MonoBehaviour
     {
         if (dataSource == null || libreria == null || libreria.poses.Count == 0) return;
 
+        if (dataSource is KinectUdpReceiver receiver)
+        {
+            if (!receiver.HasRecentJointData)
+            {
+                HasTrackedPoseSample = false;
+                SetRecognizedPose(null);
+                return;
+            }
+
+            if (lastJointFrameVersion == receiver.JointFrameVersion) return;
+            lastJointFrameVersion = receiver.JointFrameVersion;
+        }
+
+        SampleVersion++;
         var angulosActuales = JointAngleCalculator.CalcularAngulos(dataSource);
-        if (angulosActuales.Count == 0) return;
+        HasTrackedPoseSample = angulosActuales.Count > 0;
+        if (!HasTrackedPoseSample)
+        {
+            SetRecognizedPose(null);
+            return;
+        }
         angulosActuales = CalibracionJugador.Aplicar(angulosActuales);
 
         PoseMatching.EncontrarMasCercanaNormalizada(angulosActuales, libreria, out string mejorNombre, out float menorZScore);
 
-        bool reconocida = mejorNombre != null && menorZScore <= toleranciaDesviaciones;
-        string resultado = reconocida ? mejorNombre : null;
+        SetRecognizedPose(menorZScore <= toleranciaDesviaciones ? mejorNombre : null);
+    }
 
-        if (resultado != ultimaPoseReconocida)
-        {
-            ultimaPoseReconocida = resultado;
-            if (reconocida)
-            {
-                Debug.Log($"[PoseIdentifier] Pose reconocida: {resultado} ({menorZScore:F2} desvios estandar)");
-                onPoseReconocida.Invoke(resultado);
-            }
-            else
-            {
-                Debug.Log($"[PoseIdentifier] Ninguna pose reconocida (mejor candidata: {mejorNombre}, {menorZScore:F2} desvios estandar)");
-                onNingunaPoseReconocida.Invoke();
-            }
-        }
+    private void SetRecognizedPose(string pose)
+    {
+        if (pose == ultimaPoseReconocida) return;
+
+        ultimaPoseReconocida = pose;
+        if (pose != null)
+            onPoseReconocida?.Invoke(pose);
+        else
+            onNingunaPoseReconocida?.Invoke();
     }
 
     // Por si se grabaron poses nuevas con PoseRecorder durante la misma sesion de Play.
