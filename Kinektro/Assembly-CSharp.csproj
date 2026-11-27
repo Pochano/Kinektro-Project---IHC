@@ -121,6 +121,7 @@
     <Compile Include="Assets\Scripts_Code\PipelineLaneNoteUI.cs" />
     <Compile Include="Assets\Scripts_Code\FuserBeatbarUI.cs" />
     <Compile Include="Assets\Scripts_Code\FXIntensityMeter.cs" />
+    <Compile Include="Assets\KinectUDP\TutorialCalibracionJugadorB.cs" />
     <Compile Include="Assets\Scripts_Code\DJ_DeckController.cs" />
     <Compile Include="Assets\KinectUDP\PoseMapperUI.cs" />
     <Compile Include="Assets\Scripts_Code\VinylDataImporter.cs" />

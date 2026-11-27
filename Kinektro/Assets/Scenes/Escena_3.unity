@@ -12900,7 +12900,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1278285104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14056,14 +14056,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   listenPort: 6006
-  remoteIP: 192.168.100.11
+  remoteIP: 10.117.213.133
   remotePort: 6005
   redundantSends: 3
   requireWindowOpenForVoiceSelection: 0
   poseIdentifier: {fileID: 0}
+  segundosParaHacerGesto: 2
+  mapeoControlAPose:
+  - control: 1
+    nombrePose: BrazosArriba
+  - control: 4
+    nombrePose: DerechaArriba
+  - control: 7
+    nombrePose: IzquierdaArriba
+  - control: 3
+    nombrePose: neutro
+  - control: 5
+    nombrePose: RodillaDerechaArriba
+  - control: 6
+    nombrePose: RodillaIzquierdaArriba
+  - control: 8
+    nombrePose: BrazosArribaDerecha
+  - control: 9
+    nombrePose: BrazosArribaIzquierda
+  - control: 2
+    nombrePose: BrazoRodillaDerecha
+  - control: 10
+    nombrePose: BrazoRodillaIzquierda
+  - control: 11
+    nombrePose: BrazosArriba
+  - control: 12
+    nombrePose: DerechaArriba
+  - control: 13
+    nombrePose: IzquierdaArriba
+  - control: 14
+    nombrePose: neutro
+  - control: 15
+    nombrePose: RodillaDerechaArriba
+  - control: 16
+    nombrePose: RodillaIzquierdaArriba
+  - control: 17
+    nombrePose: BrazosArribaDerecha
+  - control: 18
+    nombrePose: BrazosArribaIzquierda
+  - control: 19
+    nombrePose: BrazoRodillaDerecha
+  - control: 20
+    nombrePose: BrazoRodillaIzquierda
+  - control: 21
+    nombrePose: BrazosArriba
+  - control: 22
+    nombrePose: DerechaArriba
+  - control: 23
+    nombrePose: IzquierdaArriba
+  permitirBaileLibre: 1
+  segundosPorPoseBaileLibre: 2.5
+  posesBaileLibre: []
   permitirModoPrueba: 1
   teclaSimularPipeline: 30
-
+  cantidadGestosSimulados: 10
+  pausaEntreGestosSimulados: 3
 --- !u!4 &1387308043
 Transform:
   m_ObjectHideFlags: 0
@@ -14648,6 +14700,56 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0.5}
+--- !u!1 &1453734076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453734078}
+  - component: {fileID: 1453734077}
+  m_Layer: 0
+  m_Name: TutorialJugadorB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1453734077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453734076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef9013c782f8ea74ea4df0e07df2c772, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sourceProvider: {fileID: 2107610387}
+  segundosDePreparacion: 3
+  ventanaCapturaSegundos: 0.5
+  segundosDeConfirmacion: 0.8
+  nombrePoseCalibNeutral: neutro
+  nombrePoseCalibExtrema: BrazosArriba
+--- !u!4 &1453734078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453734076}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.54439324, y: 0.5216768, z: -0.0025864188}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1470657524
 GameObject:
   m_ObjectHideFlags: 0
@@ -29199,3 +29301,4 @@ SceneRoots:
   - {fileID: 1491314046}
   - {fileID: 869037318}
   - {fileID: 1387308043}
+  - {fileID: 1453734078}

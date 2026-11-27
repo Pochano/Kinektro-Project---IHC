@@ -49,6 +49,7 @@ public class PoseMapperUI : MonoBehaviour
     private Button botonEliminar;
     private Button botonAgregarVariante;
     private Button botonCalibrar;
+    private Button botonVolverMenu;
     private Dropdown comboPoses;
     private SkeletonOverlay2D esqueleto;
 
@@ -59,6 +60,13 @@ public class PoseMapperUI : MonoBehaviour
     public void OcultarMapeo()
     {
         if (canvasMapeoGO != null) canvasMapeoGO.SetActive(false);
+    }
+
+    // Para que TutorialCalibracionJugadorB pueda abrir esta pantalla desde su menu
+    // inicial (boton "CAPTURAR POSES"), sin depender de la tecla M.
+    public void MostrarMapeo()
+    {
+        if (canvasMapeoGO != null) canvasMapeoGO.SetActive(true);
     }
 
     private PoseLibraryData libreria;
@@ -354,6 +362,25 @@ public class PoseMapperUI : MonoBehaviour
     // "neutro" y "BrazosArriba") y con esos dos puntos ajusta sus lecturas en vivo para
     // que se parezcan mas a las plantillas ya grabadas - sin que haga falta que ESTA
     // persona en particular haya grabado sus propias variantes antes de jugar.
+    // Vuelve al menu inicial del Jugador B (TutorialCalibracionJugadorB), para que el
+    // desarrollador pueda salir de la pantalla de captura/edicion de poses sin tener
+    // que reiniciar la escena. Esconde esta pantalla y le pide a esa otra que se
+    // vuelva a mostrar (su propio menu "JUGADOR B").
+    private void OnClickVolverMenu()
+    {
+        OcultarMapeo();
+
+        var tutorial = FindObjectOfType<TutorialCalibracionJugadorB>();
+        if (tutorial != null)
+        {
+            tutorial.VolverAMenu();
+        }
+        else
+        {
+            Debug.LogWarning("[PoseMapperUI] No se encontro TutorialCalibracionJugadorB en la escena para volver al menu.");
+        }
+    }
+
     private void OnClickCalibrar()
     {
         if (grabando)
@@ -482,6 +509,11 @@ public class PoseMapperUI : MonoBehaviour
 
         CrearTexto(canvasRT, "Titulo", "MAPEO DE GESTOS - JUGADOR B", 26, FontStyle.Bold, TextAnchor.MiddleLeft,
             AnclaTopLeft(40, -18, 1200, 36), new Color(0.6f, 0.65f, 0.75f));
+
+        // Para volver al menu "JUGADOR B" (INICIAR TUTORIAL / START / CAPTURAR POSES)
+        // sin tener que reiniciar la escena ni usar la tecla M.
+        botonVolverMenu = CrearBoton(canvasRT, "BotonVolverMenu", "< VOLVER AL MENU", AnclaTopLeft(1660, -18, 220, 36), new Color(0.3f, 0.3f, 0.36f));
+        botonVolverMenu.onClick.AddListener(OnClickVolverMenu);
 
         // --- Banner gigante de estado: pensado para leerse desde lejos mientras uno
         // mismo esta grabando la pose y no puede acercarse al monitor a leer letra chica.

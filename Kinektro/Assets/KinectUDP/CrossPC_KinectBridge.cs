@@ -101,11 +101,35 @@ public class CrossPC_KinectBridge : MonoBehaviour
         new MapeoControlPose { control = DJControlTarget.Crossfader,      nombrePose = "IzquierdaArriba" },
     };
 
+    [Header("Baile libre (Jugador B) entre aciertos")]
+    [Tooltip("Si esta activo, mientras el pipeline esta corriendo y no hay un gesto pedido, el icono sigue animado en loop cambiando de pose cada tantos segundos, para que el Jugador B no se quede parado esperando el proximo acierto - como si estuviera bailando libre al ritmo de la cancion.")]
+    public bool permitirBaileLibre = true;
+    [Tooltip("Cada cuantos segundos cambia de pose el baile libre.")]
+    public float segundosPorPoseBaileLibre = 2.5f;
+    [Tooltip("Poses que se usan para el baile libre, en el orden que se listen. Si se deja vacio, se usan automaticamente todas las poses distintas que ya aparecen en mapeoControlAPose.")]
+    public List<string> posesBaileLibre = new List<string>();
+
     private GameObject canvasPromptGO;
     private Text textoEstado;
     private Text promptPoseText;
     private Text promptResultadoText;
-    private Coroutine promptCoroutineActual;
+
+    // Cola de gestos pedidos por el pipeline: antes, un PIPELINE_HIT nuevo cortaba en
+    // seco (StopCoroutine) lo que estuviera en pantalla, sin mostrar nunca su resultado
+    // si el jugador A encadenaba aciertos mas rapido de lo que le damos tiempo a B para
+    // gesticular (segundosParaHacerGesto + 1s) - eso hacia que la confirmacion de una
+    // pose pareciera "correrse" a la pose siguiente, o directamente no aparecer nunca.
+    // Ahora cada gesto pedido se encola y se procesa en orden: si llega uno nuevo
+    // mientras el anterior sigue en pantalla, le pedimos a ese que se resuelva YA
+    // (evaluando lo que se este reconociendo en ese instante) en vez de descartarlo.
+    private readonly Queue<string> colaDeGestos = new Queue<string>();
+    private Coroutine procesadorDeGestosCoroutine;
+    private bool interrupcionSolicitada = false;
+
+    // Esqueleto en vivo, chico, abajo a la izquierda de la pantalla de juego: para que
+    // el jugador vea en todo momento los movimientos que esta haciendo (no solo cuando
+    // acierta o falla una pose). Usa la misma fuente de datos que PoseIdentifier.
+    private SkeletonOverlay2D esqueletoMini;
 
     // --- Pantalla "a lo Just Dance": icono grande de la pose + fondo animado y colorido ---
     private Image iconoGestoActual;
@@ -114,6 +138,8 @@ public class CrossPC_KinectBridge : MonoBehaviour
     private readonly Dictionary<string, Sprite> cacheSpritesPose = new Dictionary<string, Sprite>();
     private readonly Dictionary<string, Sprite[]> cacheCuadrosPose = new Dictionary<string, Sprite[]>();
     private SpriteLoopAnimator animadorIcono;
+    private Coroutine baileLibreCoroutine;
+    private bool pipelineVentanaAbierta = false;
 
     // Nombre lindo para mostrar en pantalla segun el nombre interno de la pose (el que
     // esta grabado en PoseMapperUI/poses.json). Si una pose nueva no esta en esta lista,
@@ -192,6 +218,20 @@ public class CrossPC_KinectBridge : MonoBehaviour
         {
             Debug.LogWarning("[CrossPC_KinectBridge] No se encontro un PoseIdentifier en la escena al arrancar - el texto de 'Detectando' en pantalla y cualquier prompt de pose van a quedar sin poder reconocer nada hasta que exista uno.");
         }
+
+        // Misma fuente de datos que usa PoseIdentifier (Kinect real o mock), para que el
+        // esqueleto en vivo de la esquina muestre exactamente lo mismo que se esta
+        // evaluando. Si por algun motivo no esta asignado ahi, se busca un
+        // KinectSourceProvider cualquiera en la escena como respaldo.
+        IJointDataSource fuenteEsqueleto = poseIdentifier != null && poseIdentifier.sourceProvider != null
+            ? poseIdentifier.sourceProvider.GetActiveSource()
+            : null;
+        if (fuenteEsqueleto == null)
+        {
+            var proveedorRespaldo = FindObjectOfType<KinectSourceProvider>();
+            if (proveedorRespaldo != null) fuenteEsqueleto = proveedorRespaldo.GetActiveSource();
+        }
+        if (esqueletoMini != null) esqueletoMini.SetDataSource(fuenteEsqueleto);
 
         Debug.Log($"[CrossPC_KinectBridge] Escuchando a la PC del Oculus en el puerto UDP {listenPort}. Enviando a {remoteIP}:{remotePort}.");
     }
@@ -317,7 +357,11 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         if (conectadoPrevio && !conectadoAhora)
         {
-            if (promptCoroutineActual != null) StopCoroutine(promptCoroutineActual);
+            colaDeGestos.Clear();
+            interrupcionSolicitada = false;
+            if (procesadorDeGestosCoroutine != null) StopCoroutine(procesadorDeGestosCoroutine);
+            procesadorDeGestosCoroutine = null;
+
             if (promptPoseText != null) promptPoseText.gameObject.SetActive(false);
             if (promptResultadoText != null) promptResultadoText.gameObject.SetActive(false);
             if (iconoGestoActual != null) iconoGestoActual.gameObject.SetActive(false);
@@ -490,6 +534,21 @@ public class CrossPC_KinectBridge : MonoBehaviour
         confetti = confettiGO.AddComponent<ConfettiEffectUI>();
         confetti.spriteConfeti = Resources.Load<Sprite>("UI/ConfettiDot");
 
+        // Esqueleto en vivo, chico, abajo a la izquierda: para que el jugador vea en
+        // todo momento los movimientos que esta haciendo mientras juega (no solo el
+        // icono estatico de la pose pedida). La fuente de datos se asigna en Start().
+        var panelEsqueletoMiniGO = new GameObject("PanelEsqueletoMini", typeof(RectTransform), typeof(Image));
+        panelEsqueletoMiniGO.transform.SetParent(canvasGO.transform, false);
+        var panelEsqueletoMiniRT = panelEsqueletoMiniGO.GetComponent<RectTransform>();
+        panelEsqueletoMiniRT.anchorMin = new Vector2(0f, 0f);
+        panelEsqueletoMiniRT.anchorMax = new Vector2(0f, 0f);
+        panelEsqueletoMiniRT.pivot = new Vector2(0f, 0f);
+        panelEsqueletoMiniRT.anchoredPosition = new Vector2(20f, 20f);
+        panelEsqueletoMiniRT.sizeDelta = new Vector2(300f, 300f);
+        panelEsqueletoMiniGO.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.35f);
+        esqueletoMini = panelEsqueletoMiniGO.AddComponent<SkeletonOverlay2D>();
+        esqueletoMini.Inicializar(panelEsqueletoMiniRT);
+
         canvasPromptGO = canvasGO;
         canvasGO.SetActive(false);
     }
@@ -567,6 +626,56 @@ public class CrossPC_KinectBridge : MonoBehaviour
         rt.anchoredPosition = posOriginal;
     }
 
+    // Arranca (o reinicia) el loop de "baile libre": mientras el pipeline esta corriendo
+    // y no hay ningun gesto pedido en pantalla, el icono se queda animado cambiando de
+    // pose cada "segundosPorPoseBaileLibre" segundos, en vez de quedar vacio/estatico
+    // esperando el proximo PIPELINE_HIT.
+    private void IniciarBaileLibre()
+    {
+        if (!permitirBaileLibre) return;
+        if (baileLibreCoroutine != null) StopCoroutine(baileLibreCoroutine);
+        baileLibreCoroutine = StartCoroutine(BaileLibreRoutine());
+    }
+
+    // Corta el loop de baile libre (se llama justo antes de mostrar el prompt de un
+    // gesto real, y al cerrarse la ventana del pipeline).
+    private void DetenerBaileLibre()
+    {
+        if (baileLibreCoroutine != null)
+        {
+            StopCoroutine(baileLibreCoroutine);
+            baileLibreCoroutine = null;
+        }
+    }
+
+    private IEnumerator BaileLibreRoutine()
+    {
+        List<string> poses = (posesBaileLibre != null && posesBaileLibre.Count > 0)
+            ? posesBaileLibre
+            : mapeoControlAPose.Select(m => m.nombrePose).Distinct().ToList();
+
+        if (poses.Count == 0 || iconoGestoActual == null) yield break;
+
+        if (promptPoseText != null) promptPoseText.gameObject.SetActive(false);
+        if (promptResultadoText != null) promptResultadoText.gameObject.SetActive(false);
+        if (textoEstado != null) textoEstado.gameObject.SetActive(false);
+        iconoGestoActual.gameObject.SetActive(true);
+
+        int indice = UnityEngine.Random.Range(0, poses.Count);
+        while (true)
+        {
+            string pose = poses[indice % poses.Count];
+            Sprite[] cuadros = ObtenerCuadrosPose(pose);
+            if (cuadros != null && cuadros.Length > 0)
+            {
+                iconoGestoActual.sprite = cuadros[0];
+                animadorIcono?.SetCuadros(cuadros);
+            }
+            indice++;
+            yield return new WaitForSeconds(segundosPorPoseBaileLibre);
+        }
+    }
+
     // Simula una corrida completa del pipeline SIN que la PC A este corriendo ni haya
     // tocado Play: arma/muestra la pantalla de juego igual que MostrarPantallaJuego(),
     // esconde la pantalla de mapeo/debug si estaba abierta, y pide "cantidadGestosSimulados"
@@ -613,8 +722,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         {
             string pose = posesDePrueba[i % posesDePrueba.Length];
 
-            if (promptCoroutineActual != null) StopCoroutine(promptCoroutineActual);
-            promptCoroutineActual = StartCoroutine(PromptGestoRoutine(pose));
+            SolicitarGesto(pose);
 
             // Esperamos el tiempo completo de esa ronda (el tiempo para hacer el gesto +
             // el segundo que se muestra BIEN/FALLASTE) antes de pedir la siguiente.
@@ -825,6 +933,9 @@ public class CrossPC_KinectBridge : MonoBehaviour
         Debug.Log("<color=yellow>[CrossPC_KinectBridge] PIPELINE: arranco la ventana de evaluacion en PC A.</color>");
 
         if (textoEstado != null) textoEstado.gameObject.SetActive(false);
+
+        pipelineVentanaAbierta = true;
+        IniciarBaileLibre();
     }
 
     private void HandlePipelineHit(string controlStr, string comboStr)
@@ -855,17 +966,55 @@ public class CrossPC_KinectBridge : MonoBehaviour
             Debug.LogWarning("[CrossPC_KinectBridge] No se encontro un PoseIdentifier en la escena - no puedo chequear si el jugador B logra la pose.");
         }
 
-        if (promptCoroutineActual != null) StopCoroutine(promptCoroutineActual);
-        promptCoroutineActual = StartCoroutine(PromptGestoRoutine(poseEsperada));
+        SolicitarGesto(poseEsperada);
+    }
+
+    // Encola un gesto para mostrarlo y evaluarlo. Si ya hay uno en pantalla, NO lo corta
+    // en seco: le pide que se resuelva ya mismo (evaluando lo que se este reconociendo
+    // en este instante, igual que si se hubiera acabado el tiempo) y deja que el
+    // procesador siga, en orden, con este gesto nuevo apenas el anterior termine de
+    // mostrar su resultado. Asi ninguna pose pedida se pierde sin mostrar BIEN/FALLASTE,
+    // aunque el jugador A encadene aciertos mas rapido de lo que le damos tiempo a B.
+    private void SolicitarGesto(string poseEsperada)
+    {
+        colaDeGestos.Enqueue(poseEsperada);
+
+        if (procesadorDeGestosCoroutine == null)
+        {
+            procesadorDeGestosCoroutine = StartCoroutine(ProcesadorDeGestosRoutine());
+        }
+        else
+        {
+            interrupcionSolicitada = true;
+        }
+    }
+
+    // Procesa la cola de gestos de a uno, en orden: arranca apenas hay algo encolado y
+    // se apaga solo cuando se vacia (HandlePipelineHit la vuelve a prender la proxima
+    // vez que encole algo).
+    private IEnumerator ProcesadorDeGestosRoutine()
+    {
+        while (colaDeGestos.Count > 0)
+        {
+            string poseEsperada = colaDeGestos.Dequeue();
+            yield return StartCoroutine(MostrarYEvaluarGestoRoutine(poseEsperada));
+        }
+
+        procesadorDeGestosCoroutine = null;
     }
 
     // Muestra el icono grande de la pose pedida (con animacion de entrada) y chequea,
     // cuadro a cuadro, si PoseIdentifier reconoce esa misma pose antes de que se acabe
-    // segundosParaHacerGesto. Al terminar (por exito o por tiempo agotado) muestra el
-    // resultado un segundo: si se logro, estalla confeti; si no, el icono se sacude.
-    private IEnumerator PromptGestoRoutine(string poseEsperada)
+    // segundosParaHacerGesto (o antes de que llegue una interrupcion porque ya hay otro
+    // gesto encolado). Al terminar (por exito, por tiempo agotado o por interrupcion)
+    // muestra el resultado: si se logro, estalla confeti; si no, el icono se sacude.
+    private IEnumerator MostrarYEvaluarGestoRoutine(string poseEsperada)
     {
+        interrupcionSolicitada = false;
+
         if (promptPoseText == null) yield break;
+
+        DetenerBaileLibre();
 
         if (textoEstado != null) textoEstado.gameObject.SetActive(false);
         promptResultadoText.gameObject.SetActive(false);
@@ -902,6 +1051,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         float restante = segundosParaHacerGesto;
         bool logrado = false;
+        bool interrumpido = false;
         float proximoLogDiagnostico = 0f;
 
         // Diagnostico: si poseIdentifier no esta asignado, o su GameObject esta
@@ -918,6 +1068,16 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         while (restante > 0f)
         {
+            // Ya llego el siguiente gesto de la cola (el jugador A encadeno otro acierto):
+            // en vez de cortar esta ronda en seco sin mostrar nada, la resolvemos YA,
+            // chequeando lo que se este reconociendo en este mismo instante.
+            if (interrupcionSolicitada)
+            {
+                interrumpido = true;
+                if (poseIdentifier != null && poseIdentifier.PoseActualReconocida == poseEsperada) logrado = true;
+                break;
+            }
+
             if (poseIdentifier != null && poseIdentifier.PoseActualReconocida == poseEsperada)
             {
                 logrado = true;
@@ -937,10 +1097,13 @@ public class CrossPC_KinectBridge : MonoBehaviour
             yield return null;
         }
 
+        interrupcionSolicitada = false;
+
         if (!logrado)
         {
             string detectadoFinal = poseIdentifier != null ? (poseIdentifier.PoseActualReconocida ?? "(ninguna)") : "(poseIdentifier null)";
-            Debug.LogWarning($"[CrossPC_KinectBridge] FALLASTE: se pidio '{poseEsperada}', el sistema nunca detecto esa pose a tiempo (ultima deteccion: '{detectadoFinal}').");
+            string motivo = interrumpido ? "se encolo otro gesto antes de tiempo" : "nunca detecto esa pose a tiempo";
+            Debug.LogWarning($"[CrossPC_KinectBridge] FALLASTE: se pidio '{poseEsperada}', {motivo} (ultima deteccion: '{detectadoFinal}').");
         }
 
         promptPoseText.gameObject.SetActive(false);
@@ -961,16 +1124,41 @@ public class CrossPC_KinectBridge : MonoBehaviour
             }
         }
 
-        yield return new WaitForSeconds(1f);
+        // Si esta ronda se corto porque ya hay otro gesto encolado, el chart no espera
+        // a nadie - alcanza con mostrar el resultado un instante (no el segundo entero)
+        // para que el jugador B lo alcance a ver, sin que el pipeline se vaya atrasando
+        // cada vez mas respecto de lo que esta pasando en la PC A.
+        yield return new WaitForSeconds(interrumpido ? 0.35f : 1f);
         promptResultadoText.gameObject.SetActive(false);
-        if (iconoGestoActual != null) iconoGestoActual.gameObject.SetActive(false);
+
+        if (colaDeGestos.Count > 0)
+        {
+            // Ya hay otro gesto esperando en la cola: que se encargue el (ProcesadorDeGestosRoutine
+            // arranca su rutina apenas esta termine) - no reactivamos el baile libre ni
+            // ocultamos el icono entre medio, para que no parpadee entre una pose y la otra.
+        }
+        else if (pipelineVentanaAbierta)
+        {
+            IniciarBaileLibre();
+        }
+        else if (iconoGestoActual != null)
+        {
+            iconoGestoActual.gameObject.SetActive(false);
+        }
     }
 
     private void HandlePipelineWindowClose(string scoreStr)
     {
         Debug.Log($"<color=magenta>[CrossPC_KinectBridge] PIPELINE: se cerro la ventana. Score final recibido: {scoreStr}.</color>");
 
-        if (promptCoroutineActual != null) StopCoroutine(promptCoroutineActual);
+        pipelineVentanaAbierta = false;
+        DetenerBaileLibre();
+
+        colaDeGestos.Clear();
+        interrupcionSolicitada = false;
+        if (procesadorDeGestosCoroutine != null) StopCoroutine(procesadorDeGestosCoroutine);
+        procesadorDeGestosCoroutine = null;
+
         if (promptPoseText != null) promptPoseText.gameObject.SetActive(false);
         if (promptResultadoText != null) promptResultadoText.gameObject.SetActive(false);
         if (iconoGestoActual != null) iconoGestoActual.gameObject.SetActive(false);
@@ -1012,6 +1200,13 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         SendReliable($"SELECT_EFFECT|{channel}|{slot}");
         Debug.Log($"[CrossPC_KinectBridge] Efecto seleccionado por voz: canal={channel} slot={slot}");
+    }
+
+    /// <summary>Llamar desde TutorialCalibracionJugadorB cuando el Jugador B aprieta "JUGAR" al
+    /// terminar su tutorial de poses/calibracion: le avisa a la PC A que ya esta listo.</summary>
+    public void AvisarJugadorBListo()
+    {
+        SendReliable("JUGADOR_B_LISTO");
     }
 
     private void SendReliable(string message)

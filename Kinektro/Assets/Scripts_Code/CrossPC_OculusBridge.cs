@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
@@ -32,6 +33,9 @@ using UnityEngine.UI;
 ///     PIPELINE_WINDOW_OPEN            (arranca la ventana de evaluacion, justo despues del "GO" de la cuenta regresiva)
 ///     PIPELINE_HIT|<control>|<combo>  (el jugador A acerto una interaccion del chart - este es el momento en que B deberia hacer un gesto)
 ///     PIPELINE_WINDOW_CLOSE|<score>   (se termino el chart, ya no quedan nodos por evaluar)
+///
+///   PC B -> PC A, tutorial/calibracion (ver TutorialCalibracionJugadorB en la PC B):
+///     JUGADOR_B_LISTO                 (el jugador B termino su tutorial de poses/calibracion y aprieto "JUGAR")
 /// </summary>
 public class CrossPC_OculusBridge : MonoBehaviour
 {
@@ -75,6 +79,14 @@ public class CrossPC_OculusBridge : MonoBehaviour
     private float proximoPingTiempo = 0f;
     private Text textoAlertaDesconexion;
     private bool conectadoPrevio = true;
+
+    // Aviso de "Jugador B listo" (tutorial/calibracion terminado del lado de la PC B).
+    // No es un estado de conexion, por eso es un banner aparte: se prende un ratito
+    // cuando llega el mensaje y se apaga solo.
+    public bool JugadorBListo { get; private set; } = false;
+    private Text textoAvisoListo;
+    private Coroutine avisoListoCoroutine;
+    private const float SEGUNDOS_AVISO_LISTO = 5f;
 
     void Start()
     {
@@ -143,6 +155,26 @@ public class CrossPC_OculusBridge : MonoBehaviour
         textoAlertaDesconexion.color = new Color(1f, 0.3f, 0.3f);
         textoAlertaDesconexion.text = "¡ALERTA! JUGADOR B DESCONECTADO - Esperando a que se reconecte...";
         alertaGO.SetActive(false);
+
+        // Banner positivo (verde), debajo del de desconexion: avisa cuando el Jugador B
+        // termina su tutorial/calibracion y esta listo para arrancar.
+        var avisoGO = new GameObject("TextoAvisoJugadorBListo", typeof(RectTransform));
+        avisoGO.transform.SetParent(canvasGO.transform, false);
+        var avisoRT = avisoGO.GetComponent<RectTransform>();
+        avisoRT.anchorMin = new Vector2(0.5f, 1f);
+        avisoRT.anchorMax = new Vector2(0.5f, 1f);
+        avisoRT.pivot = new Vector2(0.5f, 1f);
+        avisoRT.anchoredPosition = new Vector2(0f, -120f);
+        avisoRT.sizeDelta = new Vector2(1400f, 90f);
+
+        textoAvisoListo = avisoGO.AddComponent<Text>();
+        textoAvisoListo.font = ObtenerFuenteUI();
+        textoAvisoListo.fontSize = 42;
+        textoAvisoListo.fontStyle = FontStyle.Bold;
+        textoAvisoListo.alignment = TextAnchor.UpperCenter;
+        textoAvisoListo.color = new Color(0.3f, 1f, 0.45f);
+        textoAvisoListo.text = "¡JUGADOR B LISTO! Ya termino su tutorial de calibracion.";
+        avisoGO.SetActive(false);
     }
 
     private void ActualizarTextoConexion()
@@ -273,6 +305,10 @@ public class CrossPC_OculusBridge : MonoBehaviour
                 if (parts.Length >= 3) HandleSelectEffect(parts[1], parts[2]);
                 break;
 
+            case "JUGADOR_B_LISTO":
+                HandleJugadorBListo();
+                break;
+
             default:
                 Debug.LogWarning($"[CrossPC_OculusBridge] Mensaje no reconocido: {message}");
                 break;
@@ -319,6 +355,28 @@ public class CrossPC_OculusBridge : MonoBehaviour
         else if (channel == 2 && fxSelectorCh2 != null) fxSelectorCh2.SelectEffect(slot);
 
         Debug.Log($"[CrossPC_OculusBridge] Efecto seleccionado por voz desde PC B: canal={channel} slot={slot}");
+    }
+
+    // Se dispara cuando el Jugador B termina su tutorial de poses/calibracion (ver
+    // TutorialCalibracionJugadorB.OnClickJugar en la PC B) y aprieta "JUGAR". Por ahora
+    // solo prende el banner visual de aviso - si mas adelante se quiere BLOQUEAR el inicio
+    // del pipeline hasta que esto pase, DJPipelineEvaluator puede consultar JugadorBListo.
+    private void HandleJugadorBListo()
+    {
+        JugadorBListo = true;
+        Debug.Log("<color=green>[CrossPC_OculusBridge] El Jugador B termino el tutorial y esta LISTO para jugar.</color>");
+
+        if (textoAvisoListo == null) return;
+        if (avisoListoCoroutine != null) StopCoroutine(avisoListoCoroutine);
+        avisoListoCoroutine = StartCoroutine(MostrarAvisoListoRoutine());
+    }
+
+    private IEnumerator MostrarAvisoListoRoutine()
+    {
+        textoAvisoListo.gameObject.SetActive(true);
+        yield return new WaitForSeconds(SEGUNDOS_AVISO_LISTO);
+        textoAvisoListo.gameObject.SetActive(false);
+        avisoListoCoroutine = null;
     }
 
     // --- Envio hacia la PC del Kinect (llamar desde el flujo del DJ en PC A) ---
