@@ -12,17 +12,14 @@ public class KinektroGameScene : MonoBehaviour
     [SerializeField] private GameObject xrRig;
     [SerializeField] private GameObject consoleTutorial;
     [SerializeField] private GameObject consoleTutorialCanvas;
-
-    private bool waitingToStart;
+    [SerializeField] private DJPipelineChart cooperativeChart;
 
     private void Awake()
     {
-        if (KinektroSession.Role == KinektroRole.Unselected) return;
-
         bool isPc = KinektroSession.Role == KinektroRole.GamePc || KinektroSession.Role == KinektroRole.TutorialPc;
         bool isCoopVr = KinektroSession.Role == KinektroRole.GameVr;
-        consoleTutorial.SetActive(false);
-        consoleTutorialCanvas.SetActive(false);
+        if (consoleTutorial != null) consoleTutorial.SetActive(false);
+        if (consoleTutorialCanvas != null) consoleTutorialCanvas.SetActive(false);
 
         if (isPc)
         {
@@ -38,8 +35,11 @@ public class KinektroGameScene : MonoBehaviour
             pcBridge.gameObject.SetActive(false);
             vrBridge.gameObject.SetActive(isCoopVr);
             if (!isCoopVr) evaluator.bridge = null;
-            if (isCoopVr) ConfigureVrInput();
-            waitingToStart = isCoopVr;
+            if (isCoopVr)
+            {
+                if (cooperativeChart != null) evaluator.activeChart = cooperativeChart;
+                ConfigureVrInput();
+            }
         }
     }
 
@@ -59,10 +59,9 @@ public class KinektroGameScene : MonoBehaviour
         eventSystem.sendNavigationEvents = false;
     }
 
-    private void Update()
+    private void Start()
     {
-        if (!waitingToStart || !vrBridge.PeerReady || evaluator.HeadsetSuspended) return;
-        waitingToStart = false;
-        evaluator.StartCountdown();
+        if (KinektroSession.Role == KinektroRole.GameVr)
+            evaluator.StartCooperativeCountdown();
     }
 }

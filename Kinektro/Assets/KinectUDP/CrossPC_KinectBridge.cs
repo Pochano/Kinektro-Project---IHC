@@ -102,6 +102,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
     };
 
     private GameObject canvasPromptGO;
+    private bool playerCalibrated;
     private Text textoEstado;
     private Text promptPoseText;
     private Text promptResultadoText;
@@ -670,8 +671,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         if (Time.time >= proximoPingTiempo)
         {
-            bool ready = KinektroSession.Role == KinektroRole.GamePc && canvasPromptGO.activeInHierarchy;
-            SendOnce(ready ? "PLAYER_READY" : "PING");
+            SendPlayerReadiness();
             proximoPingTiempo = Time.time + INTERVALO_PING;
         }
 
@@ -797,6 +797,19 @@ public class CrossPC_KinectBridge : MonoBehaviour
     // Llamado desde PoseMapperUI apenas termina la calibracion del jugador nuevo: muestra
     // esta pantalla (propia, con fondo opaco) con el mensaje de espera hasta que el
     // Jugador A arranque el pipeline.
+    internal void SetPlayerCalibrated(bool calibrated)
+    {
+        playerCalibrated = calibrated;
+        SendPlayerReadiness();
+    }
+
+    private void SendPlayerReadiness()
+    {
+        bool ready = KinektroSession.Role == KinektroRole.GamePc && playerCalibrated &&
+            canvasPromptGO != null && canvasPromptGO.activeInHierarchy;
+        SendOnce(ready ? "PLAYER_READY" : "PING");
+    }
+
     public void MostrarPantallaJuego()
     {
         if (canvasPromptGO == null) return;

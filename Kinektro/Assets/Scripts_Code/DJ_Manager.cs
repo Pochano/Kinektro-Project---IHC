@@ -54,6 +54,32 @@ public class DJ_Manager : MonoBehaviour
 
     private bool IsFixedClockChannel(int channel) => fixedPipelineClock && channel == pipelineReferenceChannel;
 
+    internal bool IsCoopReferenceLocked(int channel) =>
+        KinektroSession.Role == KinektroRole.GameVr && IsFixedClockChannel(channel);
+
+    internal void ResetConsoleForCoopRound()
+    {
+        EndPipelineReference();
+        StopSong(1);
+        StopSong(2);
+        deckChannel1?.deckController?.ResetTransport();
+        deckChannel2?.deckController?.ResetTransport();
+        if (songButtons != null)
+        {
+            foreach (var button in songButtons)
+                if (button != null) button.ForceUnpress();
+        }
+
+        ResetAllKnobs();
+        SetVolumeCh1(0.5f);
+        SetVolumeCh2(0.5f);
+        SetGainCh1(0.5f);
+        SetGainCh2(0.5f);
+        SetPitch(1, 0.5f);
+        SetPitch(2, 0.5f);
+        SetCrossfader(0.5f);
+    }
+
     private FMOD.Studio.EventInstance pausedByHeadsetCh1;
     private FMOD.Studio.EventInstance pausedByHeadsetCh2;
 
@@ -316,12 +342,11 @@ public class DJ_Manager : MonoBehaviour
             songIndex = songEvents != null
                 ? System.Array.FindIndex(songEvents, entry => entry.Guid.Equals(track.Guid))
                 : -1;
-            if (songIndex < 0) return false;
         }
 
         if (fixedClock) SetPitch(channel, 0.5f);
         pipelineReferenceChannel = channel;
-        PlaySong(channel, songIndex, restart: true);
+        PlaySong(channel, songIndex, restart: true, track: track);
         reference = GetSongInstance(channel);
         if (reference.isValid())
         {
@@ -352,15 +377,30 @@ public class DJ_Manager : MonoBehaviour
         UpdateMasterBeatbar();
     }
 
+    internal void StopPipelineReference()
+    {
+        int channel = pipelineReferenceChannel;
+        EndPipelineReference();
+        if (channel == 0) return;
+
+        StopSong(channel);
+        TurntableDeck deck = channel == 1 ? deckChannel1 : deckChannel2;
+        deck?.deckController?.ResetTransport();
+    }
+
     public void PlaySong(int channel, int songIndex)
     {
         if (!IsFixedClockChannel(channel)) PlaySong(channel, songIndex, restart: false);
     }
 
-    private void PlaySong(int channel, int songIndex, bool restart)
+    private void PlaySong(int channel, int songIndex, bool restart, EventReference track = default)
     {
-        if (songEvents == null || songIndex < 0 || songIndex >= songEvents.Length || songEvents[songIndex].IsNull)
-            return;
+        if (track.IsNull)
+        {
+            if (songEvents == null || songIndex < 0 || songIndex >= songEvents.Length || songEvents[songIndex].IsNull)
+                return;
+            track = songEvents[songIndex];
+        }
 
         if (channel == 1)
         {
@@ -380,7 +420,7 @@ public class DJ_Manager : MonoBehaviour
 
             StopSong(1);
             currentSongIndexCh1 = songIndex;
-            songInstanceCh1 = RuntimeManager.CreateInstance(songEvents[songIndex]);
+            songInstanceCh1 = RuntimeManager.CreateInstance(track);
             songInstanceCh1.setPitch(currentCh1Pitch);
             songInstanceCh1.start();
             ResetAllKnobs();
@@ -395,7 +435,7 @@ public class DJ_Manager : MonoBehaviour
 
             StopSong(2);
             currentSongIndexCh2 = songIndex;
-            songInstanceCh2 = RuntimeManager.CreateInstance(songEvents[songIndex]);
+            songInstanceCh2 = RuntimeManager.CreateInstance(track);
             songInstanceCh2.setPitch(currentCh2Pitch);
             songInstanceCh2.start();
         }
@@ -425,7 +465,7 @@ public class DJ_Manager : MonoBehaviour
 
     public bool RestartSongFromCue(int channel, int fallbackSongIndex)
     {
-        if (channel != 1 && channel != 2) return false;
+        if ((channel != 1 && channel != 2) || IsCoopReferenceLocked(channel)) return false;
 
         FMOD.Studio.EventInstance instance = GetSongInstance(channel);
         if (!instance.isValid())

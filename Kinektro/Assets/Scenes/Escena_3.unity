@@ -3220,6 +3220,7 @@ MonoBehaviour:
   xrRig: {fileID: 399900001}
   consoleTutorial: {fileID: 531509603}
   consoleTutorialCanvas: {fileID: 0}
+  cooperativeChart: {fileID: 11400000, guid: 46715222f87a4bcb81577ceed977f08e, type: 2}
 --- !u!1001 &441087506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10059,13 +10060,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   djManager: {fileID: 751242120}
-  activeChart: {fileID: 11400000, guid: 1b908b953f250984d9c1233e2462c3a6, type: 2}
+  activeChart: {fileID: 11400000, guid: 46715222f87a4bcb81577ceed977f08e, type: 2}
   bridge: {fileID: 1863385651}
   mapeoControlAObjeto:
   - control: 1
     objetoControl: {fileID: 6663213866967774200}
   - control: 2
-    objetoControl: {fileID: 6663213866967774200}
+    objetoControl: {fileID: 8277052046720047382}
   - control: 3
     objetoControl: {fileID: 9126908054748786301}
   - control: 4
@@ -10107,7 +10108,7 @@ MonoBehaviour:
   - control: 22
     objetoControl: {fileID: 8873183022690763291}
   - control: 23
-    objetoControl: {fileID: 6994458581951215841}
+    objetoControl: {fileID: 6994458581951215840}
   anticipacionResaltado: 1
   countdownText: {fileID: 0}
   currentScore: 0

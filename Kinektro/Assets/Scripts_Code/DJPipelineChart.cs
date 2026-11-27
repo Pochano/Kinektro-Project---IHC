@@ -112,5 +112,12 @@ public class DJPipelineChart : ScriptableObject
 
     [Tooltip("Canal que aporta el reloj FMOD. Se reinicia su pista al comenzar el chart.")]
     [Range(1, 2)] public int referenceChannel = 2;
+
+    [Tooltip("Mantiene la pista de referencia a tempo fijo durante la ronda.")]
+    public bool lockReferenceTransport;
+
+    [Tooltip("Final de la ronda en segundos de FMOD. Cero termina al resolver la última nota.")]
+    [Min(0f)] public float roundEndTime;
+
     public List<PipelineNode> nodes = new List<PipelineNode>();
 }
