@@ -115,7 +115,6 @@ public class CrossPC_KinectBridge : MonoBehaviour
     private Text promptPoseText;
     private Text promptResultadoText;
     private Coroutine promptCoroutineActual;
-    private Coroutine baileLibreCoroutine;
 
     // Esqueleto en vivo, chico, abajo a la izquierda de la pantalla de juego: para que
     // el jugador vea en todo momento los movimientos que esta haciendo (no solo cuando
