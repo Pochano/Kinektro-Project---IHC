@@ -14042,7 +14042,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1387308042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14061,9 +14061,58 @@ MonoBehaviour:
   redundantSends: 3
   requireWindowOpenForVoiceSelection: 0
   poseIdentifier: {fileID: 0}
+  segundosParaHacerGesto: 2
+  mapeoControlAPose:
+  - control: 1
+    nombrePose: BrazosArriba
+  - control: 4
+    nombrePose: DerechaArriba
+  - control: 7
+    nombrePose: IzquierdaArriba
+  - control: 3
+    nombrePose: neutro
+  - control: 5
+    nombrePose: RodillaDerechaArriba
+  - control: 6
+    nombrePose: RodillaIzquierdaArriba
+  - control: 8
+    nombrePose: BrazosArribaDerecha
+  - control: 9
+    nombrePose: BrazosArribaIzquierda
+  - control: 2
+    nombrePose: BrazoRodillaDerecha
+  - control: 10
+    nombrePose: BrazoRodillaIzquierda
+  - control: 11
+    nombrePose: BrazosArriba
+  - control: 12
+    nombrePose: DerechaArriba
+  - control: 13
+    nombrePose: IzquierdaArriba
+  - control: 14
+    nombrePose: neutro
+  - control: 15
+    nombrePose: RodillaDerechaArriba
+  - control: 16
+    nombrePose: RodillaIzquierdaArriba
+  - control: 17
+    nombrePose: BrazosArribaDerecha
+  - control: 18
+    nombrePose: BrazosArribaIzquierda
+  - control: 19
+    nombrePose: BrazoRodillaDerecha
+  - control: 20
+    nombrePose: BrazoRodillaIzquierda
+  - control: 21
+    nombrePose: BrazosArriba
+  - control: 22
+    nombrePose: DerechaArriba
+  - control: 23
+    nombrePose: IzquierdaArriba
   permitirModoPrueba: 1
   teclaSimularPipeline: 30
-
+  cantidadGestosSimulados: 10
+  pausaEntreGestosSimulados: 0.2
 --- !u!4 &1387308043
 Transform:
   m_ObjectHideFlags: 0
@@ -19979,7 +20028,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1863385651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19993,7 +20042,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   listenPort: 6005
-  remoteIP: 192.168.100.11
+  remoteIP: 10.117.213.173
   remotePort: 6006
   redundantSends: 3
   fxSelectorCh1: {fileID: 845548422}

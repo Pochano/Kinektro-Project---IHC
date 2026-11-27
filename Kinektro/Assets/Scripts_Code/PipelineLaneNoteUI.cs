@@ -41,7 +41,7 @@ public class PipelineLaneNoteUI : MonoBehaviour
 
         if (levelText != null)
         {
-            levelText.text = (node.targetLevel == 10 && node.levelTolerance == 0) ? "ACT" : node.targetLevel.ToString();
+            levelText.text = DJPipelineRules.IsDiscrete(node.targetControl) ? "ACT" : node.targetLevel.ToString();
         }
 
         Vector2 hitCenter = hitZoneRect != null ? hitZoneRect.anchoredPosition : Vector2.zero;

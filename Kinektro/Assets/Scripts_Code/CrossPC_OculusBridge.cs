@@ -28,10 +28,11 @@ using UnityEngine.UI;
 ///     WINDOW_CLOSE|<canal>
 ///     FADER|<canal>|<valor0a1>
 ///
-///   PC A -> PC B, pipeline de DJPipelineEvaluator (prueba del flujo "A interactua, B gestualiza"):
-///     PIPELINE_WINDOW_OPEN            (arranca la ventana de evaluacion, justo despues del "GO" de la cuenta regresiva)
-///     PIPELINE_HIT|<control>|<combo>  (el jugador A acerto una interaccion del chart - este es el momento en que B deberia hacer un gesto)
-///     PIPELINE_WINDOW_CLOSE|<score>   (se termino el chart, ya no quedan nodos por evaluar)
+///   Pipeline cooperativo (cada reto se identifica por partida y secuencia):
+///     A -> B: PIPELINE_WINDOW_OPEN|partida, PIPELINE_HIT|partida|reto|control,
+///             PIPELINE_WINDOW_CLOSE|partida|cantidadRetos|puntosDJ
+///     B -> A: PIPELINE_OPEN_ACK|partida, PIPELINE_RESULT|partida|reto|resultado,
+///             PIPELINE_COMPLETE|partida o PIPELINE_CANCELLED|partida
 /// </summary>
 public class CrossPC_OculusBridge : MonoBehaviour
 {
@@ -56,6 +57,23 @@ public class CrossPC_OculusBridge : MonoBehaviour
 
     private readonly Queue<string> inboundQueue = new Queue<string>();
     private readonly object queueLock = new object();
+
+    private const float PipelineRetrySeconds = 1f;
+    private const float PipelineOpenTimeoutSeconds = 5f;
+    private readonly Dictionary<int, string> pendingPoseMessages = new Dictionary<int, string>();
+    private long pipelineSession;
+    private long lastPipelineSession;
+    private int lastPoseId;
+    private string pipelineCloseMessage;
+    private bool pipelineOpenAcknowledged;
+    private bool pipelineComplete;
+    private float nextPipelineRetry;
+    private float pipelineCloseStarted;
+    public int PosesAssigned { get; private set; }
+    public int PosesDone { get; private set; }
+    public bool IsWaitingForPipelineResults => pipelineCloseMessage != null;
+    public bool PipelineResultsIncomplete { get; private set; }
+
 
     // Estado de conexion (para el indicador de la esquina superior derecha, siempre visible)
     private Text textoConexion;
@@ -235,6 +253,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
 
         ActualizarTextoConexion();
         ActualizarAlertaDesconexion();
+        RetryPipelineMessages();
 
         if (Time.time >= proximoPingTiempo)
         {
@@ -256,6 +275,30 @@ public class CrossPC_OculusBridge : MonoBehaviour
         {
             case "PING":
                 break; // solo sirve para confirmar que la PC B sigue conectada
+
+            case "PIPELINE_OPEN_ACK":
+                if (IsCurrentPipeline(parts))
+                    pipelineOpenAcknowledged = true;
+                break;
+
+            case "PIPELINE_RESULT":
+                if (IsCurrentPipeline(parts) && parts.Length == 4 &&
+                    int.TryParse(parts[2], out int poseId) && int.TryParse(parts[3], out int result))
+                    HandlePipelineResult(poseId, result);
+                break;
+
+            case "PIPELINE_COMPLETE":
+                if (IsCurrentPipeline(parts) && IsWaitingForPipelineResults)
+                {
+                    pipelineComplete = true;
+                    TryCompletePipeline();
+                }
+                break;
+
+            case "PIPELINE_CANCELLED":
+                if (IsCurrentPipeline(parts))
+                    DJPipelineEvaluator.Instance?.AbortarPipeline();
+                break;
 
             case "HAND_RAISED":
                 if (parts.Length >= 2) HandleHandRaised(parts[1]);
@@ -341,25 +384,101 @@ public class CrossPC_OculusBridge : MonoBehaviour
         SendOnce($"FADER|{channel}|{Mathf.Clamp01(value01).ToString(System.Globalization.CultureInfo.InvariantCulture)}");
     }
 
-    // --- Pipeline de DJPipelineEvaluator: llamar desde ahi, no desde otro lado ---
-
-    /// <summary>Avisa a la PC B que arranco la ventana de evaluacion del pipeline (justo tras el "GO" de la cuenta regresiva).</summary>
-    public void SendPipelineWindowOpen()
+    public void StartPipelineSession()
     {
-        SendReliable("PIPELINE_WINDOW_OPEN");
+        ResetPipelineTransport();
+        PosesAssigned = 0;
+        PosesDone = 0;
+        PipelineResultsIncomplete = false;
+        if (!isActiveAndEnabled) return;
+
+        pipelineSession = Math.Max(DateTime.UtcNow.Ticks, lastPipelineSession + 1);
+        lastPipelineSession = pipelineSession;
+        nextPipelineRetry = Time.unscaledTime + PipelineRetrySeconds;
+        SendReliable($"PIPELINE_WINDOW_OPEN|{pipelineSession}");
     }
 
-    /// <summary>Avisa a la PC B que el jugador A acerto una interaccion del pipeline (fader/perilla/boton correcto, a tiempo).
-    /// Este es el momento en el que el jugador B deberia hacer un gesto.</summary>
-    public void SendPipelineHit(string control, int combo)
+    public void SendPipelineHit(DJControlTarget control)
     {
-        SendReliable($"PIPELINE_HIT|{control}|{combo}");
+        if (pipelineSession == 0 || IsWaitingForPipelineResults) return;
+
+        int poseId = ++lastPoseId;
+        string message = $"PIPELINE_HIT|{pipelineSession}|{poseId}|{control}";
+        pendingPoseMessages.Add(poseId, message);
+        SendReliable(message);
     }
 
-    /// <summary>Avisa a la PC B que se termino el chart del pipeline (ya no quedan nodos por evaluar).</summary>
-    public void SendPipelineWindowClose(int finalScore)
+    public void FinishPipelineSession(int djScore)
     {
-        SendReliable($"PIPELINE_WINDOW_CLOSE|{finalScore}");
+        if (pipelineSession == 0) return;
+
+        pipelineCloseStarted = Time.unscaledTime;
+        pipelineCloseMessage = $"PIPELINE_WINDOW_CLOSE|{pipelineSession}|{lastPoseId}|{djScore}";
+        SendReliable(pipelineCloseMessage);
+    }
+
+    public void CancelPipelineSession()
+    {
+        PipelineResultsIncomplete = IsWaitingForPipelineResults;
+        ResetPipelineTransport();
+    }
+
+    private bool IsCurrentPipeline(string[] parts) =>
+        pipelineSession != 0 && parts.Length >= 2 && long.TryParse(parts[1], out long session) &&
+        session == pipelineSession;
+
+    private void HandlePipelineResult(int poseId, int result)
+    {
+        if (result < -1 || result > 1 || !pendingPoseMessages.Remove(poseId)) return;
+
+        pipelineOpenAcknowledged = true;
+        if (result >= 0) PosesAssigned++;
+        if (result == 1) PosesDone++;
+
+        if (!TryCompletePipeline())
+            DJPipelineEvaluator.Instance?.ActualizarScoreComboUI();
+    }
+
+    private bool TryCompletePipeline()
+    {
+        if (!pipelineComplete || pendingPoseMessages.Count != 0) return false;
+
+        ResetPipelineTransport();
+        DJPipelineEvaluator.Instance?.ActualizarScoreComboUI();
+        return true;
+    }
+
+    private void RetryPipelineMessages()
+    {
+        if (pipelineSession == 0 || Time.unscaledTime < nextPipelineRetry) return;
+
+        if (IsWaitingForPipelineResults && !pipelineOpenAcknowledged &&
+            Time.unscaledTime - pipelineCloseStarted >= PipelineOpenTimeoutSeconds)
+        {
+            CancelPipelineSession();
+            DJPipelineEvaluator.Instance?.ActualizarScoreComboUI();
+            return;
+        }
+
+        nextPipelineRetry = Time.unscaledTime + PipelineRetrySeconds;
+        if (!pipelineOpenAcknowledged)
+            SendOnce($"PIPELINE_WINDOW_OPEN|{pipelineSession}");
+
+        foreach (string message in pendingPoseMessages.Values)
+            SendOnce(message);
+
+        if (IsWaitingForPipelineResults && !pipelineComplete)
+            SendOnce(pipelineCloseMessage);
+    }
+
+    private void ResetPipelineTransport()
+    {
+        pipelineSession = 0;
+        lastPoseId = 0;
+        pipelineOpenAcknowledged = false;
+        pipelineComplete = false;
+        pipelineCloseMessage = null;
+        pendingPoseMessages.Clear();
     }
 
     private void SendReliable(string message)

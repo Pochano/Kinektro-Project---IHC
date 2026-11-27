@@ -46,6 +46,11 @@ public class DJ_DeckController : MonoBehaviour
         Debug.Log($"[Deck Ch{channelNumber}] Vinilo removido.");
     }
 
+    internal void NotifyPipelinePlaybackStarted()
+    {
+        isPlaying = true;
+    }
+
     public void OnPlayButtonPressed()
     {
         if (djManager == null) return;

@@ -48,6 +48,7 @@ public class DJ_Manager : MonoBehaviour
     public LoopState loopStateCh2 = LoopState.Off;
     private int loopStartMsCh2 = -1;
     private int loopEndMsCh2 = -1;
+    private int pipelineReferenceChannel;
 
     void Start()
     {
@@ -149,7 +150,13 @@ public class DJ_Manager : MonoBehaviour
     {
         if (fuserBeatbarUI == null) return;
 
-        if (deckChannel1 != null && deckChannel1.currentVinyl != null && songInstanceCh1.isValid())
+        if (pipelineReferenceChannel != 0)
+        {
+            FMOD.Studio.EventInstance reference = GetSongInstance(pipelineReferenceChannel);
+            fuserBeatbarUI.LinkFMODInstance(reference);
+            fuserBeatbarUI.SetPlayingState(reference.isValid());
+        }
+        else if (deckChannel1 != null && deckChannel1.currentVinyl != null && songInstanceCh1.isValid())
         {
             fuserBeatbarUI.LinkFMODInstance(songInstanceCh1);
             fuserBeatbarUI.SetPlayingState(true);
@@ -239,14 +246,53 @@ public class DJ_Manager : MonoBehaviour
 
     // --- REPRODUCCIÓN MULTI-CANAL ---
 
-    public void PlaySong(int channel, int songIndex)
+    private FMOD.Studio.EventInstance GetSongInstance(int channel) =>
+        channel == 1 ? songInstanceCh1 : songInstanceCh2;
+
+    public bool TryStartPipelineReference(int channel, out FMOD.Studio.EventInstance reference)
+    {
+        reference = default;
+        if (channel != 1 && channel != 2) return false;
+
+        TurntableDeck deck = channel == 1 ? deckChannel1 : deckChannel2;
+        int songIndex = channel == 1 ? currentSongIndexCh1 : currentSongIndexCh2;
+        DJ_DeckController controller = deck != null ? deck.deckController : null;
+        if (songIndex < 0 && controller != null)
+            songIndex = controller.currentSongIndex >= 0 ? controller.currentSongIndex : controller.defaultSongIndex;
+        if (songIndex < 0) songIndex = 0;
+
+        pipelineReferenceChannel = channel;
+        PlaySong(channel, songIndex, restart: true);
+        reference = GetSongInstance(channel);
+        if (reference.isValid())
+        {
+            if (controller != null) controller.NotifyPipelinePlaybackStarted();
+            return true;
+        }
+
+        EndPipelineReference();
+        return false;
+    }
+
+    public bool IsPipelineReference(FMOD.Studio.EventInstance instance) =>
+        pipelineReferenceChannel != 0 && GetSongInstance(pipelineReferenceChannel).handle == instance.handle;
+
+    public void EndPipelineReference()
+    {
+        pipelineReferenceChannel = 0;
+        UpdateMasterBeatbar();
+    }
+
+    public void PlaySong(int channel, int songIndex) => PlaySong(channel, songIndex, restart: false);
+
+    private void PlaySong(int channel, int songIndex, bool restart)
     {
         if (songEvents == null || songIndex < 0 || songIndex >= songEvents.Length || songEvents[songIndex].IsNull)
             return;
 
         if (channel == 1)
         {
-            if (currentSongIndexCh1 == songIndex && songInstanceCh1.isValid())
+            if (!restart && currentSongIndexCh1 == songIndex && songInstanceCh1.isValid())
             {
                 TogglePlayPause(1);
                 return;
@@ -269,7 +315,7 @@ public class DJ_Manager : MonoBehaviour
         }
         else if (channel == 2)
         {
-            if (currentSongIndexCh2 == songIndex && songInstanceCh2.isValid())
+            if (!restart && currentSongIndexCh2 == songIndex && songInstanceCh2.isValid())
             {
                 TogglePlayPause(2);
                 return;

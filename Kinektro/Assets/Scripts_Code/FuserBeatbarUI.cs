@@ -36,19 +36,12 @@ public class FuserBeatbarUI : MonoBehaviour
     private GCHandle timelineHandle;
     private TimelineInfo timelineInfo = new TimelineInfo();
 
-    // Variables del Reloj Híbrido
-    private float lastCallbackBeatPosition = 0f;
-    private float lastCallbackSystemTime = 0f;
-    private float currentContinuousBeat = 0f;
-
     [StructLayout(LayoutKind.Sequential)]
     public class TimelineInfo
     {
         public int currentBeat = 0;
         public int currentBar = 0;
         public float currentBPM = 120f;
-        public int positionMs = 0;
-        public bool updatedThisFrame = false;
     }
 
     private void Start()
@@ -66,26 +59,8 @@ public class FuserBeatbarUI : MonoBehaviour
             currentTimelineBar = timelineInfo.currentBar;
             if (timelineInfo.currentBPM > 0) currentBPM = timelineInfo.currentBPM;
 
-            float beatsPerSecond = currentBPM / 60f;
-
-            // Si el Callback de FMOD registró un nuevo Beat/Bar
-            if (timelineInfo.updatedThisFrame)
-            {
-                timelineInfo.updatedThisFrame = false;
-
-                // Calculamos la posición base exacta en Beats reportada por FMOD
-                lastCallbackBeatPosition = (timelineInfo.positionMs / 1000f) * beatsPerSecond;
-                lastCallbackSystemTime = Time.unscaledTime;
-            }
-
-            // Avance continuo entre Callbacks usando el reloj de tiempo real de Unity
-            float timeSinceLastCallback = Time.unscaledTime - lastCallbackSystemTime;
-            float projectedBeatPosition = lastCallbackBeatPosition + (timeSinceLastCallback * beatsPerSecond);
-
-            // Suavizado suave si hay pequeñas discrepancias
-            currentContinuousBeat = Mathf.Lerp(currentContinuousBeat, projectedBeatPosition, Time.deltaTime * 30f);
-
-            UpdateTicksPosition(currentContinuousBeat);
+            if (activeInstance.getTimelinePosition(out int positionMs) == FMOD.RESULT.OK)
+                UpdateTicksPosition(positionMs / 1000f * (currentBPM / 60f));
         }
     }
 
@@ -147,6 +122,9 @@ public class FuserBeatbarUI : MonoBehaviour
 
     public void LinkFMODInstance(FMOD.Studio.EventInstance instance)
     {
+        if (instance.isValid() && activeInstance.handle == instance.handle && timelineHandle.IsAllocated)
+            return;
+
         UnlinkFMODInstance();
 
         if (!instance.isValid()) return;
@@ -159,12 +137,6 @@ public class FuserBeatbarUI : MonoBehaviour
 
         beatCallback = new FMOD.Studio.EVENT_CALLBACK(FMODBeatEventCallback);
         activeInstance.setCallback(beatCallback, FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT);
-
-        // Reset inicial del contador
-        activeInstance.getTimelinePosition(out int startMs);
-        lastCallbackBeatPosition = (startMs / 1000f) * (currentBPM / 60f);
-        lastCallbackSystemTime = Time.unscaledTime;
-        currentContinuousBeat = lastCallbackBeatPosition;
     }
 
     public void UnlinkFMODInstance()
@@ -172,8 +144,10 @@ public class FuserBeatbarUI : MonoBehaviour
         if (activeInstance.isValid())
         {
             activeInstance.setCallback(null);
+            activeInstance.setUserData(IntPtr.Zero);
         }
 
+        activeInstance = default;
         if (timelineHandle.IsAllocated)
         {
             timelineHandle.Free();
@@ -197,9 +171,6 @@ public class FuserBeatbarUI : MonoBehaviour
                 timelineInfo.currentBeat = parameter.beat;
                 timelineInfo.currentBar = parameter.bar;
                 timelineInfo.currentBPM = parameter.tempo;
-
-                instance.getTimelinePosition(out timelineInfo.positionMs);
-                timelineInfo.updatedThisFrame = true;
             }
         }
         return FMOD.RESULT.OK;

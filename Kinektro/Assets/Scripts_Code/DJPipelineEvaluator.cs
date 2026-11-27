@@ -34,6 +34,7 @@ public class DJPipelineEvaluator : MonoBehaviour
     public TextMeshProUGUI countdownText;
 
     private TextMeshProUGUI scoreComboText;
+    private TextMeshProUGUI teamScoreInVR;
 
     [Header("Puntuación")]
     public int currentScore = 0;
@@ -47,9 +48,11 @@ public class DJPipelineEvaluator : MonoBehaviour
     public bool IsRunning => isRunning;
 
     private float songTimer = 0f;
-    private int lastPrintedSecond = -1;
+    private FMOD.Studio.EventInstance referenceTrack;
     private bool isRunning = false;
     private bool isCountingDown = false;
+    private bool chartFinished;
+    private bool referenceStarted;
 
     private void Awake()
     {
@@ -97,7 +100,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         scoreRT.anchorMax = new Vector2(0f, 1f);
         scoreRT.pivot = new Vector2(0f, 1f);
         scoreRT.anchoredPosition = new Vector2(30f, -30f);
-        scoreRT.sizeDelta = new Vector2(500f, 90f);
+        scoreRT.sizeDelta = new Vector2(650f, 220f);
 
         scoreComboText = scoreGO.AddComponent<TextMeshProUGUI>();
         scoreComboText.font = TMP_Settings.defaultFontAsset;
@@ -105,18 +108,66 @@ public class DJPipelineEvaluator : MonoBehaviour
         scoreComboText.fontStyle = FontStyles.Bold;
         scoreComboText.alignment = TextAlignmentOptions.TopLeft;
         scoreComboText.color = Color.white;
+
+        FuserBeatbarUI beatbar = djManager != null ? djManager.fuserBeatbarUI : null;
+        if (beatbar == null || !beatbar.TryGetComponent(out Canvas beatbarCanvas) ||
+            beatbarCanvas.renderMode != RenderMode.WorldSpace)
+            return;
+
+        var resultGO = new GameObject("TeamScoreVR", typeof(RectTransform));
+        resultGO.layer = beatbar.gameObject.layer;
+        resultGO.transform.SetParent(beatbar.transform, false);
+        var resultRT = resultGO.GetComponent<RectTransform>();
+        resultRT.anchorMin = resultRT.anchorMax = resultRT.pivot = new Vector2(0.5f, 1f);
+        resultRT.anchoredPosition = new Vector2(0f, -12f);
+        resultRT.sizeDelta = new Vector2(870f, 154f);
+
+        teamScoreInVR = resultGO.AddComponent<TextMeshProUGUI>();
+        teamScoreInVR.font = scoreComboText.font;
+        teamScoreInVR.fontStyle = FontStyles.Bold;
+        teamScoreInVR.alignment = TextAlignmentOptions.Top;
+        teamScoreInVR.color = Color.white;
+        teamScoreInVR.enableAutoSizing = true;
+        teamScoreInVR.fontSizeMin = 22f;
+        teamScoreInVR.fontSizeMax = 42f;
+        teamScoreInVR.raycastTarget = false;
+        resultGO.SetActive(false);
     }
 
-    private void ActualizarScoreComboUI()
+    internal void ActualizarScoreComboUI()
     {
-        if (scoreComboText != null)
-            scoreComboText.text = $"Score: {currentScore}\nCombo: {currentCombo}";
+        if (scoreComboText == null) return;
+
+        if (teamScoreInVR != null) teamScoreInVR.gameObject.SetActive(chartFinished);
+
+        if (!chartFinished)
+        {
+            scoreComboText.text = $"Puntos DJ: {currentScore}\nCombo: {currentCombo}";
+            return;
+        }
+
+        string summary;
+        if (bridge != null && bridge.IsWaitingForPipelineResults)
+        {
+            summary = $"Puntos DJ: {currentScore}\nEsperando las poses del jugador B...";
+        }
+        else
+        {
+            int posesDone = bridge != null ? bridge.PosesDone : 0;
+            int posesAssigned = bridge != null ? bridge.PosesAssigned : 0;
+            summary = DJPipelineRules.TeamScore(currentScore, posesDone, posesAssigned);
+            if (bridge != null && bridge.PipelineResultsIncomplete)
+                summary += "\nResultados de poses incompletos";
+        }
+
+        scoreComboText.text = summary;
+        if (teamScoreInVR != null) teamScoreInVR.text = summary;
     }
 
     [ContextMenu("TEST: Iniciar Pipeline (StartCountdown)")]
     public void StartCountdown()
     {
-        if (isRunning || isCountingDown) return;
+        if (isRunning || isCountingDown || (bridge != null && bridge.IsWaitingForPipelineResults)) return;
         StartCoroutine(CountdownRoutine());
     }
 
@@ -138,12 +189,10 @@ public class DJPipelineEvaluator : MonoBehaviour
         Debug.Log("<color=yellow>[PIPELINE] 1...</color>");
         yield return new WaitForSeconds(1.0f);
 
-        if (countdownText != null) countdownText.text = "¡GO!";
-        Debug.Log("<color=green>[PIPELINE] ¡GO! Iniciando evaluación.</color>");
-
         isCountingDown = false;
         StartPipeline();
-        bridge?.SendPipelineWindowOpen();
+        if (countdownText != null)
+            countdownText.text = isRunning ? "GO!" : "Pista no disponible";
 
         yield return new WaitForSeconds(0.5f);
         if (countdownText != null) countdownText.gameObject.SetActive(false);
@@ -160,109 +209,150 @@ public class DJPipelineEvaluator : MonoBehaviour
 
     public void StartPipeline()
     {
+        if (isRunning || isCountingDown || (bridge != null && bridge.IsWaitingForPipelineResults))
+            return;
+
+        if (activeChart == null || djManager == null ||
+            !djManager.TryStartPipelineReference(activeChart.referenceChannel, out referenceTrack))
+        {
+            Debug.LogWarning("[PIPELINE] No hay una pista FMOD de referencia disponible para el chart.");
+            return;
+        }
+
         songTimer = 0f;
-        lastPrintedSecond = -1;
+        referenceStarted = false;
         currentScore = 0;
         currentCombo = 0;
         isRunning = true;
+        chartFinished = false;
 
-        if (activeChart != null)
+        foreach (var node in activeChart.nodes)
         {
-            foreach (var node in activeChart.nodes)
-            {
-                node.isSpawned = false;
-                node.isEvaluated = false;
-                node.resaltadoActivado = false;
-                BuscarResaltable(node.targetControl)?.SetResaltado(false);
-            }
+            node.isSpawned = false;
+            node.isEvaluated = false;
+            node.resaltadoActivado = false;
+            BuscarResaltable(node.targetControl)?.SetResaltado(false);
         }
 
+        if (bridge != null) bridge.StartPipelineSession();
         ActualizarScoreComboUI();
         OnPipelineStarted?.Invoke();
     }
 
     public void AbortarPipeline()
     {
-        if (!isRunning) return;
-
-        isRunning = false;
-
-        if (activeChart != null)
+        if (bridge != null) bridge.CancelPipelineSession();
+        if (isRunning)
         {
+            isRunning = false;
+            djManager.EndPipelineReference();
+
             foreach (var node in activeChart.nodes)
             {
                 node.resaltadoActivado = false;
                 BuscarResaltable(node.targetControl)?.SetResaltado(false);
             }
+
+            Debug.LogWarning("[PIPELINE] Se interrumpio la conexion con el jugador B.");
         }
 
-        Debug.LogWarning("<color=orange>[PIPELINE] Abortado: se detecto que la PC B se desconecto a mitad de la corrida.</color>");
+        ActualizarScoreComboUI();
     }
 
     private void Update()
     {
-        if (Keyboard.current != null)
+        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
+            StartCountdown();
+
+        if (!isRunning) return;
+
+        if (!djManager.IsPipelineReference(referenceTrack) ||
+            referenceTrack.getPlaybackState(out var playbackState) != FMOD.RESULT.OK ||
+            playbackState == FMOD.Studio.PLAYBACK_STATE.STOPPED ||
+            playbackState == FMOD.Studio.PLAYBACK_STATE.STOPPING)
         {
-            if (Keyboard.current.pKey.wasPressedThisFrame) StartCountdown();
-            if (isRunning && Keyboard.current.hKey.wasPressedThisFrame) ForzarHitDeProximoNodo();
-        }
-
-        if (!isRunning || activeChart == null) return;
-
-        songTimer += Time.deltaTime;
-
-        int currentSecond = Mathf.FloorToInt(songTimer);
-        if (currentSecond > lastPrintedSecond)
-        {
-            lastPrintedSecond = currentSecond;
-            Debug.Log($"<color=cyan>[TIEMPO] {lastPrintedSecond}s</color>");
-        }
-
-        for (int i = 0; i < activeChart.nodes.Count; i++)
-        {
-            PipelineNode node = activeChart.nodes[i];
-
-            if (!node.isEvaluated && songTimer >= (node.targetTime - anticipacionResaltado))
+            foreach (var node in activeChart.nodes)
             {
-                node.resaltadoActivado = true;
-                ActualizarColorPorValorActual(node);
+                if (node.isEvaluated) continue;
+                node.isEvaluated = true;
+                OnNodeMissed(node);
             }
 
-            if (!node.isEvaluated && songTimer > (node.targetTime + node.timeWindow))
+            CheckChartFinished();
+            return;
+        }
+
+        if (playbackState == FMOD.Studio.PLAYBACK_STATE.STARTING) return;
+        referenceStarted = true;
+        if (!TryReadSongTime(out float currentTime)) return;
+
+        if (currentTime < songTimer)
+        {
+            foreach (var node in activeChart.nodes)
+            {
+                if (!node.resaltadoActivado || node.isEvaluated) continue;
+                node.resaltadoActivado = false;
+                BuscarResaltable(node.targetControl)?.SetResaltado(false);
+            }
+        }
+
+        songTimer = currentTime;
+        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+            ForzarHitDeProximoNodo();
+
+        foreach (var node in activeChart.nodes)
+        {
+            if (node.isEvaluated) continue;
+
+            if (songTimer > node.targetTime + node.timeWindow)
             {
                 node.isEvaluated = true;
                 OnNodeMissed(node);
+            }
+            else if (songTimer >= node.targetTime - anticipacionResaltado)
+            {
+                node.resaltadoActivado = true;
+                ActualizarColorPorValorActual(node);
             }
         }
 
         CheckChartFinished();
     }
 
+    private bool TryReadSongTime(out float currentTime)
+    {
+        currentTime = songTimer;
+        if (referenceTrack.getPaused(out bool paused) != FMOD.RESULT.OK || paused ||
+            referenceTrack.getTimelinePosition(out int positionMs) != FMOD.RESULT.OK)
+            return false;
+
+        currentTime = positionMs / 1000f;
+        return true;
+    }
+
     private void CheckChartFinished()
     {
-        if (!isRunning || activeChart == null) return;
-
-        for (int i = 0; i < activeChart.nodes.Count; i++)
+        foreach (var node in activeChart.nodes)
         {
-            if (!activeChart.nodes[i].isEvaluated) return;
+            if (!node.isEvaluated) return;
         }
 
         isRunning = false;
-        bridge?.SendPipelineWindowClose(currentScore);
-        Debug.Log($"<color=magenta>[PIPELINE] Chart terminado. Score final: {currentScore}</color>");
+        chartFinished = true;
+        djManager.EndPipelineReference();
+        if (bridge != null) bridge.FinishPipelineSession(currentScore);
+        ActualizarScoreComboUI();
+        Debug.Log($"[PIPELINE] Chart terminado. Puntos DJ: {currentScore}");
     }
 
     public void SubmitInput(DJControlTarget control, float rawNormalizedValue)
     {
-        if (!isRunning || activeChart == null || control == DJControlTarget.None) return;
+        if (!isRunning || !referenceStarted || control == DJControlTarget.None ||
+            !TryReadSongTime(out float inputTime))
+            return;
 
-        int playerLevel = Mathf.RoundToInt(Mathf.Clamp01(rawNormalizedValue) * 9f) + 1;
-
-        string controlName = control.ToString();
-        bool isButton = controlName.StartsWith("Play_") ||
-                        controlName.StartsWith("Cue_") ||
-                        controlName.StartsWith("Loop_") ||
-                        controlName.StartsWith("Reset");
+        int playerLevel = DJPipelineRules.ControlLevel(rawNormalizedValue);
+        bool discrete = DJPipelineRules.IsDiscrete(control);
 
         for (int i = 0; i < activeChart.nodes.Count; i++)
         {
@@ -272,15 +362,13 @@ public class DJPipelineEvaluator : MonoBehaviour
 
             if (node.targetControl == control)
             {
-                if (!isButton && songTimer >= (node.targetTime - anticipacionResaltado) && songTimer <= (node.targetTime + node.timeWindow))
+                if (!discrete && inputTime >= node.targetTime - anticipacionResaltado && inputTime <= node.targetTime + node.timeWindow)
                 {
-                    float distancia = Mathf.Abs(playerLevel - node.targetLevel);
-                    float cercania = 1f - Mathf.Clamp01(distancia / 9f);
-                    BuscarResaltable(control)?.SetProximidadColor(cercania);
+                    BuscarResaltable(control)?.SetProximidadColor(DJPipelineRules.ControlProximity(playerLevel, node.targetLevel));
                 }
 
-                bool timeValid = songTimer >= (node.targetTime - 0.15f) && songTimer <= (node.targetTime + node.timeWindow);
-                bool levelValid = isButton || (Mathf.Abs(playerLevel - node.targetLevel) <= node.levelTolerance);
+                bool timeValid = inputTime >= node.targetTime - 0.15f && inputTime <= node.targetTime + node.timeWindow;
+                bool levelValid = discrete || (Mathf.Abs(playerLevel - node.targetLevel) <= node.levelTolerance);
 
                 if (timeValid && levelValid)
                 {
@@ -326,10 +414,8 @@ public class DJPipelineEvaluator : MonoBehaviour
 
         if (normVal >= 0f && ctrlObj is IResaltable resaltable)
         {
-            int currentLevel = Mathf.RoundToInt(Mathf.Clamp01(normVal) * 9f) + 1;
-            float distancia = Mathf.Abs(currentLevel - node.targetLevel);
-            float cercania = 1f - Mathf.Clamp01(distancia / 9f);
-            resaltable.SetProximidadColor(cercania);
+            int currentLevel = DJPipelineRules.ControlLevel(normVal);
+            resaltable.SetProximidadColor(DJPipelineRules.ControlProximity(currentLevel, node.targetLevel));
         }
         else if (ctrlObj is IResaltable btnResaltable)
         {
@@ -342,7 +428,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         currentCombo++;
         currentScore += 100 * currentCombo;
         Debug.Log($"<color=green>[HIT!]</color> Control: {node.targetControl} | Nivel Objetivo: {node.targetLevel} | Alcanzado: {levelReached} | Combo: {currentCombo}");
-        bridge?.SendPipelineHit(node.targetControl.ToString(), currentCombo);
+        if (bridge != null) bridge.SendPipelineHit(node.targetControl);
 
         foreach (var mapeo in mapeoControlAObjeto)
         {
