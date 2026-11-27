@@ -49,17 +49,23 @@ public class DJ_DeckController : MonoBehaviour
     internal void NotifyPipelinePlaybackStarted()
     {
         isPlaying = true;
+        if (playButton != null) playButton.SetToggleState(true);
     }
 
-    internal void ResetPracticeTransport()
+    internal void ResetTransport()
     {
         isPlaying = false;
         if (playButton != null) playButton.ForceUnpress();
+        UpdateLoopButtonVisual(DJ_Manager.LoopState.Off);
     }
 
     public void OnPlayButtonPressed()
     {
-        if (djManager == null || PracticeControlsLocked()) return;
+        if (djManager == null || TransportControlsLocked())
+        {
+            if (playButton != null) playButton.SetToggleState(isPlaying);
+            return;
+        }
 
         int songToPlay = (currentSongIndex >= 0) ? currentSongIndex : defaultSongIndex;
 
@@ -80,7 +86,7 @@ public class DJ_DeckController : MonoBehaviour
 
     public void OnCueButtonPressed()
     {
-        if (djManager == null || PracticeControlsLocked()) return;
+        if (djManager == null || TransportControlsLocked()) return;
 
         DJPipelineEvaluator evaluator = DJPipelineEvaluator.Instance;
         if (evaluator != null && evaluator.HeadsetSuspended) return;
@@ -101,8 +107,8 @@ public class DJ_DeckController : MonoBehaviour
 
     public void OnLoopButtonPressed()
     {
-        // The tutorial loop is driven by the IN, OUT and FIN notes in the chart.
-        if (djManager == null || DJPipelineEvaluator.Instance?.InPractice == true) return;
+        // A locked chart drives the loop from its IN, OUT and FIN notes.
+        if (djManager == null || DJPipelineEvaluator.Instance?.InPractice == true || TransportControlsLocked()) return;
 
         DJ_Manager.LoopState currentLoopState = djManager.HandleLoopButton(channelNumber);
         UpdateLoopButtonVisual(currentLoopState);
@@ -114,9 +120,11 @@ public class DJ_DeckController : MonoBehaviour
         }
     }
 
-    private bool PracticeControlsLocked()
+    private bool TransportControlsLocked()
     {
         var evaluator = DJPipelineEvaluator.Instance;
+        if (djManager.IsChartReferenceTransportLocked(channelNumber) || evaluator?.CoopCountdownPending == true)
+            return true;
         return evaluator != null && evaluator.InPractice &&
             (evaluator.PracticeControlsLocked || channelNumber != evaluator.activeChart.referenceChannel);
     }

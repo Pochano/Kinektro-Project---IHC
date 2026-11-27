@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections.Generic;
 
 public enum DJControlTarget
@@ -69,7 +70,7 @@ public static class DJPipelineRules
         $"Puntos DJ: {djScore}\nPoses: {posesDone}/{posesAssigned}\nEquipo: {djScore + posesDone * PointsPerPose}";
 }
 
-public enum TutorialLoopStep { None, In, Out, Exit }
+public enum PipelineLoopStep { None, In, Out, Exit }
 
 [System.Serializable]
 public class PipelineNode
@@ -91,8 +92,9 @@ public class PipelineNode
     [Tooltip("Ventana de tiempo en segundos (ej. 0.5s)")]
     public float timeWindow = 0.5f;
 
-    [Tooltip("Fase de la nota Loop durante el tutorial.")]
-    public TutorialLoopStep tutorialLoopStep;
+    [FormerlySerializedAs("tutorialLoopStep")]
+    [Tooltip("Fase de la nota Loop dentro de la secuencia IN, OUT y FIN.")]
+    public PipelineLoopStep loopStep;
 
     [HideInInspector] public bool isSpawned = false;
     [HideInInspector] public bool isEvaluated = false;
@@ -112,5 +114,15 @@ public class DJPipelineChart : ScriptableObject
 
     [Tooltip("Canal que aporta el reloj FMOD. Se reinicia su pista al comenzar el chart.")]
     [Range(1, 2)] public int referenceChannel = 2;
+
+    [Tooltip("Protege la reproducción de la pista de referencia contra pausas y saltos.")]
+    public bool lockReferenceTransport;
+
+    [Tooltip("Permite ajustar el tempo de la pista sin desbloquear el transporte.")]
+    public bool allowReferenceTempo;
+
+    [Tooltip("Final de la ronda en segundos de FMOD. Cero termina al resolver la última nota.")]
+    [Min(0f)] public float roundEndTime;
+
     public List<PipelineNode> nodes = new List<PipelineNode>();
 }

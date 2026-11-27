@@ -130,6 +130,16 @@ public class FXSelector : MonoBehaviour
         UpdateVisualColor();
     }
 
+    internal void ResetForRound()
+    {
+        armedEffect = 0;
+        Deactivate();
+        if (fxButtons == null) return;
+
+        foreach (var button in fxButtons)
+            if (button != null) button.ForceUnpress();
+    }
+
     private void ApplyArmedEffect()
     {
         if (djManager == null || armedEffect <= 0) return;

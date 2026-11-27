@@ -41,11 +41,11 @@ public class PipelineLaneNoteUI : MonoBehaviour
 
         if (levelText != null)
         {
-            levelText.text = node.tutorialLoopStep switch
+            levelText.text = node.loopStep switch
             {
-                TutorialLoopStep.In => "IN",
-                TutorialLoopStep.Out => "OUT",
-                TutorialLoopStep.Exit => "FIN",
+                PipelineLoopStep.In => "IN",
+                PipelineLoopStep.Out => "OUT",
+                PipelineLoopStep.Exit => "FIN",
                 _ => DJPipelineRules.IsDiscrete(node.targetControl) ? "ACT" : node.targetLevel.ToString()
             };
         }

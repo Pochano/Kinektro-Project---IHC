@@ -110,22 +110,12 @@ public class CrossPC_KinectBridge : MonoBehaviour
     public List<string> posesBaileLibre = new List<string>();
 
     private GameObject canvasPromptGO;
+    private bool playerCalibrated;
     private Text textoEstado;
     private Text promptPoseText;
     private Text promptResultadoText;
-
-    // Cola de gestos pedidos por el pipeline: antes, un PIPELINE_HIT nuevo cortaba en
-    // seco (StopCoroutine) lo que estuviera en pantalla, sin mostrar nunca su resultado
-    // si el jugador A encadenaba aciertos mas rapido de lo que le damos tiempo a B para
-    // gesticular (segundosParaHacerGesto + 1s) - eso hacia que la confirmacion de una
-    // pose pareciera "correrse" a la pose siguiente, o directamente no aparecer nunca.
-    // Ahora cada gesto pedido se encola y se procesa en orden: si llega uno nuevo
-    // mientras el anterior sigue en pantalla, le pedimos a ese que se resuelva YA
-    // (evaluando lo que se este reconociendo en ese instante) en vez de descartarlo.
-    private readonly Queue<string> colaDeGestos = new Queue<string>();
-    private Coroutine procesadorDeGestosCoroutine;
     private Coroutine promptCoroutineActual;
-    private bool interrupcionSolicitada = false;
+    private Coroutine baileLibreCoroutine;
 
     // Esqueleto en vivo, chico, abajo a la izquierda de la pantalla de juego: para que
     // el jugador vea en todo momento los movimientos que esta haciendo (no solo cuando
@@ -784,8 +774,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         if (Time.time >= proximoPingTiempo)
         {
-            bool ready = KinektroSession.Role == KinektroRole.GamePc && canvasPromptGO.activeInHierarchy;
-            SendOnce(ready ? "PLAYER_READY" : "PING");
+            SendPlayerReadiness();
             proximoPingTiempo = Time.time + INTERVALO_PING;
         }
 
@@ -911,6 +900,19 @@ public class CrossPC_KinectBridge : MonoBehaviour
     // Llamado desde PoseMapperUI apenas termina la calibracion del jugador nuevo: muestra
     // esta pantalla (propia, con fondo opaco) con el mensaje de espera hasta que el
     // Jugador A arranque el pipeline.
+    internal void SetPlayerCalibrated(bool calibrated)
+    {
+        playerCalibrated = calibrated;
+        SendPlayerReadiness();
+    }
+
+    private void SendPlayerReadiness()
+    {
+        bool ready = KinektroSession.Role == KinektroRole.GamePc && playerCalibrated &&
+            canvasPromptGO != null && canvasPromptGO.activeInHierarchy;
+        SendOnce(ready ? "PLAYER_READY" : "PING");
+    }
+
     public void MostrarPantallaJuego()
     {
         if (canvasPromptGO == null) return;

@@ -58,7 +58,7 @@ public class TurntableDeck : MonoBehaviour
     {
         if (currentVinyl != null && currentVinyl.metadata != null)
         {
-            float speedMultiplier = Mathf.Lerp(0.84f, 1.16f, currentFaderValue);
+            float speedMultiplier = DJ_Manager.TempoMultiplier(currentFaderValue);
             float realTimeBPM = currentVinyl.metadata.baseBPM * speedMultiplier;
             float pitchPercentage = (currentFaderValue - 0.5f) * 2f;
 

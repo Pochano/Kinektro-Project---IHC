@@ -419,6 +419,9 @@ public class PoseMapperUI : MonoBehaviour
         botonAgregarVariante.interactable = false;
         botonCalibrar.interactable = false;
 
+        var kinectBridge = FindObjectOfType<CrossPC_KinectBridge>();
+        kinectBridge?.SetPlayerCalibrated(false);
+        CalibracionJugador.Limpiar();
         var personaNeutral = new Dictionary<string, float>();
         var personaExtremo = new Dictionary<string, float>();
 
@@ -426,22 +429,31 @@ public class PoseMapperUI : MonoBehaviour
         yield return new WaitForSeconds(0.6f);
         yield return StartCoroutine(CapturarAngulosPromedio(personaExtremo, nombrePoseCalibExtrema));
 
-        CalibracionJugador.Calibrar(personaNeutral, personaExtremo, perfilNeutral.promedios, perfilExtremo.promedios);
-        SetEstado("¡Calibracion lista! Pasando a la pantalla de juego...", new Color(0.3f, 1f, 0.45f));
+        if (personaNeutral.Count > 0 && personaExtremo.Count > 0)
+            CalibracionJugador.Calibrar(personaNeutral, personaExtremo, perfilNeutral.promedios, perfilExtremo.promedios);
+
+        if (CalibracionJugador.Calibrada)
+        {
+            SetEstado("¡Calibracion lista! Pasando a la pantalla de juego...", new Color(0.3f, 1f, 0.45f));
+            yield return new WaitForSeconds(1.5f);
+            if (canvasMapeoGO != null) canvasMapeoGO.SetActive(false);
+
+            if (kinectBridge != null)
+            {
+                kinectBridge.MostrarPantallaJuego();
+                kinectBridge.SetPlayerCalibrated(true);
+            }
+        }
+        else
+        {
+            SetEstado("Kinect no registró ambas poses. Ponte frente al sensor y vuelve a calibrar.",
+                new Color(1f, 0.3f, 0.45f));
+        }
 
         botonGrabar.interactable = true;
         botonAgregarVariante.interactable = true;
         botonCalibrar.interactable = true;
         grabando = false;
-
-        // Terminada la calibracion, esta pantalla de mapeo/debug ya cumplio su proposito -
-        // se oculta para dejar ver limpio el prompt de poses del pipeline (el Canvas que
-        // arma CrossPC_KinectBridge). Se puede volver a traer con la tecla M.
-        yield return new WaitForSeconds(1.5f);
-        if (canvasMapeoGO != null) canvasMapeoGO.SetActive(false);
-
-        var kinectBridge = FindObjectOfType<CrossPC_KinectBridge>();
-        if (kinectBridge != null) kinectBridge.MostrarPantallaJuego();
     }
 
     // Cuenta regresiva + ventana de captura, igual que GrabarPoseRoutine pero para UNA
@@ -467,6 +479,13 @@ public class PoseMapperUI : MonoBehaviour
 
         while (tiempoVentana < ventanaCapturaSegundos)
         {
+            tiempoVentana += Time.deltaTime;
+            if (dataSource is KinectUdpReceiver receiver && !receiver.HasRecentJointData)
+            {
+                yield return null;
+                continue;
+            }
+
             var angulos = JointAngleCalculator.CalcularAngulos(dataSource);
             foreach (var kv in angulos)
             {
@@ -474,7 +493,6 @@ public class PoseMapperUI : MonoBehaviour
                 suma[kv.Key] += kv.Value;
                 cuenta[kv.Key]++;
             }
-            tiempoVentana += Time.deltaTime;
             yield return null;
         }
 

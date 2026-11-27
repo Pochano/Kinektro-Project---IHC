@@ -1,0 +1,320 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c795e00d0b1b7149ad5e8487b38bb5a, type: 3}
+  m_Name: Pipeline_Magia
+  m_EditorClassIdentifier:
+  trackName: "Magia"
+  referenceEvent:
+    Guid:
+      Data1: 1790670213
+      Data2: 1318461036
+      Data3: -79626870
+      Data4: 1046199434
+    Path: "event:/Magia"
+  referenceChannel: 1
+  lockReferenceTransport: 1
+  allowReferenceTempo: 1
+  roundEndTime: 104.708
+  nodes:
+  - targetTime: 4.063
+    targetControl: 6
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 1.65
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 7.934
+    targetControl: 4
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 1.6
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 11.805
+    targetControl: 1
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 1.7
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 15.676
+    targetControl: 5
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 1.7
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 17.611
+    targetControl: 2
+    targetLevel: 6
+    levelTolerance: 0
+    timeWindow: 1.45
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 19.547
+    targetControl: 6
+    targetLevel: 5
+    levelTolerance: 1
+    timeWindow: 1.6
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 21.482
+    targetControl: 10
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 23.418
+    targetControl: 3
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 1.65
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 25.837
+    targetControl: 4
+    targetLevel: 4
+    levelTolerance: 1
+    timeWindow: 1.05
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 27.289
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.2
+    loopStep: 1
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 29.224
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.2
+    loopStep: 2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 31.160
+    targetControl: 1
+    targetLevel: 5
+    levelTolerance: 1
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 33.095
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.15
+    loopStep: 3
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 35.031
+    targetControl: 4
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.15
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 36.966
+    targetControl: 6
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 38.902
+    targetControl: 1
+    targetLevel: 8
+    levelTolerance: 0
+    timeWindow: 1.4
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 43.257
+    targetControl: 5
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.4
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 46.644
+    targetControl: 3
+    targetLevel: 8
+    levelTolerance: 0
+    timeWindow: 1.55
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 50.515
+    targetControl: 4
+    targetLevel: 5
+    levelTolerance: 1
+    timeWindow: 1.6
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 54.386
+    targetControl: 6
+    targetLevel: 4
+    levelTolerance: 1
+    timeWindow: 1.65
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 56.321
+    targetControl: 2
+    targetLevel: 4
+    levelTolerance: 0
+    timeWindow: 1.45
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 58.257
+    targetControl: 3
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.7
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 60.192
+    targetControl: 10
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 62.127
+    targetControl: 1
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.65
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 65.998
+    targetControl: 4
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 1.65
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 69.869
+    targetControl: 5
+    targetLevel: 5
+    levelTolerance: 1
+    timeWindow: 1.65
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 72.289
+    targetControl: 6
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.05
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 73.740
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.2
+    loopStep: 1
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 75.676
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.2
+    loopStep: 2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 77.611
+    targetControl: 4
+    targetLevel: 4
+    levelTolerance: 1
+    timeWindow: 1.45
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 79.547
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.15
+    loopStep: 3
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 81.482
+    targetControl: 4
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.0
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 82.934
+    targetControl: 6
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 84.869
+    targetControl: 1
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 87.289
+    targetControl: 5
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 89.224
+    targetControl: 3
+    targetLevel: 8
+    levelTolerance: 1
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 93.095
+    targetControl: 4
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 95.031
+    targetControl: 6
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 96.966
+    targetControl: 5
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.35
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 99.386
+    targetControl: 1
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 1.55
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 102.773
+    targetControl: 3
+    targetLevel: 5
+    levelTolerance: 1
+    timeWindow: 1.45
+    isSpawned: 0
+    isEvaluated: 0
