@@ -335,7 +335,8 @@ public class DJPipelineEvaluator : MonoBehaviour
 
         if (activeChart == null || djManager == null ||
             !djManager.TryStartPipelineReference(activeChart.referenceChannel, out referenceTrack,
-                activeChart.referenceEvent, fixedClock: InPractice || activeChart.lockReferenceTransport))
+                activeChart.referenceEvent, fixedClock: InPractice || activeChart.lockReferenceTransport,
+                allowTempoChanges: !InPractice && activeChart.allowReferenceTempo))
         {
             Debug.LogWarning("[PIPELINE] No hay una pista FMOD de referencia disponible para el chart.");
             return;
@@ -514,7 +515,7 @@ public class DJPipelineEvaluator : MonoBehaviour
             if (songTimer > node.targetTime + node.timeWindow)
             {
                 node.isEvaluated = true;
-                ApplyTutorialLoopStep(node);
+                ApplyChartAction(node, hit: false);
                 OnNodeMissed(node);
             }
             else if (songTimer >= node.targetTime - anticipacionResaltado)
@@ -554,10 +555,19 @@ public class DJPipelineEvaluator : MonoBehaviour
         ActualizarColorPorValorActual(note);
     }
 
-    private void ApplyTutorialLoopStep(PipelineNode note)
+    private void ApplyChartAction(PipelineNode note, bool hit)
     {
-        if (InPractice && note.targetControl == DJControlTarget.LoopToggle_Ch1)
-            djManager.ApplyTutorialLoopStep(note.tutorialLoopStep, note.targetTime);
+        if (note.targetControl == DJControlTarget.LoopToggle_Ch1 && note.loopStep != PipelineLoopStep.None &&
+            (InPractice || hit || note.loopStep == PipelineLoopStep.Exit))
+        {
+            djManager.ApplyPipelineLoopStep(note.loopStep, note.targetTime, resumeChartPosition: !InPractice);
+        }
+
+        if (!hit && activeChart.allowReferenceTempo && note.targetControl == DJControlTarget.ResetTempo_Ch1 &&
+            FindMappedControl(DJControlTarget.TempoFader_Ch1) is VR_Fader tempoFader)
+        {
+            tempoFader.ResetFaderToDefault();
+        }
     }
 
     private void CompleteUnresolvedNotes()
@@ -660,7 +670,7 @@ public class DJPipelineEvaluator : MonoBehaviour
                 if (timeValid && levelValid)
                 {
                     node.isEvaluated = true;
-                    ApplyTutorialLoopStep(node);
+                    ApplyChartAction(node, hit: true);
                     OnNodeHit(node, playerLevel);
                     return;
                 }

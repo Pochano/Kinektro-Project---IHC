@@ -107,7 +107,7 @@ public class DJ_DeckController : MonoBehaviour
 
     public void OnLoopButtonPressed()
     {
-        // The tutorial loop is driven by the IN, OUT and FIN notes in the chart.
+        // A locked chart drives the loop from its IN, OUT and FIN notes.
         if (djManager == null || DJPipelineEvaluator.Instance?.InPractice == true || TransportControlsLocked()) return;
 
         DJ_Manager.LoopState currentLoopState = djManager.HandleLoopButton(channelNumber);
@@ -123,7 +123,7 @@ public class DJ_DeckController : MonoBehaviour
     private bool TransportControlsLocked()
     {
         var evaluator = DJPipelineEvaluator.Instance;
-        if (djManager.IsCoopReferenceLocked(channelNumber) || evaluator?.CoopCountdownPending == true)
+        if (djManager.IsChartReferenceTransportLocked(channelNumber) || evaluator?.CoopCountdownPending == true)
             return true;
         return evaluator != null && evaluator.InPractice &&
             (evaluator.PracticeControlsLocked || channelNumber != evaluator.activeChart.referenceChannel);

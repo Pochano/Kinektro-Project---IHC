@@ -2177,7 +2177,7 @@ MonoBehaviour:
   activeColor: {r: 0.10980393, g: 0.882353, b: 0.07450981, a: 1}
   avisoColor: {r: 1, g: 0.08, b: 0.08, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 9
 --- !u!1 &258303616
 GameObject:
   m_ObjectHideFlags: 0
@@ -3035,7 +3035,7 @@ MonoBehaviour:
   activeColor: {r: 0, g: 1, b: 0, a: 1}
   avisoColor: {r: 1, g: 0.08, b: 0.08, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 10
 --- !u!114 &332164464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10082,7 +10082,7 @@ MonoBehaviour:
   - control: 9
     objetoControl: {fileID: 245165080}
   - control: 10
-    objetoControl: {fileID: 332164464}
+    objetoControl: {fileID: 332164463}
   - control: 11
     objetoControl: {fileID: 7304252867255619036}
   - control: 12
@@ -26948,7 +26948,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   offColor: {r: 1, g: 1, b: 1, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 2
 --- !u!65 &8277052046720047383
 BoxCollider:
   m_ObjectHideFlags: 0
