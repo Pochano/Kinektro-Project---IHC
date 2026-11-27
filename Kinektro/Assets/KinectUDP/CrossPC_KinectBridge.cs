@@ -180,6 +180,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
     private bool conectadoPrevio = true;
 
     private UdpClient udpClient;
+    private IPAddress pairedPeer;
     private Thread receiveThread;
     private volatile bool running = false;
 
@@ -193,13 +194,22 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
     void Start()
     {
-        udpClient = new UdpClient(listenPort);
-        running = true;
-        receiveThread = new Thread(ReceiveLoop);
-        receiveThread.IsBackground = true;
-        receiveThread.Start();
-
         ConstruirUIPrompt();
+        if (KinektroSession.Role != KinektroRole.TutorialPc)
+        {
+            if (KinektroSession.Role == KinektroRole.GamePc)
+            {
+                pairedPeer = KinektroSession.Peer;
+                if (pairedPeer != null) remoteIP = pairedPeer.ToString();
+            }
+
+            udpClient = new UdpClient(listenPort);
+            running = true;
+            receiveThread = new Thread(ReceiveLoop);
+            receiveThread.IsBackground = true;
+            receiveThread.Start();
+        }
+
         ConstruirUIConexion();
 
         if (poseIdentifier == null) poseIdentifier = FindObjectOfType<PoseIdentifier>();
@@ -619,6 +629,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
             try
             {
                 byte[] data = udpClient.Receive(ref anyIP);
+                if (pairedPeer != null && !pairedPeer.Equals(anyIP.Address)) continue;
                 string message = Encoding.UTF8.GetString(data);
 
                 lock (queueLock)
@@ -659,7 +670,8 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         if (Time.time >= proximoPingTiempo)
         {
-            SendOnce("PING");
+            bool ready = KinektroSession.Role == KinektroRole.GamePc && canvasPromptGO.activeInHierarchy;
+            SendOnce(ready ? "PLAYER_READY" : "PING");
             proximoPingTiempo = Time.time + INTERVALO_PING;
         }
 
@@ -798,7 +810,10 @@ public class CrossPC_KinectBridge : MonoBehaviour
         {
             textoEstado.gameObject.SetActive(true);
             textoEstado.color = Color.white;
-            textoEstado.text = PipelineActive ? "Esperando el siguiente reto..." : "Esperando al Jugador A...";
+            string idle = KinektroSession.Role == KinektroRole.TutorialPc
+                ? "Presiona P para practicar las poses."
+                : "Esperando al Jugador A...";
+            textoEstado.text = PipelineActive ? "Esperando el siguiente reto..." : idle;
         }
     }
 
@@ -1125,7 +1140,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         }
     }
 
-    void OnApplicationQuit()
+    void OnDestroy()
     {
         running = false;
         udpClient?.Close();

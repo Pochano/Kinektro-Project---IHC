@@ -42,6 +42,8 @@ public class FuserBeatbarUI : MonoBehaviour
         public int currentBeat = 0;
         public int currentBar = 0;
         public float currentBPM = 120f;
+        public int beatPositionMs;
+        public int beatsPerBar = 4;
     }
 
     private void Start()
@@ -55,12 +57,23 @@ public class FuserBeatbarUI : MonoBehaviour
 
         if (activeInstance.isValid() && timelineInfo != null)
         {
-            currentTimelineBeat = timelineInfo.currentBeat;
-            currentTimelineBar = timelineInfo.currentBar;
-            if (timelineInfo.currentBPM > 0) currentBPM = timelineInfo.currentBPM;
+            if (activeInstance.getTimelinePosition(out int positionMs) != FMOD.RESULT.OK) return;
 
-            if (activeInstance.getTimelinePosition(out int positionMs) == FMOD.RESULT.OK)
-                UpdateTicksPosition(positionMs / 1000f * (currentBPM / 60f));
+            float beatPosition;
+            int beatsPerBar;
+            lock (timelineInfo)
+            {
+                currentTimelineBeat = timelineInfo.currentBeat;
+                currentTimelineBar = timelineInfo.currentBar;
+                currentBPM = timelineInfo.currentBPM;
+                beatsPerBar = timelineInfo.beatsPerBar;
+                int anchorBeat = currentTimelineBar > 0
+                    ? (currentTimelineBar - 1) * beatsPerBar + (currentTimelineBeat - 1)
+                    : 0;
+                beatPosition = anchorBeat + (positionMs - timelineInfo.beatPositionMs) / 1000f * (currentBPM / 60f);
+            }
+
+            UpdateTicksPosition(beatPosition, beatsPerBar);
         }
     }
 
@@ -88,7 +101,7 @@ public class FuserBeatbarUI : MonoBehaviour
         }
     }
 
-    private void UpdateTicksPosition(float currentBeatPosition)
+    private void UpdateTicksPosition(float currentBeatPosition, int beatsPerBar)
     {
         if (pooledTicks.Count == 0) return;
 
@@ -109,7 +122,7 @@ public class FuserBeatbarUI : MonoBehaviour
             int beatIndex = Mathf.RoundToInt(currentBeatPosition + ((moduloX - visualPixelOffset) / pixelsPerBeat));
 
             // Beat 1 del compás (cada 4 beats) = Barra gruesa principal
-            if (beatIndex % 4 == 0)
+            if (beatIndex % beatsPerBar == 0)
             {
                 pooledTicks[i].sizeDelta = new Vector2(accentTickWidth, accentTickHeight);
             }
@@ -168,9 +181,14 @@ public class FuserBeatbarUI : MonoBehaviour
             if (type == FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT)
             {
                 var parameter = (FMOD.Studio.TIMELINE_BEAT_PROPERTIES)Marshal.PtrToStructure(parameterPtr, typeof(FMOD.Studio.TIMELINE_BEAT_PROPERTIES));
-                timelineInfo.currentBeat = parameter.beat;
-                timelineInfo.currentBar = parameter.bar;
-                timelineInfo.currentBPM = parameter.tempo;
+                lock (timelineInfo)
+                {
+                    timelineInfo.currentBeat = parameter.beat;
+                    timelineInfo.currentBar = parameter.bar;
+                    if (parameter.tempo > 0) timelineInfo.currentBPM = parameter.tempo;
+                    timelineInfo.beatPositionMs = parameter.position;
+                    timelineInfo.beatsPerBar = parameter.timesignatureupper > 0 ? parameter.timesignatureupper : 4;
+                }
             }
         }
         return FMOD.RESULT.OK;

@@ -53,7 +53,7 @@ public class DJPipelineVisualSpawner : MonoBehaviour
         {
             PipelineNode node = nodes[i];
 
-            if (!node.isSpawned && !node.isEvaluated && currentTime >= (node.targetTime - leadTime))
+            if (!node.isSpawned && !node.isEvaluated && evaluator.CanShowNote(node) && currentTime >= node.targetTime - leadTime)
             {
                 node.isSpawned = true;
                 SpawnNodeVisual(node);

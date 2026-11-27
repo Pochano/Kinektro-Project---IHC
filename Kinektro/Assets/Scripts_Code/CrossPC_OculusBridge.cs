@@ -52,6 +52,9 @@ public class CrossPC_OculusBridge : MonoBehaviour
     public DJ_Manager djManager;
 
     private UdpClient udpClient;
+    private IPAddress pairedPeer;
+    private bool peerReady;
+    internal bool PeerReady => peerReady && Time.time - ultimoRecibidoTiempo < UMBRAL_DESCONEXION;
     private Thread receiveThread;
     private volatile bool running = false;
 
@@ -96,6 +99,12 @@ public class CrossPC_OculusBridge : MonoBehaviour
 
     void Start()
     {
+        if (KinektroSession.Role == KinektroRole.GameVr)
+        {
+            pairedPeer = KinektroSession.Peer;
+            if (pairedPeer != null) remoteIP = pairedPeer.ToString();
+        }
+
         udpClient = new UdpClient(listenPort);
         running = true;
         receiveThread = new Thread(ReceiveLoop);
@@ -201,7 +210,8 @@ public class CrossPC_OculusBridge : MonoBehaviour
 
         if (conectadoPrevio && !conectadoAhora)
         {
-            DJPipelineEvaluator.Instance?.AbortarPipeline();
+            peerReady = false;
+            if (DJPipelineEvaluator.Instance != null) DJPipelineEvaluator.Instance.AbortarPipeline();
         }
 
         conectadoPrevio = conectadoAhora;
@@ -216,6 +226,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
             try
             {
                 byte[] data = udpClient.Receive(ref anyIP);
+                if (pairedPeer != null && !pairedPeer.Equals(anyIP.Address)) continue;
                 string message = Encoding.UTF8.GetString(data);
 
                 lock (queueLock)
@@ -274,7 +285,12 @@ public class CrossPC_OculusBridge : MonoBehaviour
         switch (parts[0])
         {
             case "PING":
+                if (pairedPeer != null) peerReady = false;
                 break; // solo sirve para confirmar que la PC B sigue conectada
+
+            case "PLAYER_READY":
+                peerReady = true;
+                break;
 
             case "PIPELINE_OPEN_ACK":
                 if (IsCurrentPipeline(parts))
@@ -509,7 +525,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
         }
     }
 
-    void OnApplicationQuit()
+    void OnDestroy()
     {
         running = false;
         udpClient?.Close();

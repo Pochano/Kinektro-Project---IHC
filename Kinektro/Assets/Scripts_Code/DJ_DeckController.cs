@@ -51,9 +51,15 @@ public class DJ_DeckController : MonoBehaviour
         isPlaying = true;
     }
 
+    internal void ResetPracticeTransport()
+    {
+        isPlaying = false;
+        if (playButton != null) playButton.ForceUnpress();
+    }
+
     public void OnPlayButtonPressed()
     {
-        if (djManager == null) return;
+        if (djManager == null || PracticeControlsLocked()) return;
 
         int songToPlay = (currentSongIndex >= 0) ? currentSongIndex : defaultSongIndex;
 
@@ -74,27 +80,29 @@ public class DJ_DeckController : MonoBehaviour
 
     public void OnCueButtonPressed()
     {
-        if (djManager == null) return;
+        if (djManager == null || PracticeControlsLocked()) return;
 
-        djManager.StopSong(channelNumber);
-        isPlaying = false;
+        DJPipelineEvaluator evaluator = DJPipelineEvaluator.Instance;
+        if (evaluator != null && evaluator.HeadsetSuspended) return;
 
-        if (playButton != null)
-        {
-            playButton.ForceUnpress();
-        }
+        int songToPlay = currentSongIndex >= 0 ? currentSongIndex : defaultSongIndex;
+        if (!djManager.RestartSongFromCue(channelNumber, songToPlay)) return;
 
-        // Notificación al Tutorial
+        isPlaying = true;
+        if (playButton != null) playButton.SetToggleState(true);
+        UpdateLoopButtonVisual(DJ_Manager.LoopState.Off);
+        if (evaluator != null) evaluator.OnDeckRestarted(channelNumber);
+
         if (TutorialManager.Instance != null) TutorialManager.Instance.OnCuePressed();
-
-        Debug.Log($"[Deck Ch{channelNumber}] CUE: Canción detenida.");
+        Debug.Log($"[Deck Ch{channelNumber}] CUE: reproduciendo desde el inicio.");
     }
 
     // --- CONTROL DE LOOP 3 ESTADOS ---
 
     public void OnLoopButtonPressed()
     {
-        if (djManager == null) return;
+        // The tutorial loop is driven by the IN, OUT and FIN notes in the chart.
+        if (djManager == null || DJPipelineEvaluator.Instance?.InPractice == true) return;
 
         DJ_Manager.LoopState currentLoopState = djManager.HandleLoopButton(channelNumber);
         UpdateLoopButtonVisual(currentLoopState);
@@ -104,6 +112,13 @@ public class DJ_DeckController : MonoBehaviour
         {
             TutorialManager.Instance.OnLoopStateChanged((int)currentLoopState);
         }
+    }
+
+    private bool PracticeControlsLocked()
+    {
+        var evaluator = DJPipelineEvaluator.Instance;
+        return evaluator != null && evaluator.InPractice &&
+            (evaluator.PracticeControlsLocked || channelNumber != evaluator.activeChart.referenceChannel);
     }
 
     private void UpdateLoopButtonVisual(DJ_Manager.LoopState state)

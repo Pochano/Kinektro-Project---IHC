@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c795e00d0b1b7149ad5e8487b38bb5a, type: 3}
+  m_Name: Pipeline_Tutorial_TeGusto
+  m_EditorClassIdentifier:
+  trackName: "Te gustó"
+  referenceEvent:
+    Guid:
+      Data1: 163083458
+      Data2: 1300622825
+      Data3: 1351659401
+      Data4: -474332482
+    Path: "event:/Te gustó"
+  referenceChannel: 1
+  nodes:
+  - targetTime: 3.54
+    targetControl: 6
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 2.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 7.74
+    targetControl: 1
+    targetLevel: 3
+    levelTolerance: 1
+    timeWindow: 2.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 11.34
+    targetControl: 5
+    targetLevel: 6
+    levelTolerance: 1
+    timeWindow: 2.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 14.34
+    targetControl: 4
+    targetLevel: 4
+    levelTolerance: 1
+    timeWindow: 2.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 17.34
+    targetControl: 3
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 2.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 20.34
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.65
+    tutorialLoopStep: 1
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 22.14
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.65
+    tutorialLoopStep: 2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 24.54
+    targetControl: 9
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 1.65
+    tutorialLoopStep: 3
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 27.54
+    targetControl: 1
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 2.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 29.94
+    targetControl: 6
+    targetLevel: 4
+    levelTolerance: 1
+    timeWindow: 2.05
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 32.34
+    targetControl: 5
+    targetLevel: 3
+    levelTolerance: 1
+    timeWindow: 2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 34.74
+    targetControl: 3
+    targetLevel: 5
+    levelTolerance: 1
+    timeWindow: 1.8
+    isSpawned: 0
+    isEvaluated: 0

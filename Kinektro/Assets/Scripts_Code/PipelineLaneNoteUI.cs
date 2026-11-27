@@ -41,7 +41,13 @@ public class PipelineLaneNoteUI : MonoBehaviour
 
         if (levelText != null)
         {
-            levelText.text = DJPipelineRules.IsDiscrete(node.targetControl) ? "ACT" : node.targetLevel.ToString();
+            levelText.text = node.tutorialLoopStep switch
+            {
+                TutorialLoopStep.In => "IN",
+                TutorialLoopStep.Out => "OUT",
+                TutorialLoopStep.Exit => "FIN",
+                _ => DJPipelineRules.IsDiscrete(node.targetControl) ? "ACT" : node.targetLevel.ToString()
+            };
         }
 
         Vector2 hitCenter = hitZoneRect != null ? hitZoneRect.anchoredPosition : Vector2.zero;
@@ -102,6 +108,9 @@ public class PipelineLaneNoteUI : MonoBehaviour
             // Filtro verde manteniendo la silueta del icono
             Color verdeHit = new Color(0.15f, 1f, 0.25f, 1f);
             if (controlIcon != null) controlIcon.color = verdeHit;
+            if (levelText != null && DJPipelineEvaluator.Instance != null && DJPipelineEvaluator.Instance.InPractice)
+                levelText.text = levelText.font != null && levelText.font.HasCharacter((char)0x2713, true)
+                    ? char.ConvertFromUtf32(0x2713) : "OK";
             if (backgroundBadge != null) backgroundBadge.color = new Color(0.05f, 0.45f, 0.12f, 1f);
         }
         else

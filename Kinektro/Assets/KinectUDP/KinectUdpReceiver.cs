@@ -166,10 +166,10 @@ public class KinectUdpReceiver : MonoBehaviour, IJointDataSource
         return "Unknown";
     }
 
-    void OnApplicationQuit()
+    void OnDestroy()
     {
         running = false;
-        udpClient.Close();
+        udpClient?.Close();
 
         if (receiveThread != null && receiveThread.IsAlive)
         {

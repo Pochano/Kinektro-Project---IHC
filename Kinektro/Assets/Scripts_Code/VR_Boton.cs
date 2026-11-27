@@ -106,7 +106,7 @@ public class VR_Boton : MonoBehaviour, IResaltable
             buttonMesh.localPosition = isToggled ? pressedPos : unpressedPos;
         }
 
-        if (gameObject.name.Contains("StartPipeline"))
+        if (!DJPracticeTutorial.HandlePhysicalStart(this) && gameObject.name.Contains("StartPipeline"))
         {
             if (DJPipelineEvaluator.Instance != null)
             {
@@ -135,6 +135,15 @@ public class VR_Boton : MonoBehaviour, IResaltable
         {
             buttonMesh.localPosition = unpressedPos;
         }
+    }
+
+    internal void SetToggleState(bool pressed)
+    {
+        if (type != ButtonType.Toggle || buttonMesh == null) return;
+
+        isToggled = pressed;
+        CalculatePressedPosition();
+        buttonMesh.localPosition = pressed ? pressedPos : unpressedPos;
     }
 
     public void ForceUnpress()

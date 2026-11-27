@@ -69,6 +69,8 @@ public static class DJPipelineRules
         $"Puntos DJ: {djScore}\nPoses: {posesDone}/{posesAssigned}\nEquipo: {djScore + posesDone * PointsPerPose}";
 }
 
+public enum TutorialLoopStep { None, In, Out, Exit }
+
 [System.Serializable]
 public class PipelineNode
 {
@@ -89,6 +91,9 @@ public class PipelineNode
     [Tooltip("Ventana de tiempo en segundos (ej. 0.5s)")]
     public float timeWindow = 0.5f;
 
+    [Tooltip("Fase de la nota Loop durante el tutorial.")]
+    public TutorialLoopStep tutorialLoopStep;
+
     [HideInInspector] public bool isSpawned = false;
     [HideInInspector] public bool isEvaluated = false;
 
@@ -101,6 +106,9 @@ public class PipelineNode
 public class DJPipelineChart : ScriptableObject
 {
     public string trackName;
+
+    [Tooltip("Evento FMOD de la pista para la que se hizo el chart. Se puede dejar vacio para usar la pista del deck.")]
+    public FMODUnity.EventReference referenceEvent;
 
     [Tooltip("Canal que aporta el reloj FMOD. Se reinicia su pista al comenzar el chart.")]
     [Range(1, 2)] public int referenceChannel = 2;

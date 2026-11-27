@@ -17,10 +17,18 @@ MonoBehaviour:
     displayName: Eq_Low_Ch1
     icon: {fileID: 21300000, guid: a7ca3b5ad5f218b45aec33ec2c9b8ab8, type: 3}
     badgeColor: {r: 0.8490566, g: 0.8197992, b: 0.66482735, a: 0}
+  - target: 2
+    displayName: Tempo_Fader_Ch1
+    icon: {fileID: 21300000, guid: dffd447f2b7c45f7b3c929da22c6ce29, type: 3}
+    badgeColor: {r: 0.07058824, g: 0.7019608, b: 0.9607843, a: 0}
   - target: 3
     displayName: Gain_Ch1
     icon: {fileID: 21300000, guid: c65615347203f7f4681029f089501585, type: 3}
     badgeColor: {r: 0.85098046, g: 0.8196079, b: 0.6666667, a: 0}
+  - target: 5
+    displayName: Eq_Mid_Ch1
+    icon: {fileID: 21300000, guid: c1d60a755c464e45be29f939ae40cebb, type: 3}
+    badgeColor: {r: 0.07058824, g: 0.7019608, b: 0.9607843, a: 0}
   - target: 6
     displayName: Eq_High_Ch1
     icon: {fileID: 21300000, guid: 251fda70ed608164f94a6cf1a5645a92, type: 3}
@@ -41,3 +49,19 @@ MonoBehaviour:
     displayName: Loop_Toogle_Ch1
     icon: {fileID: 21300000, guid: 54e9ae8b73f99c54f8036eec1a9adbc7, type: 3}
     badgeColor: {r: 0.85098046, g: 0.8196079, b: 0.6666667, a: 0}
+  - target: 10
+    displayName: Reset_Tempo_Ch1
+    icon: {fileID: 21300000, guid: 6658277c98d34ca89c5dd71a93404378, type: 3}
+    badgeColor: {r: 0.07058824, g: 0.7019608, b: 0.9607843, a: 0}
+  - target: 11
+    displayName: Load_Vinyl_Ch1
+    icon: {fileID: 21300000, guid: a7adbd4ff5bd464aa01c3eb518e6aa6b, type: 3}
+    badgeColor: {r: 0.07058824, g: 0.7019608, b: 0.9607843, a: 0}
+  - target: 18
+    displayName: Play Ch2
+    icon: {fileID: 21300000, guid: eb1026d5d2db5954abdd9c8a7b5ae67e, type: 3}
+    badgeColor: {r: 0.7, g: 0.35, b: 0.1, a: 1}
+  - target: 19
+    displayName: CUE Ch2
+    icon: {fileID: 21300000, guid: 790a47498d4e91d4dbcf56130316b078, type: 3}
+    badgeColor: {r: 0.7, g: 0.35, b: 0.1, a: 1}
