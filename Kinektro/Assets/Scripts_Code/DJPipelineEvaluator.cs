@@ -33,8 +33,15 @@ public class DJPipelineEvaluator : MonoBehaviour
     [Header("UI de Cuenta Regresiva (Opcional)")]
     public TextMeshProUGUI countdownText;
 
+    [SerializeField] private Canvas roundPanelCanvas;
+
     private TextMeshProUGUI scoreComboText;
-    private TextMeshProUGUI teamScoreInVR;
+    private GameObject roundPanel;
+    private TextMeshProUGUI roundSummary;
+    private Button rematchButton;
+    private Button menuButton;
+
+    internal KinektroGameScene RoundFlow { get; set; }
 
     [Header("Puntuación")]
     public int currentScore = 0;
@@ -85,6 +92,7 @@ public class DJPipelineEvaluator : MonoBehaviour
     private void ConstruirUIBasica()
     {
         var canvasGO = new GameObject("Pipeline_HUD_Canvas");
+        canvasGO.transform.SetParent(transform, false);
         var canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = canvasGO.AddComponent<CanvasScaler>();
@@ -130,41 +138,79 @@ public class DJPipelineEvaluator : MonoBehaviour
         scoreComboText.alignment = TextAlignmentOptions.TopLeft;
         scoreComboText.color = Color.white;
 
-        FuserBeatbarUI beatbar = djManager != null ? djManager.fuserBeatbarUI : null;
-        if (beatbar == null || !beatbar.TryGetComponent(out Canvas beatbarCanvas) ||
-            beatbarCanvas.renderMode != RenderMode.WorldSpace)
-            return;
+        Canvas worldCanvas = roundPanelCanvas;
+        if (worldCanvas == null)
+        {
+            worldCanvas = CreateRoundCanvasFromBeatbar();
+            if (worldCanvas == null) return;
+        }
+        var rect = (RectTransform)worldCanvas.transform;
+        worldCanvas.worldCamera = Camera.main;
+        if (worldCanvas.TryGetComponent(out CanvasScaler worldScaler))
+            worldScaler.dynamicPixelsPerUnit = 2f;
+
+        var background = KinektroGameScene.CreateRoundRect("Fondo", rect, Vector2.zero, rect.sizeDelta)
+            .gameObject.AddComponent<Image>();
+        background.color = new Color(0.04f, 0.055f, 0.11f, 0.98f);
+        background.raycastTarget = false;
 
         if (countdownText.transform.parent == canvasGO.transform)
         {
             var countdownRect = countdownText.rectTransform;
-            countdownText.gameObject.layer = beatbar.gameObject.layer;
-            countdownRect.SetParent(beatbar.transform, false);
-            countdownRect.sizeDelta = new Vector2(860f, 310f);
+            countdownRect.SetParent(rect, false);
+            countdownRect.anchoredPosition = new Vector2(0f, 20f);
+            countdownRect.sizeDelta = new Vector2(640f, 230f);
             countdownText.enableAutoSizing = true;
-            countdownText.fontSizeMin = 38f;
-            countdownText.fontSizeMax = 180f;
+            countdownText.fontSizeMin = 30f;
+            countdownText.fontSizeMax = 124f;
             countdownText.raycastTarget = false;
         }
 
-        var resultGO = new GameObject("TeamScoreVR", typeof(RectTransform));
-        resultGO.layer = beatbar.gameObject.layer;
-        resultGO.transform.SetParent(beatbar.transform, false);
-        var resultRT = resultGO.GetComponent<RectTransform>();
-        resultRT.anchorMin = resultRT.anchorMax = resultRT.pivot = new Vector2(0.5f, 1f);
-        resultRT.anchoredPosition = new Vector2(0f, -12f);
-        resultRT.sizeDelta = new Vector2(870f, 154f);
+        roundSummary = KinektroGameScene.CreateRoundRect("Resumen", rect, new Vector2(0f, 43f),
+            new Vector2(647f, 215f)).gameObject.AddComponent<TextMeshProUGUI>();
+        roundSummary.font = scoreComboText.font;
+        roundSummary.fontStyle = FontStyles.Bold;
+        roundSummary.alignment = TextAlignmentOptions.Center;
+        roundSummary.color = Color.white;
+        roundSummary.enableAutoSizing = true;
+        roundSummary.fontSizeMin = 23f;
+        roundSummary.fontSizeMax = 36f;
+        roundSummary.raycastTarget = false;
+        roundSummary.gameObject.SetActive(false);
 
-        teamScoreInVR = resultGO.AddComponent<TextMeshProUGUI>();
-        teamScoreInVR.font = scoreComboText.font;
-        teamScoreInVR.fontStyle = FontStyles.Bold;
-        teamScoreInVR.alignment = TextAlignmentOptions.Top;
-        teamScoreInVR.color = Color.white;
-        teamScoreInVR.enableAutoSizing = true;
-        teamScoreInVR.fontSizeMin = 22f;
-        teamScoreInVR.fontSizeMax = 42f;
-        teamScoreInVR.raycastTarget = false;
-        resultGO.SetActive(false);
+        if (RoundFlow != null)
+        {
+            rematchButton = KinektroGameScene.CreateRoundButton(rect, "Revancha",
+                new Vector2(-165f, -115f), new Vector2(274f, 58f), true, RoundFlow.VoteRematch);
+            menuButton = KinektroGameScene.CreateRoundButton(rect, "Volver al menú",
+                new Vector2(165f, -115f), new Vector2(274f, 58f), true, RoundFlow.LeaveRound);
+        }
+
+        roundPanel = worldCanvas.gameObject;
+        roundPanel.SetActive(false);
+    }
+
+    private Canvas CreateRoundCanvasFromBeatbar()
+    {
+        FuserBeatbarUI beatbar = djManager != null ? djManager.fuserBeatbarUI : null;
+        if (beatbar == null || !beatbar.TryGetComponent(out Canvas beatbarCanvas) ||
+            beatbarCanvas.renderMode != RenderMode.WorldSpace)
+            return null;
+
+        var world = new GameObject("Partida VR", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        var rect = (RectTransform)world.transform;
+        rect.SetParent(transform, false);
+        rect.sizeDelta = new Vector2(700f, 340f);
+        var canvas = world.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        Vector3 position = beatbar.transform.position + Vector3.up * 0.47f;
+        Vector3 forward = Camera.main != null
+            ? Vector3.ProjectOnPlane(position - Camera.main.transform.position, Vector3.up)
+            : Vector3.ProjectOnPlane(beatbar.transform.forward, Vector3.up);
+        if (forward.sqrMagnitude < 0.001f) forward = Vector3.forward;
+        rect.SetPositionAndRotation(position, Quaternion.LookRotation(forward));
+        rect.localScale = Vector3.one * 0.0015f;
+        return canvas;
     }
 
     internal void ActualizarScoreComboUI()
@@ -173,12 +219,10 @@ public class DJPipelineEvaluator : MonoBehaviour
 
         if (InPractice)
         {
-            if (teamScoreInVR != null) teamScoreInVR.gameObject.SetActive(false);
+            if (roundPanel != null) roundPanel.SetActive(false);
             scoreComboText.gameObject.SetActive(false);
             return;
         }
-
-        if (teamScoreInVR != null) teamScoreInVR.gameObject.SetActive(chartFinished);
 
         if (!chartFinished)
         {
@@ -201,7 +245,21 @@ public class DJPipelineEvaluator : MonoBehaviour
         }
 
         scoreComboText.text = summary;
-        if (teamScoreInVR != null) teamScoreInVR.text = summary;
+        if (roundPanel != null)
+        {
+            if (RoundFlow != null && !string.IsNullOrEmpty(RoundFlow.RematchStatus))
+                summary += "\n" + RoundFlow.RematchStatus;
+            countdownText.gameObject.SetActive(false);
+            roundPanel.SetActive(true);
+            roundSummary.gameObject.SetActive(true);
+            roundSummary.text = summary;
+            if (rematchButton != null)
+            {
+                rematchButton.gameObject.SetActive(bridge != null);
+                rematchButton.interactable = RoundFlow.CanVote;
+            }
+            if (menuButton != null) menuButton.gameObject.SetActive(true);
+        }
     }
 
     internal void ConfigurePractice(DJPipelineChart chart)
@@ -250,9 +308,8 @@ public class DJPipelineEvaluator : MonoBehaviour
 
     public void StartCountdown()
     {
-        if (isRunning || isCountingDown || HeadsetSuspended || !CanStartCoopRound ||
-            (InPractice && (!practiceArmed || (chartFinished && GuidedPhaseComplete))) ||
-            (!InPractice && bridge != null && bridge.IsWaitingForPipelineResults)) return;
+        if (isRunning || isCountingDown || HeadsetSuspended || KinektroSession.Role == KinektroRole.GameVr ||
+            (InPractice && (!practiceArmed || (chartFinished && GuidedPhaseComplete)))) return;
 
         practiceTimeRemaining = PracticeTimeLimit;
         StartCoroutine(CountdownRoutine(cooperative: KinektroSession.Role == KinektroRole.GameVr));
@@ -261,7 +318,15 @@ public class DJPipelineEvaluator : MonoBehaviour
     private IEnumerator CountdownRoutine(bool cooperative)
     {
         isCountingDown = true;
-        if (!InPractice && countdownText != null) countdownText.gameObject.SetActive(true);
+        if (!InPractice)
+        {
+            chartFinished = false;
+            if (roundPanel != null) roundPanel.SetActive(true);
+            if (roundSummary != null) roundSummary.gameObject.SetActive(false);
+            if (rematchButton != null) rematchButton.gameObject.SetActive(false);
+            if (menuButton != null) menuButton.gameObject.SetActive(cooperative);
+            if (countdownText != null) countdownText.gameObject.SetActive(true);
+        }
 
         float remaining = 3f;
         bool resetConsole = cooperative;
@@ -269,6 +334,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         {
             if (cooperative && !CanStartCoopRound)
             {
+                if (menuButton != null) menuButton.gameObject.SetActive(true);
                 CountdownNumber = 0;
                 const string message = "Esperando la calibración del jugador 2…";
                 if (countdownText != null && countdownText.text != message)
@@ -288,6 +354,7 @@ public class DJPipelineEvaluator : MonoBehaviour
             if (resetConsole)
             {
                 PrepareCoopConsole();
+                if (menuButton != null) menuButton.gameObject.SetActive(false);
                 resetConsole = false;
             }
 
@@ -304,12 +371,21 @@ public class DJPipelineEvaluator : MonoBehaviour
 
         CountdownNumber = 0;
         isCountingDown = false;
-        StartPipeline();
+        StartPipelineFromCountdown();
         if (countdownText == null || InPractice) yield break;
 
         countdownText.SetText(isRunning ? "GO!" : "Pista no disponible");
+        if (!isRunning)
+        {
+            if (menuButton != null) menuButton.gameObject.SetActive(true);
+            yield break;
+        }
         yield return new WaitForSecondsRealtime(0.5f);
-        if (!isCountingDown) countdownText.gameObject.SetActive(false);
+        if (!isCountingDown && !chartFinished)
+        {
+            countdownText.gameObject.SetActive(false);
+            if (roundPanel != null) roundPanel.SetActive(false);
+        }
     }
 
     private IResaltable BuscarResaltable(DJControlTarget control) => FindMappedControl(control) as IResaltable;
@@ -324,6 +400,12 @@ public class DJPipelineEvaluator : MonoBehaviour
     }
 
     public void StartPipeline()
+    {
+        if (KinektroSession.Role == KinektroRole.GameVr) return;
+        StartPipelineFromCountdown();
+    }
+
+    private void StartPipelineFromCountdown()
     {
         if (isRunning || isCountingDown || HeadsetSuspended || !CanStartCoopRound ||
             (InPractice && (!practiceArmed || (chartFinished && GuidedPhaseComplete))) ||

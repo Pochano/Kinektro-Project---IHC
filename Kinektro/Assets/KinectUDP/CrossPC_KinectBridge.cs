@@ -208,6 +208,13 @@ public class CrossPC_KinectBridge : MonoBehaviour
     private readonly Dictionary<int, HashSet<int>> availableEffectsByChannel = new Dictionary<int, HashSet<int>>();
     private readonly Dictionary<int, float> lastFaderByChannel = new Dictionary<int, float>();
 
+    internal KinektroGameScene RoundFlow { get; set; }
+    private GameObject roundActions;
+    private Button rematchButton;
+    private Text rematchStatus;
+
+    internal void SendRoundMessage(string message) => SendOnce(message);
+
     void Start()
     {
         ConstruirUIPrompt();
@@ -560,6 +567,26 @@ public class CrossPC_KinectBridge : MonoBehaviour
         esqueletoMini = panelEsqueletoMiniGO.AddComponent<SkeletonOverlay2D>();
         esqueletoMini.Inicializar(panelEsqueletoMiniRT);
 
+        if (RoundFlow != null)
+        {
+            var actions = KinektroGameScene.CreateRoundRect("Opciones de partida", canvasGO.transform,
+                new Vector2(0f, -250f), new Vector2(900f, 200f));
+            roundActions = actions.gameObject;
+            rematchStatus = KinektroGameScene.CreateRoundRect("Estado", actions, new Vector2(0f, 45f),
+                new Vector2(860f, 62f)).gameObject.AddComponent<Text>();
+            rematchStatus.font = ObtenerFuenteUI();
+            rematchStatus.fontSize = 30;
+            rematchStatus.color = Color.white;
+            rematchStatus.alignment = TextAnchor.MiddleCenter;
+            rematchStatus.raycastTarget = false;
+            AgregarContorno(rematchStatus);
+            rematchButton = KinektroGameScene.CreateRoundButton(actions, "Revancha", new Vector2(-185f, -25f),
+                new Vector2(330f, 64f), false, RoundFlow.VoteRematch);
+            KinektroGameScene.CreateRoundButton(actions, "Volver al menú", new Vector2(185f, -25f),
+                new Vector2(330f, 64f), false, RoundFlow.LeaveRound);
+            roundActions.SetActive(false);
+        }
+
         canvasPromptGO = canvasGO;
         canvasGO.SetActive(false);
     }
@@ -774,10 +801,12 @@ public class CrossPC_KinectBridge : MonoBehaviour
         if (Time.time >= proximoPingTiempo)
         {
             SendPlayerReadiness();
+            RoundFlow?.RepeatRoundMessages();
             proximoPingTiempo = Time.time + INTERVALO_PING;
         }
 
-        if (permitirModoPrueba && !PipelineActive && simulacionPruebaActual == null &&
+        if (permitirModoPrueba && (RoundFlow == null || KinektroSession.Role == KinektroRole.TutorialPc) &&
+            !PipelineActive && simulacionPruebaActual == null &&
             Keyboard.current != null && Keyboard.current[teclaSimularPipeline].wasPressedThisFrame)
             simulacionPruebaActual = StartCoroutine(SimularPipelineDePrueba());
 
@@ -824,6 +853,12 @@ public class CrossPC_KinectBridge : MonoBehaviour
         {
             case "PING":
                 break; // solo sirve para confirmar que la PC A sigue conectada
+
+            case "REMATCH_VOTE":
+            case "REMATCH_BEGIN":
+            case "SESSION_LEAVE":
+                RoundFlow?.HandleRoundMessage(parts);
+                break;
 
             case "WINDOW_OPEN":
                 if (parts.Length >= 3) HandleWindowOpen(parts[1], parts[2]);
@@ -909,7 +944,18 @@ public class CrossPC_KinectBridge : MonoBehaviour
     {
         bool ready = KinektroSession.Role == KinektroRole.GamePc && playerCalibrated &&
             canvasPromptGO != null && canvasPromptGO.activeInHierarchy;
-        SendOnce(ready ? "PLAYER_READY" : "PING");
+        string status = ready ? "PLAYER_READY" : "PING";
+        SendOnce(RoundFlow != null ? $"{status}|{RoundFlow.ReadinessRound}" : status);
+    }
+
+    internal void RecalibrateForRematch()
+    {
+        CalibracionJugador.Limpiar();
+        OcultarPantallaJuego();
+        pipelineFinished = false;
+        pipelineCancelled = true;
+        if (roundActions != null) roundActions.SetActive(false);
+        SetPlayerCalibrated(false);
     }
 
     public void MostrarPantallaJuego()
@@ -951,7 +997,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
     private void HandlePipelineWindowOpen(long session)
     {
-        if (session < pipelineSession) return;
+        if (session < pipelineSession || (session != pipelineSession && !playerCalibrated && RoundFlow != null)) return;
         if (session != pipelineSession)
         {
             if (simulacionPruebaActual != null)
@@ -969,6 +1015,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
             posesDone = 0;
             pipelineFinished = false;
             pipelineCancelled = false;
+            if (roundActions != null) roundActions.SetActive(false);
             previousRequestedPose = null;
             pendingPoses.Clear();
             poseResults.Clear();
@@ -1039,6 +1086,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         if (finalPoseId < 0 || nextPoseId <= finalPoseId) return;
 
         pipelineFinished = true;
+        RoundFlow?.ShowRoundResult(pipelineSession);
         MostrarResumen(finalDjScore, posesDone, posesAssigned);
         SendOnce($"PIPELINE_COMPLETE|{pipelineSession}");
     }
@@ -1064,6 +1112,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
     private void StopPosePrompt()
     {
+        DetenerBaileLibre();
         if (promptCoroutineActual != null)
         {
             StopCoroutine(promptCoroutineActual);
@@ -1182,7 +1231,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         onResolved(logrado);
         yield return new WaitForSecondsRealtime(PoseFeedbackSeconds);
         ClearPosePrompt();
-        if (PipelineActive) IniciarBaileLibre();
+        if (PipelineActive && finalPoseId < 0) IniciarBaileLibre();
     }
 
     private void HandlePipelineWindowClose(int lastPoseId, int djScore)
@@ -1205,6 +1254,18 @@ public class CrossPC_KinectBridge : MonoBehaviour
         textoEstado.gameObject.SetActive(true);
         textoEstado.color = new Color(0.6f, 0.85f, 1f);
         textoEstado.text = DJPipelineRules.TeamScore(puntosDj, logradas, asignadas);
+        DetenerBaileLibre();
+        ClearPosePrompt();
+        if (roundActions != null) roundActions.SetActive(true);
+        RefreshRoundActions();
+    }
+
+    internal void RefreshRoundActions()
+    {
+        if (roundActions == null) return;
+        rematchButton.gameObject.SetActive(KinektroSession.Role == KinektroRole.GamePc);
+        rematchButton.interactable = RoundFlow.CanVote;
+        rematchStatus.text = RoundFlow.RematchStatus;
     }
 
     /// <summary>Util para que la UI/voz de esta PC sepa si puede ofrecer seleccion de efecto ahora mismo.</summary>

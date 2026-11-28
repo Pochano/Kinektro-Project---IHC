@@ -15,10 +15,13 @@ public class MainMenuManager : MonoBehaviour
     public GameObject mainMenuCanvas;
     public Button playButton;
     public Button tutorialButton;
+    private enum DeviceMode { Automatico, VR, PC }
+    [SerializeField] private DeviceMode deviceMode;
 
     private enum Page { Home, Tutorial, Waiting, Join }
     private Page page;
     private Canvas menuCanvas;
+    private Canvas desktopCanvas;
     private GameObject homePanel;
     private EventSystem eventSystem;
     private XRUIInputModule xrInput;
@@ -62,22 +65,25 @@ public class MainMenuManager : MonoBehaviour
             playButton.transform.parent != menuCanvas.transform)
             homePanel = playButton.transform.parent.gameObject;
 
-        UpdateMenuInput();
+        SetMenuMode(deviceMode == DeviceMode.VR || (deviceMode == DeviceMode.Automatico && HeadsetAvailable()));
         ShowHome();
     }
 
     public void OnPlayPressed()
     {
         if (page != Page.Home) return;
-        ShowWaiting();
+        if (usingVrControllers) ShowWaiting();
+        else ShowJoin();
     }
 
     public void OnTutorialPressed()
     {
         if (page != Page.Home) return;
-        OpenPanel(Page.Tutorial, "Elige tu tutorial");
-        AddButton("VR · Consola", 62, () => Load(KinektroRole.TutorialVr, "Escena_2"));
-        AddButton("PC · Poses", -4, () => Load(KinektroRole.TutorialPc, "Escena_3"));
+        OpenPanel(Page.Tutorial, "Tutorial");
+        if (usingVrControllers)
+            AddButton("VR · Consola", 23, () => Load(KinektroRole.TutorialVr, "Escena_2"));
+        else
+            AddButton("PC · Poses", 23, () => Load(KinektroRole.TutorialPc, "Escena_3"));
         AddButton("Volver", -104, ShowHome);
     }
 
@@ -87,7 +93,13 @@ public class MainMenuManager : MonoBehaviour
         page = Page.Home;
         ClosePanel();
 
-        ToggleOriginalButtons(true);
+        ToggleOriginalButtons(usingVrControllers);
+        if (!usingVrControllers)
+        {
+            OpenPanel(Page.Home, "Kinektro · Jugador Kinect");
+            AddButton("Jugar", 25, OnPlayPressed);
+            AddButton("Tutorial", -50, OnTutorialPressed);
+        }
     }
 
     private void ShowWaiting()
@@ -98,8 +110,6 @@ public class MainMenuManager : MonoBehaviour
         status = AddText(hostAddress != null
             ? $"IPv4 que debe ingresar el jugador 2\n{hostAddress}"
             : "Conecta esta PC a la red local para mostrar su IPv4.", 53, 26);
-        if (!usingVrControllers)
-            AddButton("Soy jugador 2 · Unirme desde PC", -33, ShowJoin);
         AddButton("Volver", -105, ShowHome);
         matchCancellation = new CancellationTokenSource();
         matchRole = KinektroRole.GameVr;
@@ -134,7 +144,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void Update()
     {
-        UpdateMenuInput();
+        if (page == Page.Home && deviceMode == DeviceMode.Automatico && !usingVrControllers && HeadsetAvailable())
+        {
+            SetMenuMode(true);
+            ShowHome();
+        }
         if (match == null || !match.IsCompleted) return;
         Task<IPAddress> completed = match;
         match = null;
@@ -153,15 +167,41 @@ public class MainMenuManager : MonoBehaviour
             : "No se pudo abrir la sala. Vuelve al menú e intenta de nuevo.";
     }
 
-    private void UpdateMenuInput()
+    private static bool HeadsetAvailable() =>
+        XRSettings.isDeviceActive || InputDevices.GetDeviceAtXRNode(XRNode.Head).isValid;
+
+    private void SetMenuMode(bool vr)
     {
-        usingVrControllers |= XRSettings.isDeviceActive || InputDevices.GetDeviceAtXRNode(XRNode.Head).isValid;
-        bool desktop = !usingVrControllers;
-        if (xrInput.enableMouseInput != desktop) xrInput.enableMouseInput = desktop;
-        if (xrInput.enableTouchInput) xrInput.enableTouchInput = false;
-        if (xrInput.enableGamepadInput) xrInput.enableGamepadInput = false;
-        if (xrInput.enableJoystickInput) xrInput.enableJoystickInput = false;
-        eventSystem.sendNavigationEvents = desktop;
+        usingVrControllers = vr;
+        menuCanvas.enabled = vr;
+        if (!vr && desktopCanvas == null)
+        {
+            var desktop = new GameObject("Menú Kinect 2D", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            desktop.transform.SetParent(transform.parent, false);
+            desktopCanvas = desktop.GetComponent<Canvas>();
+            desktopCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = desktop.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280, 720);
+            scaler.matchWidthOrHeight = 0.5f;
+            var backdrop = new GameObject("Fondo", typeof(Image)).GetComponent<Image>();
+            var rect = backdrop.rectTransform;
+            rect.SetParent(desktop.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            backdrop.color = new Color(0.025f, 0.035f, 0.065f);
+            backdrop.raycastTarget = false;
+        }
+        if (desktopCanvas != null) desktopCanvas.gameObject.SetActive(!vr);
+        foreach (BaseInputModule module in eventSystem.GetComponents<BaseInputModule>())
+            if (module != xrInput) module.enabled = false;
+        xrInput.enableXRInput = vr;
+        xrInput.enableMouseInput = !vr;
+        xrInput.enableTouchInput = false;
+        xrInput.enableGamepadInput = false;
+        xrInput.enableJoystickInput = false;
+        eventSystem.sendNavigationEvents = !vr;
     }
 
     private void Load(KinektroRole role, string scene, IPAddress peer = null)
@@ -198,8 +238,8 @@ public class MainMenuManager : MonoBehaviour
         page = nextPage;
         ClosePanel();
         ToggleOriginalButtons(false);
-        panel = Rect("Opciones", menuCanvas.transform, 0, 850, 400);
-        panel.localPosition += new Vector3(0f, 0f, -20f);
+        panel = Rect("Opciones", (usingVrControllers ? menuCanvas : desktopCanvas).transform, 0, 850, 400);
+        if (usingVrControllers) panel.localPosition += new Vector3(0f, 0f, -20f);
         var background = panel.gameObject.AddComponent<Image>();
         background.color = new Color(0.04f, 0.055f, 0.11f, 0.98f);
         background.raycastTarget = false;
@@ -223,7 +263,7 @@ public class MainMenuManager : MonoBehaviour
         button.targetGraphic = image;
         button.onClick.AddListener(() => click());
         CreateText(label, Rect("Texto", rect, 0, 520, 55), 27);
-        CanvasXRButton.Attach(button);
+        if (usingVrControllers) CanvasXRButton.Attach(button);
     }
 
     private InputField AddIpField(float y)
@@ -267,5 +307,9 @@ public class MainMenuManager : MonoBehaviour
         return rect;
     }
 
-    private void OnDestroy() => CancelMatch();
+    private void OnDestroy()
+    {
+        CancelMatch();
+        if (desktopCanvas != null) Destroy(desktopCanvas.gameObject);
+    }
 }

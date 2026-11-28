@@ -126,10 +126,14 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         MostrarMenuInicial();
     }
 
-    // Primera pantalla que ve el Jugador B al arrancar la escena: elegir entre hacer
-    // el tutorial de calibracion completo, o saltarlo directo a jugar.
+    // En multijugador se exige una calibracion nueva antes de habilitar Jugar.
     private void MostrarMenuInicial()
     {
+        if (KinektroSession.Role == KinektroRole.GamePc)
+        {
+            botonIniciarTutorial.GetComponentInChildren<Text>().text = "CALIBRAR";
+            botonStart.gameObject.SetActive(CalibracionJugador.Calibrada);
+        }
         panelMenuInicial.SetActive(true);
     }
 
@@ -137,6 +141,7 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     private void OnClickIniciarTutorial()
     {
         panelMenuInicial.SetActive(false);
+        panelFinal.SetActive(false);
 
         textoProgreso.gameObject.SetActive(true);
         textoTitulo.gameObject.SetActive(true);
@@ -262,32 +267,49 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         yield return new WaitForSeconds(segundosDeConfirmacion);
     }
 
+    private Text tituloFinal;
+    private Text subtituloFinal;
+
     private void MostrarPantallaFinal()
     {
         textoProgreso.gameObject.SetActive(false);
         textoTitulo.gameObject.SetActive(false);
         textoInstruccion.gameObject.SetActive(false);
         iconoPose.gameObject.SetActive(false);
+        bool retry = KinektroSession.Role == KinektroRole.GamePc && !CalibracionJugador.Calibrada;
+        tituloFinal.text = retry ? "CALIBRACIÓN INCOMPLETA" : "¡TUTORIAL COMPLETO!";
+        subtituloFinal.text = retry
+            ? "Comprueba que Kinect vea tu cuerpo entero."
+            : "Ya aprendiste todas las poses y quedaste calibrado.";
+        botonJugar.GetComponentInChildren<Text>().text = retry ? "REINTENTAR" : "JUGAR";
         panelFinal.SetActive(true);
     }
 
-    // Llamado por el boton JUGAR (al terminar el tutorial completo) Y TAMBIEN por el
-    // boton START del menu inicial (cuando el jugador decide saltarse el tutorial):
-    // cierra esta pantalla, le avisa a la PC A que el Jugador B ya esta listo, y pasa
-    // a la pantalla de "esperando al Jugador A" de siempre (CrossPC_KinectBridge.MostrarPantallaJuego).
     private void OnClickJugar()
     {
-        if (canvasGO != null) canvasGO.SetActive(false);
+        bool online = KinektroSession.Role == KinektroRole.GamePc;
+        if (online && !CalibracionJugador.Calibrada)
+        {
+            OnClickIniciarTutorial();
+            return;
+        }
 
-        if (kinectBridge != null)
+        if (kinectBridge == null)
         {
-            kinectBridge.MostrarPantallaJuego();
-            kinectBridge.AvisarJugadorBListo();
+            Debug.LogWarning("[TutorialCalibracionJugadorB] No se encontro el puente de la partida.");
+            return;
         }
-        else
-        {
-            Debug.LogWarning("[TutorialCalibracionJugadorB] No se encontro un CrossPC_KinectBridge en la escena - no se le pudo avisar a la PC A que el Jugador B esta listo.");
-        }
+
+        if (canvasGO != null) canvasGO.SetActive(false);
+        kinectBridge.MostrarPantallaJuego();
+        if (online) kinectBridge.SetPlayerCalibrated(true);
+    }
+
+    internal void OpenCalibrationForRematch()
+    {
+        canvasGO.SetActive(true);
+        MostrarMenuInicial();
+        OnClickIniciarTutorial();
     }
 
     // Llamado por el boton "CAPTURAR POSES" del menu inicial: abre la pantalla vieja de
@@ -433,10 +455,10 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         panelFinalRT.offsetMin = Vector2.zero;
         panelFinalRT.offsetMax = Vector2.zero;
 
-        CrearTexto(panelFinalRT, "TituloFinal", "¡TUTORIAL COMPLETO!", 64, FontStyle.Bold, TextAnchor.MiddleCenter,
+        tituloFinal = CrearTexto(panelFinalRT, "TituloFinal", "¡TUTORIAL COMPLETO!", 64, FontStyle.Bold, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 120f), new Vector2(1700f, 100f), new Color(0.3f, 1f, 0.45f));
 
-        CrearTexto(panelFinalRT, "SubtituloFinal", "Ya aprendiste todas las poses y quedaste calibrado.", 30, FontStyle.Italic, TextAnchor.MiddleCenter,
+        subtituloFinal = CrearTexto(panelFinalRT, "SubtituloFinal", "Ya aprendiste todas las poses y quedaste calibrado.", 30, FontStyle.Italic, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(1500f, 60f), new Color(0.75f, 0.8f, 0.9f));
 
         botonJugar = CrearBoton(panelFinalRT, "BotonJugar", "JUGAR", new Vector2(0.5f, 0.5f), new Vector2(0f, -100f), new Vector2(480f, 100f), new Color(0.2f, 0.65f, 0.3f));
@@ -463,9 +485,7 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         botonIniciarTutorial = CrearBoton(panelMenuRT, "BotonIniciarTutorial", "INICIAR TUTORIAL", new Vector2(0.5f, 0.5f), new Vector2(-260f, -80f), new Vector2(460f, 100f), new Color(0.2f, 0.65f, 0.3f));
         botonIniciarTutorial.onClick.AddListener(OnClickIniciarTutorial);
 
-        // START salta el tutorial directo: hace exactamente lo mismo que el boton JUGAR
-        // de al final del tutorial (avisar a la PC A y pasar a la pantalla de espera),
-        // simplemente sin pasar primero por la calibracion de las 10 poses.
+        // El tutorial independiente puede saltar a la practica de poses.
         botonStart = CrearBoton(panelMenuRT, "BotonStart", "START", new Vector2(0.5f, 0.5f), new Vector2(260f, -80f), new Vector2(460f, 100f), new Color(0.25f, 0.45f, 0.8f));
         botonStart.onClick.AddListener(OnClickJugar);
 
@@ -474,6 +494,14 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         // pero no hay forma de distinguir usuarios asi que queda a la vista en el menu.
         botonCapturarPoses = CrearBoton(panelMenuRT, "BotonCapturarPoses", "CAPTURAR POSES", new Vector2(0.5f, 0.5f), new Vector2(0f, -220f), new Vector2(460f, 80f), new Color(0.45f, 0.45f, 0.5f));
         botonCapturarPoses.onClick.AddListener(OnClickCapturarPoses);
+
+        var flow = FindObjectOfType<KinektroGameScene>();
+        if (flow != null)
+        {
+            var back = CrearBoton(canvasRT, "Volver al menu", "VOLVER AL MENÚ", new Vector2(1f, 1f),
+                new Vector2(-210f, -105f), new Vector2(340f, 65f), new Color(0.19f, 0.31f, 0.55f));
+            back.onClick.AddListener(flow.LeaveRound);
+        }
 
         // Los elementos del ciclo de poses arrancan ocultos: no se tienen que ver detras
         // del menu inicial (recien se activan desde OnClickIniciarTutorial).
