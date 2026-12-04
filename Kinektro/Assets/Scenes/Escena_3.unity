@@ -3220,7 +3220,7 @@ MonoBehaviour:
   xrRig: {fileID: 399900001}
   consoleTutorial: {fileID: 531509603}
   consoleTutorialCanvas: {fileID: 0}
-  cooperativeChart: {fileID: 11400000, guid: 46715222f87a4bcb81577ceed977f08e, type: 2}
+  cooperativeChart: {fileID: 0}
 --- !u!1001 &441087506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13752,7 +13752,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1387308042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13766,7 +13766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   listenPort: 6006
-  remoteIP: 10.117.213.133
+  remoteIP: 10.36.45.133
   remotePort: 6005
   redundantSends: 3
   requireWindowOpenForVoiceSelection: 0
@@ -19649,7 +19649,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1863385650}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59887f77505f769418b51f2f4142bcf2, type: 3}
   m_Name: 

@@ -1287,6 +1287,926 @@
                 }
             ],
             "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "neutro",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 149.3732147216797
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 149.32461547851563
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 128.3839111328125
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 125.91642761230469
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 173.0506134033203
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 176.9862518310547
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 91.79505920410156
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 94.67892456054688
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 153.66015625
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 150.60821533203126
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazosArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 148.36526489257813
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 153.2854461669922
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 138.63047790527345
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 135.97337341308595
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 173.39508056640626
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 175.83055114746095
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 94.08212280273438
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 96.00489807128906
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 57.060855865478519
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 50.13465118408203
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "DerechaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 159.35516357421876
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 118.98593139648438
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 126.48596954345703
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 148.4910430908203
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 174.4375762939453
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 175.1532440185547
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 94.22471618652344
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 93.9235610961914
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 57.020111083984378
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 140.8790740966797
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "IzquierdaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 102.64248657226563
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 166.15359497070313
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 142.89141845703126
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 129.06939697265626
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 174.3848114013672
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 173.4049530029297
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 92.96792602539063
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 94.86869812011719
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 146.05284118652345
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 54.5451774597168
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "RodillaDerechaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 67.6869125366211
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 72.34895324707031
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 133.0753173828125
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 116.5754165649414
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 132.1013946533203
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 175.31106567382813
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 110.59471130371094
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 100.11011505126953
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 130.0099334716797
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 122.79911804199219
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "RodillaIzquierdaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 78.93479919433594
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 85.05035400390625
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 138.08108520507813
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 119.43171691894531
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 170.51144409179688
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 165.21493530273438
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 96.9682846069336
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 102.26702117919922
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 134.87208557128907
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 124.6848373413086
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazosArribaDerecha",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 167.89930725097657
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 68.74214172363281
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 153.32427978515626
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 144.7440948486328
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 175.1907501220703
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 175.47222900390626
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 93.01910400390625
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 98.70040130615235
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 75.08038330078125
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 72.13661193847656
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazosArribaIzquierda",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 75.37284088134766
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 168.01649475097657
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 120.82723999023438
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 152.874755859375
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 176.94505310058595
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 174.01577758789063
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 96.04473876953125
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 92.0213623046875
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 83.06794738769531
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 76.16857147216797
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazoRodillaDerecha",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 166.88177490234376
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 129.71176147460938
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 121.58977508544922
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 126.15680694580078
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 166.59075927734376
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 172.25869750976563
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 106.26429748535156
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 85.40010833740235
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 142.28900146484376
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 153.10316467285157
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazoRodillaIzquierda",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 147.92535400390626
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 162.12611389160157
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 154.5518341064453
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 114.60610961914063
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 176.21580505371095
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 156.25242614746095
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 87.10350799560547
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 114.99913024902344
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 109.76171875
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 139.5076904296875
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "neutro",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 130.0441436767578
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 173.2906494140625
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 142.20394897460938
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 78.728515625
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 172.6257781982422
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 169.93775939941407
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 98.43561553955078
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 88.31940460205078
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 104.4237060546875
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 140.148193359375
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazosArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 96.76587677001953
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 168.8974151611328
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 134.13572692871095
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 79.78173065185547
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 173.0384063720703
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 169.1627197265625
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 96.8648452758789
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 89.06101989746094
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 123.34146881103516
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 138.06405639648438
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "DerechaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 81.59520721435547
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 166.04319763183595
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 118.87239074707031
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 64.7957534790039
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 173.16845703125
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 170.43893432617188
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 94.87565612792969
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 90.86515045166016
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 124.51449584960938
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 134.90084838867188
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "IzquierdaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 113.46574401855469
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 150.02609252929688
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 144.2544403076172
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 115.52395629882813
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 178.16656494140626
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 169.8981475830078
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 80.22357940673828
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 83.01543426513672
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 133.6009979248047
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 52.01230239868164
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "RodillaDerechaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 70.32931518554688
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 75.94466400146485
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 141.01998901367188
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 136.78469848632813
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 109.4609375
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 176.3092041015625
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 109.19654083251953
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 88.99937438964844
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 129.87989807128907
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 132.11306762695313
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "RodillaIzquierdaArriba",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 90.78132629394531
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 95.23252868652344
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 135.3426513671875
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 117.96012878417969
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 165.87649536132813
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 144.37637329101563
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 99.6159439086914
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 108.79902648925781
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 139.04811096191407
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 131.21524047851563
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazosArribaDerecha",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 161.9972686767578
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 52.17714309692383
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 140.05287170410157
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 157.93251037597657
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 175.56973266601563
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 174.1263427734375
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 91.11536407470703
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 98.34645080566406
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 68.70755767822266
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 71.27366638183594
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazosArribaIzquierda",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 58.51822280883789
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 161.93394470214845
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 141.20986938476563
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 152.04458618164063
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 177.41690063476563
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 177.2998046875
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 99.75299835205078
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 86.25933074951172
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 94.47998046875
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 66.07292175292969
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazoRodillaDerecha",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 171.7740020751953
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 168.36915588378907
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 121.18551635742188
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 155.02658081054688
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 155.13461303710938
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 175.62075805664063
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 116.68568420410156
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 81.63798522949219
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 142.71200561523438
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 65.4352798461914
+                }
+            ],
+            "repeticionesUsadas": 1
+        },
+        {
+            "nombrePose": "BrazoRodillaIzquierda",
+            "angulos": [
+                {
+                    "nombre": "CodoIzquierdo",
+                    "valor": 173.34017944335938
+                },
+                {
+                    "nombre": "CodoDerecho",
+                    "valor": 170.9015350341797
+                },
+                {
+                    "nombre": "HombroIzquierdo",
+                    "valor": 164.00250244140626
+                },
+                {
+                    "nombre": "HombroDerecho",
+                    "valor": 116.05851745605469
+                },
+                {
+                    "nombre": "RodillaIzquierda",
+                    "valor": 173.0401153564453
+                },
+                {
+                    "nombre": "RodillaDerecha",
+                    "valor": 155.8846893310547
+                },
+                {
+                    "nombre": "CaderaIzquierda",
+                    "valor": 86.84151458740235
+                },
+                {
+                    "nombre": "CaderaDerecha",
+                    "valor": 116.72074127197266
+                },
+                {
+                    "nombre": "AlturaManoIzquierda",
+                    "valor": 95.6563949584961
+                },
+                {
+                    "nombre": "AlturaManoDerecha",
+                    "valor": 138.93099975585938
+                }
+            ],
+            "repeticionesUsadas": 1
         }
     ]
 }
