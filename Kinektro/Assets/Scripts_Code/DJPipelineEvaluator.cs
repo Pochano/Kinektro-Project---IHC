@@ -45,6 +45,7 @@ public class DJPipelineEvaluator : MonoBehaviour
 
     [Header("Puntuación")]
     public int currentScore = 0;
+    private bool sonidoFinalReproducido;
     public int currentCombo = 0;
 
     public event Action OnPipelineStarted;
@@ -215,6 +216,15 @@ public class DJPipelineEvaluator : MonoBehaviour
 
     internal void ActualizarScoreComboUI()
     {
+        if (chartFinished && !InPractice && !sonidoFinalReproducido &&
+            (bridge == null || (!bridge.IsWaitingForPipelineResults && !bridge.PipelineResultsIncomplete)))
+        {
+            sonidoFinalReproducido = true;
+            SonidosPartida.ReproducirFinal(DJPipelineRules.SuperaUmbralDeResultado(
+                currentScore, activeChart.nodes.Count, bridge != null ? bridge.PosesDone : 0,
+                bridge != null ? bridge.PosesAssigned : 0));
+        }
+
         if (scoreComboText == null) return;
 
         if (InPractice)
@@ -441,6 +451,8 @@ public class DJPipelineEvaluator : MonoBehaviour
         referenceStarted = false;
         currentScore = 0;
         currentCombo = 0;
+        sonidoFinalReproducido = false;
+        SonidosPartida.DetenerFinal();
         isRunning = true;
         chartFinished = false;
 
@@ -794,7 +806,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         }
 
         currentCombo++;
-        currentScore += 100 * currentCombo;
+        currentScore += DJPipelineRules.PointsPerComboStep * currentCombo;
         Debug.Log($"<color=green>[HIT!]</color> Control: {node.targetControl} | Nivel Objetivo: {node.targetLevel} | Alcanzado: {levelReached} | Combo: {currentCombo}");
         if (!InPractice && bridge != null) bridge.SendPipelineHit(node.targetControl, node.configuracionLuces);
 
@@ -821,6 +833,7 @@ public class DJPipelineEvaluator : MonoBehaviour
     private void OnNodeMissed(PipelineNode node)
     {
         currentCombo = 0;
+        SonidosPartida.ReproducirFalla();
         Debug.Log($"<color=red>[MISS!]</color> Tiempo agotado para {node.targetControl} (Nivel pedido: {node.targetLevel})");
         BuscarResaltable(node.targetControl)?.SetResaltado(false);
         ActualizarScoreComboUI();

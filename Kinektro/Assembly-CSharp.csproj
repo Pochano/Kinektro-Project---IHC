@@ -117,6 +117,7 @@
     <Compile Include="Assets\Scripts_Code\FondoAnimadoUI.cs" />
     <Compile Include="Assets\Scripts_Code\VoiceEffectSelector.cs" />
     <Compile Include="Assets\KinectUDP\KinectSourceProvider.cs" />
+    <Compile Include="Assets\Scripts_Code\SonidosPartida.cs" />
     <Compile Include="Assets\Scripts_Code\ShelfManager.cs" />
     <Compile Include="Assets\Scripts_Code\VinylMetadata.cs" />
     <Compile Include="Assets\Scripts_Code\PaletaBailarines.cs" />
@@ -132,6 +133,7 @@
     <Compile Include="Assets\Scripts_Code\FXIntensityMeter.cs" />
     <Compile Include="Assets\KinectUDP\TutorialCalibracionJugadorB.cs" />
     <Compile Include="Assets\Scripts_Code\DJ_DeckController.cs" />
+    <Compile Include="Assets\Scripts_Code\BancoSonidosPartida.cs" />
     <Compile Include="Assets\KinectUDP\PoseMapperUI.cs" />
     <Compile Include="Assets\Scripts_Code\DJPracticeTutorial.cs" />
     <Compile Include="Assets\Scripts_Code\VinylDataImporter.cs" />

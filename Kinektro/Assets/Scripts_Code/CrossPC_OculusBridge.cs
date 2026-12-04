@@ -536,6 +536,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
         lucesPorPose.Remove(poseId, out ConfiguracionLuces luces);
         pipelineOpenAcknowledged = true;
         if (result >= 0) PosesAssigned++;
+        if (result == 0) SonidosPartida.ReproducirFalla();
         if (result == 1)
         {
             PosesDone++;

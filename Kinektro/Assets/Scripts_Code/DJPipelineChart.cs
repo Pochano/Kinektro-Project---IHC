@@ -39,6 +39,16 @@ public static class DJPipelineRules
 {
     public const int MaxControlLevel = 10;
     public const int PointsPerPose = 100;
+    internal const int PointsPerComboStep = 100;
+
+    internal static bool SuperaUmbralDeResultado(int puntosDj, int notas, int posesLogradas, int posesAsignadas)
+    {
+        long maximoDj = PointsPerComboStep * (long)notas * (notas + 1L) / 2;
+        long maximo = maximoDj + PointsPerPose * (long)posesAsignadas;
+        long total = puntosDj + PointsPerPose * (long)posesLogradas;
+        // Comparación exacta con 45 %, sin redondear el resultado mostrado.
+        return maximo > 0 && total * 100 > maximo * 45;
+    }
 
     public static int ControlLevel(float normalizedValue) =>
         Mathf.RoundToInt(Mathf.Clamp01(normalizedValue) * MaxControlLevel);
