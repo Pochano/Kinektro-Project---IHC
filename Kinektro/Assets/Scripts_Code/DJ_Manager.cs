@@ -117,13 +117,13 @@ public class DJ_Manager : MonoBehaviour
         if (instance.getTimelinePosition(out int currentPos) != FMOD.RESULT.OK || currentPos < endMs)
             return;
 
-        if (IsFixedClockChannel(channel))
+        bool usaRelojDePista = IsFixedClockChannel(channel);
+        if (usaRelojDePista || DJPipelineEvaluator.Instance?.UsaVinilosOficiales == true)
         {
             if (instance.getPaused(out bool paused) != FMOD.RESULT.OK || paused) return;
 
-            // Keep the chart moving forward while FMOD repeats the audio range.
             int seekPosition = startMs + (currentPos - endMs) % (endMs - startMs);
-            if (instance.setTimelinePosition(seekPosition) == FMOD.RESULT.OK)
+            if (instance.setTimelinePosition(seekPosition) == FMOD.RESULT.OK && usaRelojDePista)
             {
                 RuntimeManager.StudioSystem.flushCommands();
                 pipelineLoopOffsetMs += currentPos - seekPosition;
@@ -173,7 +173,7 @@ public class DJ_Manager : MonoBehaviour
         pipelineLoopOffsetMs = 0;
     }
 
-    internal void AplicarLoopOficial(int canal, PipelineLoopStep paso)
+    internal void AplicarLoopOficial(int canal, PipelineLoopStep paso, int posicion)
     {
         var plato = canal == 1 ? deckChannel1 : deckChannel2;
         if (paso == PipelineLoopStep.None)
@@ -185,11 +185,11 @@ public class DJ_Manager : MonoBehaviour
         {
             ClearLoop(canal);
             plato?.deckController?.UpdateLoopButtonVisual(LoopState.Off);
+            SincronizarViniloOficial(canal, posicion);
             return;
         }
 
-        var instancia = GetSongInstance(canal);
-        if (!instancia.isValid() || instancia.getTimelinePosition(out int posicion) != FMOD.RESULT.OK) return;
+        if (posicion < 0 || !GetSongInstance(canal).isValid()) return;
         ref LoopState estado = ref (canal == 1 ? ref loopStateCh1 : ref loopStateCh2);
         ref int inicio = ref (canal == 1 ? ref loopStartMsCh1 : ref loopStartMsCh2);
         ref int fin = ref (canal == 1 ? ref loopEndMsCh1 : ref loopEndMsCh2);
@@ -205,6 +205,16 @@ public class DJ_Manager : MonoBehaviour
             estado = LoopState.Active;
         }
         plato?.deckController?.UpdateLoopButtonVisual(estado);
+    }
+
+    internal void SincronizarViniloOficial(int canal, int posicionMs)
+    {
+        if (posicionMs < 0) return;
+        var instancia = GetSongInstance(canal);
+        if (!instancia.isValid() ||
+            instancia.getTimelinePosition(out int actualMs) != FMOD.RESULT.OK ||
+            Mathf.Abs(actualMs - posicionMs) <= 35) return;
+        instancia.setTimelinePosition(posicionMs);
     }
 
     public LoopState HandleLoopButton(int channel)

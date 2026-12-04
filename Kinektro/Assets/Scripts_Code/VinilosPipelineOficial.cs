@@ -13,6 +13,7 @@ internal sealed class VinilosPipelineOficial
     private readonly ShelfManager biblioteca;
     private readonly DJ_Manager audio;
     private readonly List<Entrada> entradas = new List<Entrada>();
+    private readonly CargaViniloPipeline[] pistasSonando = new CargaViniloPipeline[2];
     private PipelineNode reto;
     private VinylData discoDelReto;
 
@@ -23,6 +24,13 @@ internal sealed class VinilosPipelineOficial
     }
 
     internal bool HayEntradasPendientes => entradas.Count > 0;
+
+    internal int PosicionPrevistaMs(int canal, float tiempo)
+    {
+        CargaViniloPipeline pista = pistasSonando[canal - 1];
+        return pista == null || tiempo < pista.entradaEnMezcla ? -1 :
+            Mathf.RoundToInt((pista.inicioEnCancion + tiempo - pista.entradaEnMezcla) * 1000f);
+    }
 
     internal bool EsperaEntrada(int canal)
     {
@@ -110,6 +118,7 @@ internal sealed class VinilosPipelineOficial
             int canal = entrada.Plato.deckController.channelNumber;
             audio.ReproducirViniloPipeline(canal, entrada.Disco.trackID - 1, carga.cancion.fmodAudioEvent,
                 carga.inicioEnCancion, tiempo - carga.entradaEnMezcla);
+            pistasSonando[canal - 1] = carga;
         }
     }
 
@@ -119,5 +128,6 @@ internal sealed class VinilosPipelineOficial
         discoDelReto = null;
         reto = null;
         entradas.Clear();
+        System.Array.Clear(pistasSonando, 0, pistasSonando.Length);
     }
 }

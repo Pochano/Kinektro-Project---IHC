@@ -10285,7 +10285,7 @@ MonoBehaviour:
   - control: 19
     objetoControl: {fileID: 1238284466}
   - control: 20
-    objetoControl: {fileID: 1377296553}
+    objetoControl: {fileID: 1377296552}
   - control: 21
     objetoControl: {fileID: 1671039181}
   - control: 22
@@ -13958,7 +13958,7 @@ MonoBehaviour:
   activeColor: {r: 0.10980393, g: 0.7686275, b: 0.1254902, a: 1}
   avisoColor: {r: 1, g: 0.08, b: 0.08, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 20
 --- !u!114 &1377296553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18053,7 +18053,7 @@ MonoBehaviour:
   activeColor: {r: 0, g: 1, b: 0, a: 1}
   avisoColor: {r: 1, g: 0.08, b: 0.08, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 21
 --- !u!4 &1687791411 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1937303332926612008, guid: 7979ae2312d8cef4eb54dab3e6a127c2, type: 3}
@@ -25065,7 +25065,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   offColor: {r: 1, g: 1, b: 1, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 23
 --- !u!114 &6994458581951215841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26006,7 +26006,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   offColor: {r: 1, g: 1, b: 1, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 13
 --- !u!65 &8123867185968600504
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28041,7 +28041,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   offColor: {r: 1, g: 1, b: 1, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 12
 --- !u!65 &9179073996795854088
 BoxCollider:
   m_ObjectHideFlags: 0
