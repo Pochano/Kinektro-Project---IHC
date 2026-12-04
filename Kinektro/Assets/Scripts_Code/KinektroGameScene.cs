@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
@@ -17,7 +18,8 @@ public class KinektroGameScene : MonoBehaviour
     [SerializeField] private GameObject xrRig;
     [SerializeField] private GameObject consoleTutorial;
     [SerializeField] private GameObject consoleTutorialCanvas;
-    [SerializeField] private DJPipelineChart cooperativeChart;
+    [FormerlySerializedAs("cooperativeChart")]
+    [SerializeField] private DJPipelineChart gameplayChart;
 
     private Action<string> send;
     private bool isVrHost;
@@ -65,11 +67,11 @@ public class KinektroGameScene : MonoBehaviour
             vrBridge.gameObject.SetActive(isCoopVr);
             if (!isCoopVr) evaluator.bridge = null;
             evaluator.RoundFlow = this;
+            if (gameplayChart != null) evaluator.activeChart = gameplayChart;
             if (isCoopVr)
             {
                 vrBridge.RoundFlow = this;
                 send = vrBridge.SendRoundMessage;
-                if (cooperativeChart != null) evaluator.activeChart = cooperativeChart;
                 ConfigureInput(true);
             }
         }

@@ -11,11 +11,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FMODUnityResonanceEditor", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FMODUnity", "FMODUnity.csproj", "{C8C7C31B-3ABD-A8FD-C426-8BBAD691E9E7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FMODUnityResonance", "FMODUnityResonance.csproj", "{685C010D-10AA-71DE-0AA4-C006E906105F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator", "Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator.csproj", "{0F6ED868-3FA5-1B24-1F29-E01C121A905B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor", "Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj", "{4F6B1A92-3B5E-7B69-FE06-F095E5365E28}"
 EndProject
@@ -45,6 +45,10 @@ Global
 		{C8C7C31B-3ABD-A8FD-C426-8BBAD691E9E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C8C7C31B-3ABD-A8FD-C426-8BBAD691E9E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C8C7C31B-3ABD-A8FD-C426-8BBAD691E9E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Release|Any CPU.Build.0 = Release|Any CPU
 		{685C010D-10AA-71DE-0AA4-C006E906105F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{685C010D-10AA-71DE-0AA4-C006E906105F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{685C010D-10AA-71DE-0AA4-C006E906105F}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -53,10 +57,6 @@ Global
 		{0F6ED868-3FA5-1B24-1F29-E01C121A905B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0F6ED868-3FA5-1B24-1F29-E01C121A905B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0F6ED868-3FA5-1B24-1F29-E01C121A905B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6C58DAD5-1021-B8EF-8B2F-BE40868C2AE8}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4F6B1A92-3B5E-7B69-FE06-F095E5365E28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4F6B1A92-3B5E-7B69-FE06-F095E5365E28}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4F6B1A92-3B5E-7B69-FE06-F095E5365E28}.Release|Any CPU.ActiveCfg = Release|Any CPU

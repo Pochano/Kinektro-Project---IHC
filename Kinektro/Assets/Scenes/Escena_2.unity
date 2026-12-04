@@ -2008,7 +2008,7 @@ MonoBehaviour:
   okButton: {fileID: 944523297}
   referenceKnob: {fileID: 6320224366878667169}
   referenceFader: {fileID: 6663213866967774200}
-  transportButton: {fileID: 1867632909}
+  transportButton: {fileID: 579347387}
   startButton: {fileID: 1491314045}
 --- !u!1001 &441087506
 PrefabInstance:
@@ -4991,11 +4991,12 @@ MonoBehaviour:
   djManager: {fileID: 751242120}
   activeChart: {fileID: 11400000, guid: a4dbab23213a4003b3ed7223a899f102, type: 2}
   bridge: {fileID: 0}
+  bibliotecaPipeline: {fileID: 0}
   mapeoControlAObjeto:
   - control: 1
     objetoControl: {fileID: 6663213866967774200}
   - control: 2
-    objetoControl: {fileID: 6663213866967774200}
+    objetoControl: {fileID: 8277052046720047382}
   - control: 3
     objetoControl: {fileID: 9126908054748786301}
   - control: 4
@@ -5040,6 +5041,7 @@ MonoBehaviour:
     objetoControl: {fileID: 6994458581951215841}
   anticipacionResaltado: 1.65
   countdownText: {fileID: 0}
+  roundPanelCanvas: {fileID: 0}
   currentScore: 0
   currentCombo: 0
 --- !u!4 &1068681988
@@ -10375,6 +10377,111 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1835080379}
   m_CullTransparentMesh: 1
+--- !u!1 &1850492714
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1850492718}
+  - component: {fileID: 1850492717}
+  - component: {fileID: 1850492716}
+  - component: {fileID: 1850492715}
+  m_Layer: 0
+  m_Name: Base_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1850492715
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850492714}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.005404755, y: 0.008153665, z: 0.008153663}
+  m_Center: {x: -0.10924762, y: 0.011500006, z: 0.06499999}
+--- !u!23 &1850492716
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850492714}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -3846018093981099296, guid: bbd42c5e5d8b68346afcba46fb7fdff0, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1850492717
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850492714}
+  m_Mesh: {fileID: -5405811577027669749, guid: bbd42c5e5d8b68346afcba46fb7fdff0, type: 3}
+--- !u!4 &1850492718
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850492714}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.6987778, y: 0.44560695, z: 0.10820723, w: -0.5490312}
+  m_LocalPosition: {x: 0.80734676, y: 1.4953501, z: 3.6033483}
+  m_LocalScale: {x: 15, y: 15, z: 15}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: -59.739, y: 42.134, z: 90}
 --- !u!1 &1850978183
 GameObject:
   m_ObjectHideFlags: 0
@@ -11785,7 +11892,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -1.4847598, y: 0.6968981, z: 1.3125}
-  m_LocalScale: {x: 125, y: 130, z: 130}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1385619889}
@@ -12076,7 +12183,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: 0, y: 0.6968981, z: 2.21212}
-  m_LocalScale: {x: 120, y: 115, z: 120}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1086021789}
@@ -13823,7 +13930,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: 1.4847599, y: 0.6968979, z: 1.3125}
-  m_LocalScale: {x: 125, y: 130, z: 130}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1236456703}
@@ -13986,7 +14093,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -0.472458, y: 0.6968981, z: 1.4976196}
-  m_LocalScale: {x: 115, y: 120, z: 120}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 33566455}
@@ -14241,7 +14348,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: 0.472458, y: 0.6968981, z: 1.4976196}
-  m_LocalScale: {x: 115, y: 120, z: 120}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2028090193}
@@ -16103,7 +16210,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   offColor: {r: 1, g: 1, b: 1, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  pipelineTarget: 0
+  pipelineTarget: 2
 --- !u!65 &8277052046720047383
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17683,3 +17790,4 @@ SceneRoots:
   - {fileID: 1068681988}
   - {fileID: 1491314046}
   - {fileID: 145255425}
+  - {fileID: 1850492718}

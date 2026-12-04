@@ -29,6 +29,10 @@ public class TurntableDeck : MonoBehaviour
 
     private void Update()
     {
+        if (DJPipelineEvaluator.Instance?.UsaVinilosOficiales == true && currentVinyl != null &&
+            currentVinyl.TryGetComponent(out XRGrabInteractable agarre) && agarre.isSelected)
+            RemoveVinylFromDeck();
+
         if (turntablePlatterTransform != null && isOccupied)
         {
             turntablePlatterTransform.Rotate(rotationAxis * (rotationSpeed * Time.deltaTime));
@@ -85,7 +89,11 @@ public class TurntableDeck : MonoBehaviour
         float distanceToDeck = Vector3.Distance(vinyl.transform.position, transform.position);
         if (distanceToDeck <= maxSnapDistance)
         {
-            PlaceVinylOnDeck(vinyl);
+            var pipeline = DJPipelineEvaluator.Instance;
+            if (pipeline != null && pipeline.UsaVinilosOficiales)
+                pipeline.IntentarColocarVinilo(this, vinyl);
+            else
+                PlaceVinylOnDeck(vinyl);
         }
     }
 
@@ -104,7 +112,22 @@ public class TurntableDeck : MonoBehaviour
         }
     }
 
-    private void PlaceVinylOnDeck(VinylData vinyl)
+    internal void VaciarPlatoPipeline(ShelfManager biblioteca)
+    {
+        biblioteca.RetirarViniloPipeline(currentVinyl);
+        currentVinyl = null;
+        isOccupied = false;
+        bpmDisplayUI?.ClearDisplay();
+        deckController?.UnloadVinylTrack();
+    }
+
+    internal void AsentarViniloPipeline(VinylData vinyl)
+    {
+        PlaceVinylOnDeck(vinyl, iniciarDesdePlato: false);
+        if (deckController != null) deckController.ResetTransport();
+    }
+
+    private void PlaceVinylOnDeck(VinylData vinyl, bool iniciarDesdePlato = true)
     {
         isOccupied = true;
         currentVinyl = vinyl;
@@ -132,7 +155,7 @@ public class TurntableDeck : MonoBehaviour
         if (deckController != null)
         {
             deckController.LoadVinylTrack(trackID);
-            deckController.OnPlayButtonPressed();
+            if (iniciarDesdePlato) deckController.OnPlayButtonPressed();
         }
 
         if (djManager != null && deckController != null)
@@ -147,7 +170,7 @@ public class TurntableDeck : MonoBehaviour
             djManager.UpdateMasterBeatbar();
 
             // --- REPORTE AL PIPELINE (CAMBIO/CARGA DE CANCIÓN) ---
-            if (DJPipelineEvaluator.Instance != null)
+            if (iniciarDesdePlato && DJPipelineEvaluator.Instance != null)
             {
                 DJControlTarget vinylTarget = (deckController.channelNumber == 1)
                     ? DJControlTarget.LoadVinyl_Ch1
@@ -188,7 +211,13 @@ public class TurntableDeck : MonoBehaviour
         if (deckController != null)
         {
             deckController.UnloadVinylTrack();
-            deckController.OnCueButtonPressed();
+            if (DJPipelineEvaluator.Instance?.UsaVinilosOficiales == true)
+            {
+                djManager?.StopSong(deckController.channelNumber);
+                deckController.ResetTransport();
+            }
+            else
+                deckController.OnCueButtonPressed();
         }
 
         if (djManager != null)

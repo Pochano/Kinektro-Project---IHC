@@ -121,8 +121,10 @@ public class CrossPC_KinectBridge : MonoBehaviour
     // acierta o falla una pose). Usa la misma fuente de datos que PoseIdentifier.
     private SkeletonOverlay2D esqueletoMini;
 
-    private readonly Dictionary<int, string> pendingPoses = new Dictionary<int, string>();
-    private readonly Dictionary<int, int> poseResults = new Dictionary<int, int>();
+    private readonly Dictionary<int, (PasoKinectRecibido Paso, float Llegada)> pendingPoses =
+        new Dictionary<int, (PasoKinectRecibido, float)>();
+    private readonly Dictionary<int, string> poseResults = new Dictionary<int, string>();
+    private float ultimoResultadoPose;
     private long pipelineSession;
     private int nextPoseId;
     private int finalPoseId = -1;
@@ -883,6 +885,12 @@ public class CrossPC_KinectBridge : MonoBehaviour
                     HandlePipelineHit(poseId, parts[3]);
                 break;
 
+            case "PIPELINE_STEP":
+                if (IsCurrentPipeline(parts) && PasoKinectRecibido.Leer(parts, out var paso) &&
+                    int.TryParse(parts[2], out int pasoId) && pasoId > 0)
+                    RegistrarPaso(pasoId, paso);
+                break;
+
             case "PIPELINE_WINDOW_CLOSE":
                 if (IsCurrentPipeline(parts) && parts.Length == 4 &&
                     int.TryParse(parts[2], out int lastPoseId) && lastPoseId >= 0 &&
@@ -1009,6 +1017,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
             StopPosePrompt();
             pipelineSession = session;
             nextPoseId = 1;
+            ultimoResultadoPose = 0f;
             finalPoseId = -1;
             finalDjScore = 0;
             posesAssigned = 0;
@@ -1034,22 +1043,6 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
     private void HandlePipelineHit(int poseId, string controlStr)
     {
-        if (pipelineCancelled)
-        {
-            SendOnce($"PIPELINE_CANCELLED|{pipelineSession}");
-            return;
-        }
-
-        if (poseResults.TryGetValue(poseId, out int result))
-        {
-            SendPoseResult(poseId, result);
-            return;
-        }
-
-        if (!PipelineActive || pendingPoses.ContainsKey(poseId) ||
-            (finalPoseId >= 0 && poseId > finalPoseId))
-            return;
-
         string pose = null;
         if (Enum.TryParse(controlStr, out DJControlTarget control))
         {
@@ -1061,17 +1054,28 @@ public class CrossPC_KinectBridge : MonoBehaviour
             }
         }
 
-        pendingPoses.Add(poseId, pose);
+        RegistrarPaso(poseId, new PasoKinectRecibido(pose, 0f, segundosParaHacerGesto));
+    }
+
+    private void RegistrarPaso(int poseId, PasoKinectRecibido paso)
+    {
+        if (pipelineCancelled)
+            SendOnce($"PIPELINE_CANCELLED|{pipelineSession}");
+        else if (poseResults.TryGetValue(poseId, out string respuesta))
+            SendOnce(respuesta);
+        else if (PipelineActive && !pendingPoses.ContainsKey(poseId) &&
+            (finalPoseId < 0 || poseId <= finalPoseId))
+            pendingPoses.Add(poseId, (paso, Time.unscaledTime));
     }
 
     private void ProcesarSiguientePose()
     {
         if (!PipelineActive || promptCoroutineActual != null) return;
 
-        while (pendingPoses.TryGetValue(nextPoseId, out string pose))
+        while (pendingPoses.TryGetValue(nextPoseId, out var reto))
         {
             int poseId = nextPoseId;
-            if (string.IsNullOrEmpty(pose))
+            if (string.IsNullOrEmpty(reto.Paso.Pose))
             {
                 GuardarResultadoPose(poseId, -1);
                 continue;
@@ -1079,7 +1083,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
             if (!canvasPromptGO.activeInHierarchy) return;
 
-            promptCoroutineActual = StartCoroutine(JugarRetoDePose(poseId, pose));
+            promptCoroutineActual = StartCoroutine(JugarRetoDePose(poseId, reto.Paso, reto.Llegada));
             return;
         }
 
@@ -1091,24 +1095,27 @@ public class CrossPC_KinectBridge : MonoBehaviour
         SendOnce($"PIPELINE_COMPLETE|{pipelineSession}");
     }
 
-    private IEnumerator JugarRetoDePose(int poseId, string pose)
+    private IEnumerator JugarRetoDePose(int poseId, PasoKinectRecibido paso, float llegada)
     {
-        yield return PromptGestoRoutine(pose, logrado => GuardarResultadoPose(poseId, logrado ? 1 : 0));
+        float espera = Mathf.Max(0f, Mathf.Max(llegada, ultimoResultadoPose) + paso.Espera - Time.unscaledTime);
+        if (espera > 0f) yield return new WaitForSecondsRealtime(espera);
+        yield return PromptGestoRoutine(paso.Pose, logrado => GuardarResultadoPose(poseId, logrado ? 1 : 0), paso.Ventana);
         promptCoroutineActual = null;
     }
 
     private void GuardarResultadoPose(int poseId, int result)
     {
-        pendingPoses.Remove(poseId);
-        poseResults.Add(poseId, result);
+        if (!pendingPoses.Remove(poseId, out var reto)) return;
+        string respuesta = $"PIPELINE_RESULT|{pipelineSession}|{poseId}|{result}";
+        if (reto.Paso.Retorno != null)
+            respuesta += "|" + (result == 1 ? reto.Paso.Retorno : "NULL|0|0|NULL");
+        poseResults.Add(poseId, respuesta);
+        ultimoResultadoPose = Time.unscaledTime;
         nextPoseId++;
         if (result >= 0) posesAssigned++;
         if (result == 1) posesDone++;
-        SendPoseResult(poseId, result);
+        SendOnce(respuesta);
     }
-
-    private void SendPoseResult(int poseId, int result) =>
-        SendOnce($"PIPELINE_RESULT|{pipelineSession}|{poseId}|{result}");
 
     private void StopPosePrompt()
     {
@@ -1137,7 +1144,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         iconoGestoActual.rectTransform.localScale = Vector3.one;
     }
 
-    private IEnumerator PromptGestoRoutine(string poseEsperada, Action<bool> onResolved)
+    private IEnumerator PromptGestoRoutine(string poseEsperada, Action<bool> onResolved, float? ventana = null)
     {
         if (poseIdentifier == null) poseIdentifier = FindObjectOfType<PoseIdentifier>();
 
@@ -1180,7 +1187,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
             poseIdentifier != null && poseIdentifier.PoseActualReconocida == poseEsperada;
         if (requiereSoltar) promptPoseText.text += "  |  Suelta y repite";
 
-        float deadline = Time.unscaledTime + Mathf.Max(0f, segundosParaHacerGesto);
+        float deadline = Time.unscaledTime + Mathf.Max(0f, ventana ?? segundosParaHacerGesto);
         bool logrado = false;
         while (Time.unscaledTime < deadline)
         {

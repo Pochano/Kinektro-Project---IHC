@@ -25,6 +25,7 @@ public class VR_Boton : MonoBehaviour, IResaltable
 
     [Header("Pipeline Target")]
     public DJControlTarget pipelineTarget = DJControlTarget.None;
+    [SerializeField] private DJPipelineEvaluator roundStartEvaluator;
 
     private Vector3 unpressedPos;
     private Vector3 pressedPos;
@@ -106,13 +107,8 @@ public class VR_Boton : MonoBehaviour, IResaltable
             buttonMesh.localPosition = isToggled ? pressedPos : unpressedPos;
         }
 
-        if (!DJPracticeTutorial.HandlePhysicalStart(this) && gameObject.name.Contains("StartPipeline"))
-        {
-            if (DJPipelineEvaluator.Instance != null)
-            {
-                DJPipelineEvaluator.Instance.StartCountdown();
-            }
-        }
+        if (!DJPracticeTutorial.HandlePhysicalStart(this) && roundStartEvaluator != null)
+            roundStartEvaluator.StartCountdown();
 
         // Notifica una sola vez al evaluador del pipeline
         if (DJPipelineEvaluator.Instance != null && pipelineTarget != DJControlTarget.None)
