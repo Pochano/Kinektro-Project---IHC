@@ -78,6 +78,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
     private float pipelineCloseStarted;
     public int PosesAssigned { get; private set; }
     public int PosesDone { get; private set; }
+    internal event Action PoseAcertada;
     public bool IsWaitingForPipelineResults => pipelineCloseMessage != null;
     public bool PipelineResultsIncomplete { get; private set; }
 
@@ -529,7 +530,11 @@ public class CrossPC_OculusBridge : MonoBehaviour
 
         pipelineOpenAcknowledged = true;
         if (result >= 0) PosesAssigned++;
-        if (result == 1) PosesDone++;
+        if (result == 1)
+        {
+            PosesDone++;
+            PoseAcertada?.Invoke();
+        }
 
         if (!TryCompletePipeline())
             DJPipelineEvaluator.Instance?.ActualizarScoreComboUI();

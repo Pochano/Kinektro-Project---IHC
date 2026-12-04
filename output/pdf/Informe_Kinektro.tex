@@ -1,15 +1,23 @@
-% Compilar con XeLaTeX en Overleaf. Subir las imágenes a la carpeta Imagenes.
+% Compatible con pdfLaTeX y XeLaTeX. Subir las imágenes a la carpeta Imagenes.
 \documentclass[12pt,a4paper]{article}
-\usepackage{fontspec}
-\setmainfont{texgyrepagella-regular.otf}[
-  BoldFont=texgyrepagella-bold.otf,
-  ItalicFont=texgyrepagella-italic.otf,
-  BoldItalicFont=texgyrepagella-bolditalic.otf]
-\setsansfont{lmsans10-regular.otf}[
-  BoldFont=lmsans10-bold.otf,
-  ItalicFont=lmsans10-oblique.otf,
-  BoldItalicFont=lmsans10-boldoblique.otf]
-\setmonofont{lmmono10-regular.otf}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{tgpagella}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyrepagella-regular.otf}[
+    BoldFont=texgyrepagella-bold.otf,
+    ItalicFont=texgyrepagella-italic.otf,
+    BoldItalicFont=texgyrepagella-bolditalic.otf]
+  \setsansfont{lmsans10-regular.otf}[
+    BoldFont=lmsans10-bold.otf,
+    ItalicFont=lmsans10-oblique.otf,
+    BoldItalicFont=lmsans10-boldoblique.otf]
+  \setmonofont{lmmono10-regular.otf}
+\fi
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
 \usepackage{graphicx}
@@ -48,7 +56,6 @@
 \newcommand{\encabezado}[1]{%
   \par{\sffamily\small\color{kTeal} #1}\par\vspace{0.24em}%
 }
-\newcommand{\campo}{\par\smallskip\noindent\textcolor{kRule}{\rule{\linewidth}{0.35pt}}\par}
 \newcommand{\captura}[4][0.213\paperheight]{%
   \par\noindent\begin{minipage}{\linewidth}
     \centering
@@ -230,51 +237,32 @@ Cada mensaje de ronda tiene una referencia que lo relaciona con esa partida. Est
 \clearpage
 \section{Técnicas o estrategias de evaluación aplicadas}
 
-Usamos el formulario después de jugar para saber qué partes de Kinektro se entendían y cuáles necesitaban ajustes. Hicimos una versión para el DJ, centrada en los controles y las señales del carril, y otra para Kinect, centrada en la claridad y el reconocimiento de las poses. Ambas preguntan por la comodidad y la colaboración.
+Usamos dos versiones del formulario porque los jugadores participan en la misma partida, pero hacen tareas distintas. El DJ usa el visor y los mandos para seguir notas y manipular la consola. El jugador Kinect mira un personaje y responde con el cuerpo. Pedimos que respondieran después del tutorial y de una partida para que pudieran pensar en acciones que acababan de probar. También preguntamos por su experiencia previa con el dispositivo para tener ese dato al leer sus respuestas.
 
-La escala del 1 al 5 facilita comparar respuestas. Las preguntas abiertas permiten explicar qué gustó y qué cambiarían. Los formularios están en el Anexo \ref{anexoformularios}.
+Las preguntas se eligieron para revisar las partes del juego que cada persona usa durante la partida.
+
+\begin{itemize}
+  \item El tutorial aparece en ambos formularios porque es el primer contacto con el juego. En VR queríamos saber si la guía preparaba al DJ para usar la consola. En Kinect queríamos saber si la persona aprendía a hacer las poses antes de tener que responder a una señal con tiempo limitado.
+  \item En VR preguntamos por los faders y las perillas por separado. Un fader se desplaza y una perilla se gira. Aunque los dos piden alcanzar un nivel, cada movimiento puede ser difícil por un motivo distinto. Separar las preguntas nos ayuda a decidir cuál de los controles revisar y qué ejemplo conviene practicar más en el tutorial.
+  \item En Kinect preguntamos si se entendían las poses del personaje y si el sistema reconocía los movimientos. La primera pregunta se refiere a lo que la persona veía. La segunda se refiere a lo que ocurría al intentar la pose. Así podemos ubicar si conviene aclarar el movimiento de la animación o revisar cómo se registra la pose.
+  \item Los dos formularios preguntan por las señales de acierto y fallo. El DJ debe interpretarlas en la consola y el carril mientras se acerca la siguiente nota. El jugador Kinect debe reconocer el resultado en pantalla antes del siguiente reto. Nos interesaba saber si se entendía el resultado en ese momento, cuando todavía se podía corregir el siguiente intento.
+  \item Preguntamos por la comodidad física porque el visor y los mandos plantean exigencias distintas a levantar los brazos o las rodillas. También preguntamos si cada persona sintió que su participación estaba conectada con la de su compañero. Esa pregunta ayuda a saber si los dos reconocieron la relación entre un acierto del DJ y la pose que aparece en la otra pantalla.
+\end{itemize}
+
+La escala del 1 al 5 permite revisar una misma afirmación entre participantes. La opción No aplica sirve cuando alguna acción no se probó. Dejamos dos preguntas abiertas al final para saber qué parte gustó y qué cambiarían. La primera ayuda a identificar qué conviene conservar. La segunda permite nombrar un control, una pose o un momento concreto de la partida que merezca atención. Los formularios respondidos están en el Anexo \ref{anexoformularios}.
 
 \clearpage
 \section{Síntesis y análisis de los problemas reportados}
 \label{secproblemas}
 
-Completar con las respuestas de los cuestionarios y las notas de la entrevista. Para cada problema se puede anotar qué estaba intentando hacer la persona, qué ocurrió y cómo afectó su partida.
-
-\encabezado{Participantes y condiciones de la prueba}
-Cantidad de participantes por rol, experiencia previa y condiciones de uso.
-\campo
-\campo
-
-\encabezado{Problemas señalados en VR}
-Anotar el control, la fase del tutorial o el momento de la canción. Indicar la respuesta o la observación que permite ubicar el problema.
-\campo
-\campo
-\campo
-
-\encabezado{Problemas señalados en Kinect}
-Anotar la pose, la calibración o el momento de la partida en que apareció la dificultad. Indicar si afectó la interpretación, el tiempo o el reconocimiento.
-\campo
-\campo
-\campo
-
-\encabezado{Dificultades que se repitieron}
-Indicar en qué rol aparecieron y si se repitieron en distintas pruebas.
-\campo
-\campo
-
-\encabezado{Cambios que se quieren probar}
-Elegir el problema que conviene atender primero y anotar cómo se comprobaría la mejora.
-\campo
-\campo
-
 \clearpage
 \section{Conclusiones}
 
-Kinektro une a dos personas con tareas distintas en una misma partida. El DJ sigue el ritmo y usa los controles de la consola. Sus aciertos dan lugar a retos para el jugador Kinect, que interpreta la animación y responde con su cuerpo. El resultado muestra lo que aportó cada persona a la ronda.
+Kinektro ya cubre lo que planteamos en la definición del proyecto. El DJ puede usar la consola en realidad virtual y seguir las notas de la canción. Sus aciertos activan retos corporales para el jugador Kinect. Cada persona tiene su propio tutorial y al final los dos pueden ver cómo contribuyeron al puntaje del equipo. Con eso ya se puede recorrer la experiencia completa, desde elegir el modo hasta terminar una partida.
 
-Los tutoriales dan tiempo para practicar antes de que las dos tareas se junten. En VR se aprende a ubicar el control, moverlo y esperar el momento de la nota. En Kinect se aprende a leer la pose y a preparar el reconocimiento. El juego usa la calibración para iniciar la ronda cuando B ya está listo y conserva el orden de los retos aunque lleguen varios seguidos.
+Para mejorar la experiencia, vamos a revisar qué información necesita ver cada jugador y cuándo debe aparecer. En VR ajustaremos la visibilidad del carril y el resaltado de los controles para que el DJ encuentre rápido la perilla, el fader o el botón que pide la nota. También revisaremos que el panel de inicio y el resumen queden a una altura cómoda. En Kinect haremos más clara la confirmación de la calibración, el aviso de la siguiente pose y el resultado de cada intento. Las dos pantallas deben comunicar con claridad cuándo se está esperando al compañero y cuándo se puede continuar.
 
-El cuestionario y la entrevista permiten revisar cómo se entiende ese flujo al jugar. Las respuestas sobre las señales, la comodidad y el trabajo con el compañero ayudan a elegir qué ajustes probar en una siguiente sesión. El análisis se completa con los comentarios de clase en la Sección \ref{secproblemas}.
+La versión final estará lista el viernes, con los errores detectados corregidos. Antes de cerrar la entrega, volveremos a probar los dos tutoriales y una partida completa, desde la conexión y la calibración hasta el puntaje y la revancha. Esa prueba nos permitirá comprobar que los cambios de interfaz ayudan durante el juego y que las correcciones funcionan en los dos equipos.
 
 \clearpage
 \section{Referencias bibliográficas}

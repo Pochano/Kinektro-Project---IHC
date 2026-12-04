@@ -1,0 +1,508 @@
+fileFormatVersion: 2
+guid: 034986c57edf4bf4eb1bae0f849545ff
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: m2export:Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftUpLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightUpLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:Spine1
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftForeArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightForeArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftToeBase
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightToeBase
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftHandIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftHandIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:LeftHandIndex3
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightHandIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightHandIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:RightHandIndex3
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: m2export:Spine2
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Hombre_2_TSilly(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:Mesh
+      parentName: Hombre_2_TSilly(Clone)
+      position: {x: -0.9003903, y: 0, z: 0}
+      rotation: {x: -0.000000037748947, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:Hips
+      parentName: Hombre_2_TSilly(Clone)
+      position: {x: 0.0073751435, y: 0.9908843, z: -0.014844329}
+      rotation: {x: 0.0000000029964156, y: 0.000000002910383, z: -3.637981e-10, w: 1}
+      scale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+    - name: m2export:LeftUpLeg
+      parentName: m2export:Hips
+      position: {x: -0.075501174, y: -0.061230697, z: 0.017525697}
+      rotation: {x: 0.00021756133, y: -0.020650549, z: 0.99973124, w: 0.010533661}
+      scale: {x: 1.0000002, y: 1, z: 0.99999994}
+    - name: m2export:LeftLeg
+      parentName: m2export:LeftUpLeg
+      position: {x: 1.0323234e-10, y: 0.43289027, z: -8.9550034e-10}
+      rotation: {x: 0.029879423, y: 0.000004429778, z: 0.00014842565, w: 0.99955356}
+      scale: {x: 1.0000004, y: 1.0000004, z: 1.0000001}
+    - name: m2export:LeftFoot
+      parentName: m2export:LeftLeg
+      position: {x: -3.9775186e-10, y: 0.39107227, z: 3.1179975e-10}
+      rotation: {x: 0.5133194, y: -0.03531025, z: 0.021144662, w: 0.85721016}
+      scale: {x: 1.0000011, y: 1.0000004, z: 1.0000004}
+    - name: m2export:LeftToeBase
+      parentName: m2export:LeftFoot
+      position: {x: -1.45318774e-11, y: 0.17328277, z: 0.0000000022650097}
+      rotation: {x: 0.19898668, y: -0.00025981292, z: -0.0012796186, w: 0.9800014}
+      scale: {x: 0.9999997, y: 1.0000001, z: 0.99999994}
+    - name: m2export:LeftToe_End
+      parentName: m2export:LeftToeBase
+      position: {x: -1.5886073e-10, y: 0.063034415, z: -2.772275e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:RightUpLeg
+      parentName: m2export:Hips
+      position: {x: 0.075501174, y: -0.061230697, z: 0.021910243}
+      rotation: {x: -0.00025142822, y: -0.023869636, z: 0.9996596, w: -0.010529848}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1}
+    - name: m2export:RightLeg
+      parentName: m2export:RightUpLeg
+      position: {x: -1.2562011e-10, y: 0.43301445, z: -7.860115e-10}
+      rotation: {x: 0.030575583, y: -0.00000438586, z: -0.0001436457, w: 0.99953246}
+      scale: {x: 1.0000006, y: 1.0000001, z: 1.0000001}
+    - name: m2export:RightFoot
+      parentName: m2export:RightLeg
+      position: {x: -2.1299897e-10, y: 0.39104083, z: -1.1816029e-10}
+      rotation: {x: 0.51345295, y: 0.03557092, z: -0.021308668, w: 0.8571154}
+      scale: {x: 1.0000002, y: 0.9999999, z: 1.0000001}
+    - name: m2export:RightToeBase
+      parentName: m2export:RightFoot
+      position: {x: 5.312634e-10, y: 0.1717079, z: -0.0000000012108943}
+      rotation: {x: 0.20125434, y: 0.00034030154, z: 0.0016563302, w: 0.9795376}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000002}
+    - name: m2export:RightToe_End
+      parentName: m2export:RightToeBase
+      position: {x: -2.029067e-10, y: 0.06297143, z: 6.6797234e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:Spine
+      parentName: m2export:Hips
+      position: {x: -0, y: 0.110536724, z: -0.0063045896}
+      rotation: {x: -0.02848337, y: -0.0000000028573914, z: -0.0000000019011488, w: 0.9995943}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: m2export:Spine1
+      parentName: m2export:Spine
+      position: {x: -0, y: 0.12916909, z: 2.8562855e-10}
+      rotation: {x: 0.000000013038516, y: -0.0000000030299572, z: 0.000000002013518, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:Spine2
+      parentName: m2export:Spine1
+      position: {x: -0, y: 0.14762188, z: 4.8526666e-10}
+      rotation: {x: -0.000000040978193, y: 8.286438e-11, z: -0.0000000014528303, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:RightShoulder
+      parentName: m2export:Spine2
+      position: {x: 0.06145088, y: 0.15114954, z: -0.00029038466}
+      rotation: {x: -0.5525051, y: -0.44064915, z: 0.5549829, w: -0.4388172}
+      scale: {x: 1.0000002, y: 1, z: 1.0000002}
+    - name: m2export:RightArm
+      parentName: m2export:RightShoulder
+      position: {x: -3.809382e-11, y: 0.12875022, z: -0.0000000013212071}
+      rotation: {x: 0.09595932, y: -0.0005929172, z: 0.0061516166, w: -0.9953661}
+      scale: {x: 1, y: 1.0000005, z: 1.0000002}
+    - name: m2export:RightForeArm
+      parentName: m2export:RightArm
+      position: {x: -2.3305873e-11, y: 0.25562277, z: 1.2268941e-10}
+      rotation: {x: -0.01804681, y: -0.0009033936, z: 0.04998955, w: 0.99858624}
+      scale: {x: 1.0000008, y: 0.9999998, z: 1.0000005}
+    - name: m2export:RightHand
+      parentName: m2export:RightForeArm
+      position: {x: -5.197542e-10, y: 0.24229181, z: 2.3701431e-11}
+      rotation: {x: -0.05298847, y: -0.0072311945, z: 0.1350203, w: 0.9893985}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000004}
+    - name: m2export:RightHandIndex1
+      parentName: m2export:RightHand
+      position: {x: -0.000000002650123, y: 0.12027322, z: 3.4482012e-10}
+      rotation: {x: 0.027889308, y: -0.00581539, z: -0.07555312, w: 0.9967347}
+      scale: {x: 0.99999994, y: 1.000001, z: 0.99999994}
+    - name: m2export:RightHandIndex2
+      parentName: m2export:RightHandIndex1
+      position: {x: -2.5753337e-11, y: 0.012581021, z: -1.3280925e-10}
+      rotation: {x: -0.0062307706, y: -0.00000003771857, z: 0.0026898738, w: 0.999977}
+      scale: {x: 1, y: 0.9999997, z: 1.0000005}
+    - name: m2export:RightHandIndex3
+      parentName: m2export:RightHandIndex2
+      position: {x: 0.00073227216, y: 0.019178938, z: 0.0016963971}
+      rotation: {x: 0.06509661, y: -0.0026064755, z: 0.0013682009, w: 0.9978746}
+      scale: {x: 1.0000001, y: 1.0000002, z: 0.9999998}
+    - name: m2export:RightHandIndex4
+      parentName: m2export:RightHandIndex3
+      position: {x: 0.00076755596, y: 0.018035362, z: -0.0021600644}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:LeftShoulder
+      parentName: m2export:Spine2
+      position: {x: -0.06145088, y: 0.15121332, z: -0.0014085058}
+      rotation: {x: 0.54727596, y: -0.4447979, z: 0.5596978, w: 0.43518072}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: m2export:LeftArm
+      parentName: m2export:LeftShoulder
+      position: {x: 1.1346456e-10, y: 0.12875022, z: -0.0000000013167846}
+      rotation: {x: -0.094984725, y: 0.001027897, z: -0.010771394, w: 0.9954199}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000005}
+    - name: m2export:LeftForeArm
+      parentName: m2export:LeftArm
+      position: {x: 3.7183767e-12, y: 0.2555965, z: -8.5903194e-11}
+      rotation: {x: -0.018534072, y: 0.000822317, z: -0.032361813, w: 0.99930406}
+      scale: {x: 1.0000005, y: 1.0000001, z: 1.0000002}
+    - name: m2export:LeftHand
+      parentName: m2export:LeftForeArm
+      position: {x: 3.7219158e-10, y: 0.242137, z: 1.5052706e-11}
+      rotation: {x: -0.05724864, y: 0.0021059855, z: -0.036702413, w: 0.99768287}
+      scale: {x: 1.0000001, y: 1.0000006, z: 1.0000005}
+    - name: m2export:LeftHandIndex1
+      parentName: m2export:LeftHand
+      position: {x: -3.464717e-10, y: 0.11285137, z: 7.4753925e-11}
+      rotation: {x: 0.045516405, y: 0.0015922943, z: 0.034925878, w: 0.9983516}
+      scale: {x: 0.99999994, y: 1.0000005, z: 1.0000002}
+    - name: m2export:LeftHandIndex2
+      parentName: m2export:LeftHandIndex1
+      position: {x: 3.1969306e-11, y: 0.012189441, z: -7.7769324e-10}
+      rotation: {x: 0.00000010058284, y: 5.820766e-10, z: 0.000000025946065, w: 1}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000006}
+    - name: m2export:LeftHandIndex3
+      parentName: m2export:LeftHandIndex2
+      position: {x: 0.0003511531, y: 0.018608205, z: 0.001299228}
+      rotation: {x: -0.0730062, y: 0.0012327839, z: 0.0020758803, w: 0.99732864}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: m2export:LeftHandIndex4
+      parentName: m2export:LeftHandIndex3
+      position: {x: 0.00043846047, y: 0.017238745, z: 0.005182282}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: m2export:Neck
+      parentName: m2export:Spine2
+      position: {x: -0, y: 0.16607437, z: -0.000000008701338}
+      rotation: {x: 0.028483335, y: -5.716242e-10, z: -0.0000000022909483, w: 0.9995943}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: m2export:Head
+      parentName: m2export:Neck
+      position: {x: -0, y: 0.14697234, z: 0.054118384}
+      rotation: {x: 0.00000004656613, y: 6.3664674e-10, z: 8.185462e-10, w: 1}
+      scale: {x: 0.99999994, y: 0.9999999, z: 1.0000001}
+    - name: m2export:HeadTop_End
+      parentName: m2export:Head
+      position: {x: -0, y: 0.13287048, z: 0.048925765}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 2bfb359d4594b2f448d92abbe70de15b, type: 3}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 2
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

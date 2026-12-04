@@ -67,6 +67,7 @@
     <Compile Include="Assets\KinectUDP\KinectGestureFX.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\DestroyObject.cs" />
     <Compile Include="Assets\KinectUDP\PoseIdentifier.cs" />
+    <Compile Include="Assets\Scripts_Code\FocoKinect.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoTimeScrubControl.cs" />
     <Compile Include="Assets\KinectUDP\SkeletonOverlay2D.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoPlayerRenderTexture.cs" />
@@ -97,6 +98,7 @@
     <Compile Include="Assets\Scripts_Code\ConfettiEffectUI.cs" />
     <Compile Include="Assets\Scripts_Code\ShelfSocketTrigger.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\CalloutGazeController.cs" />
+    <Compile Include="Assets\Scripts_Code\BailarinAleatorio.cs" />
     <Compile Include="Assets\Scripts_Code\VR_Fader.cs" />
     <Compile Include="Assets\Scripts_Code\KinektroSession.cs" />
     <Compile Include="Assets\KinectUDP\JointAngleCalculator.cs" />
@@ -114,6 +116,7 @@
     <Compile Include="Assets\KinectUDP\KinectSourceProvider.cs" />
     <Compile Include="Assets\Scripts_Code\ShelfManager.cs" />
     <Compile Include="Assets\Scripts_Code\VinylMetadata.cs" />
+    <Compile Include="Assets\Scripts_Code\PaletaBailarines.cs" />
     <Compile Include="Assets\Scripts_Code\VRFloatingWindow.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BezierCurve.cs" />
     <Compile Include="Assets\KinectUDP\KinectSkeletonVisualizer.cs" />

@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: 063b0a22832d8f3468c0ead98d785263
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: realw2export:Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftUpLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightUpLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:Spine1
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftForeArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightForeArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftToeBase
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightToeBase
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandThumb1
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandThumb2
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandThumb3
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandIndex3
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandMiddle1
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandMiddle2
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandMiddle3
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandRing1
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandRing2
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandRing3
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandPinky1
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandPinky2
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:LeftHandPinky3
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandThumb1
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandThumb2
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandThumb3
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandIndex3
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandMiddle1
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandMiddle2
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandMiddle3
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandRing1
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandRing2
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandRing3
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandPinky1
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandPinky2
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:RightHandPinky3
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: realw2export:Spine2
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Chica_2_TSilly(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:Mesh
+      parentName: Chica_2_TSilly(Clone)
+      position: {x: 2.6815894, y: 0, z: 0}
+      rotation: {x: -0.000000037748947, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:Hips
+      parentName: Chica_2_TSilly(Clone)
+      position: {x: 0.007623837, y: 0.98531115, z: 0.010355316}
+      rotation: {x: -0.00000000864512, y: 0.000000005820766, z: 0.0000000014551911, w: 1}
+      scale: {x: 1.0000001, y: 1, z: 1}
+    - name: realw2export:LeftUpLeg
+      parentName: realw2export:Hips
+      position: {x: -0.081730954, y: -0.06071884, z: -0.0053495644}
+      rotation: {x: 0.000012779343, y: -0.0040969653, z: 0.99998677, w: 0.0031164524}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000001}
+    - name: realw2export:LeftLeg
+      parentName: realw2export:LeftUpLeg
+      position: {x: -1.236208e-10, y: 0.40285766, z: -4.721371e-11}
+      rotation: {x: 0.003345146, y: 0.000020831341, z: 0.0062228353, w: 0.999975}
+      scale: {x: 0.9999998, y: 1, z: 1.0000001}
+    - name: realw2export:LeftFoot
+      parentName: realw2export:LeftLeg
+      position: {x: -2.9176588e-11, y: 0.4093111, z: 1.7166593e-11}
+      rotation: {x: 0.4954698, y: -0.006977304, z: 0.003980088, w: 0.86858803}
+      scale: {x: 0.9999999, y: 1, z: 0.9999999}
+    - name: realw2export:LeftToeBase
+      parentName: realw2export:LeftFoot
+      position: {x: -1.8222067e-10, y: 0.16763143, z: 0.000000006682285}
+      rotation: {x: 0.21742329, y: -0.016805673, z: 0.003744082, w: 0.97592556}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1}
+    - name: realw2export:LeftToe_End
+      parentName: realw2export:LeftToeBase
+      position: {x: 2.059437e-12, y: 0.060475383, z: 1.2818954e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:RightUpLeg
+      parentName: realw2export:Hips
+      position: {x: 0.081730954, y: -0.06071884, z: -0.0058198115}
+      rotation: {x: -0.00001480812, y: -0.004751633, z: 0.99998385, w: -0.0031164044}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000002}
+    - name: realw2export:RightLeg
+      parentName: realw2export:RightUpLeg
+      position: {x: -6.648804e-11, y: 0.4028623, z: 4.7404414e-11}
+      rotation: {x: 0.01140175, y: -0.00007095383, z: -0.006222919, w: 0.99991566}
+      scale: {x: 1.0000005, y: 1.0000001, z: 1.0000004}
+    - name: realw2export:RightFoot
+      parentName: realw2export:RightLeg
+      position: {x: 1.4641727e-11, y: 0.40934685, z: 4.9784295e-11}
+      rotation: {x: 0.48034307, y: 0.0074387765, z: -0.0040741153, w: 0.8770397}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000001}
+    - name: realw2export:RightToeBase
+      parentName: realw2export:RightFoot
+      position: {x: -1.4660485e-10, y: 0.16223495, z: 0.000000004102213}
+      rotation: {x: 0.22684404, y: 0.015338315, z: -0.0035730014, w: 0.97380376}
+      scale: {x: 1.0000004, y: 1.0000001, z: 1.0000001}
+    - name: realw2export:RightToe_End
+      parentName: realw2export:RightToeBase
+      position: {x: -4.722949e-11, y: 0.060160022, z: 3.0033334e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:Spine
+      parentName: realw2export:Hips
+      position: {x: -0, y: 0.109298475, z: -0.007631812}
+      rotation: {x: -0.0348491, y: -0.0000000068001986, z: -0.000000003331286, w: 0.9993926}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:Spine1
+      parentName: realw2export:Spine
+      position: {x: -0, y: 0.12782535, z: 2.7751695e-10}
+      rotation: {x: -0.0000000074505797, y: 0.0000000025277298, z: 3.5884137e-10, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1}
+    - name: realw2export:Spine2
+      parentName: realw2export:Spine1
+      position: {x: -0, y: 0.14608619, z: 5.8821503e-10}
+      rotation: {x: -0.000000026077029, y: -0.0000000014516572, z: -1.01362335e-10, w: 1}
+      scale: {x: 1.0000001, y: 1, z: 1.0000002}
+    - name: realw2export:Neck
+      parentName: realw2export:Spine2
+      position: {x: -0, y: 0.16434678, z: -0.000000005052189}
+      rotation: {x: 0.034849126, y: -6.510858e-10, z: -0.0000000022068183, w: 0.9993926}
+      scale: {x: 0.9999999, y: 1.0000001, z: 0.9999999}
+    - name: realw2export:Head
+      parentName: realw2export:Neck
+      position: {x: -0, y: 0.08830215, z: 0.022140993}
+      rotation: {x: 0.00000002235174, y: 0.0000000036379784, z: 0.000000002182788, w: 1}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: realw2export:HeadTop_End
+      parentName: realw2export:Head
+      position: {x: -0, y: 0.18734375, z: 0.046974815}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:LeftShoulder
+      parentName: realw2export:Spine2
+      position: {x: -0.06601013, y: 0.1514868, z: -0.0007371778}
+      rotation: {x: 0.54361975, y: -0.45101905, z: 0.5498252, w: 0.44581586}
+      scale: {x: 0.9999999, y: 1, z: 0.9999999}
+    - name: realw2export:LeftArm
+      parentName: realw2export:LeftShoulder
+      position: {x: 2.8193092e-12, y: 0.13357224, z: 1.4096799e-10}
+      rotation: {x: -0.08163137, y: -0.0009910463, z: 0.01209834, w: 0.9965887}
+      scale: {x: 1.0000002, y: 1.0000005, z: 1.0000004}
+    - name: realw2export:LeftForeArm
+      parentName: realw2export:LeftArm
+      position: {x: 1.872125e-10, y: 0.22907138, z: 5.7667647e-12}
+      rotation: {x: -0.0047436943, y: 0.00018922515, z: -0.039845183, w: 0.9991946}
+      scale: {x: 1.0000008, y: 1.0000001, z: 1.0000005}
+    - name: realw2export:LeftHand
+      parentName: realw2export:LeftForeArm
+      position: {x: -5.384978e-10, y: 0.23526387, z: -1.7341989e-10}
+      rotation: {x: -0.054925047, y: 0.0011060445, z: -0.013052313, w: 0.99840456}
+      scale: {x: 0.9999997, y: 1.0000004, z: 1.0000001}
+    - name: realw2export:LeftHandRing1
+      parentName: realw2export:LeftHand
+      position: {x: -0.007961016, y: 0.13530575, z: -0.001198838}
+      rotation: {x: 0.042514253, y: 0.0029734767, z: 0.027371064, w: 0.9987165}
+      scale: {x: 1.0000002, y: 1.0000007, z: 1.000001}
+    - name: realw2export:LeftHandRing2
+      parentName: realw2export:LeftHandRing1
+      position: {x: -0.00003296205, y: 0.021463858, z: -1.7780052e-11}
+      rotation: {x: 0.040631667, y: -0.000004424944, z: 0.00041992703, w: 0.9991741}
+      scale: {x: 0.99999994, y: 1.0000005, z: 1}
+    - name: realw2export:LeftHandRing3
+      parentName: realw2export:LeftHandRing2
+      position: {x: 0.000020929538, y: 0.01932778, z: 3.3792005e-10}
+      rotation: {x: -0.002251628, y: 0.00000003804611, z: 0.000000076691634, w: 0.9999975}
+      scale: {x: 1.0000001, y: 0.9999997, z: 1}
+    - name: realw2export:LeftHandRing4
+      parentName: realw2export:LeftHandRing3
+      position: {x: 0.000012032546, y: 0.018248953, z: 7.0517103e-12}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:LeftHandPinky1
+      parentName: realw2export:LeftHand
+      position: {x: -0.03577512, y: 0.11980095, z: -0.0009370472}
+      rotation: {x: 0.07219289, y: -0.0050885873, z: -0.06189239, w: 0.99545556}
+      scale: {x: 1.0000001, y: 1, z: 1.0000005}
+    - name: realw2export:LeftHandPinky2
+      parentName: realw2export:LeftHandPinky1
+      position: {x: 0.000044010485, y: 0.021744374, z: -1.4909005e-10}
+      rotation: {x: -0.03412326, y: 0.00000004423781, z: 0.000000080442966, w: 0.99941766}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: realw2export:LeftHandPinky3
+      parentName: realw2export:LeftHandPinky2
+      position: {x: -0.000019542917, y: 0.019228946, z: -1.1786767e-11}
+      rotation: {x: -0.009313628, y: -0.00000005173811, z: -0.00000007293876, w: 0.9999566}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000001}
+    - name: realw2export:LeftHandPinky4
+      parentName: realw2export:LeftHandPinky3
+      position: {x: -0.000024467881, y: 0.013373786, z: 1.2472298e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:LeftHandMiddle1
+      parentName: realw2export:LeftHand
+      position: {x: 0.010328637, y: 0.13585503, z: -0.0016832417}
+      rotation: {x: 0.05948334, y: 0.0017348491, z: 0.011577559, w: 0.99816066}
+      scale: {x: 1.0000002, y: 1, z: 1.0000004}
+    - name: realw2export:LeftHandMiddle2
+      parentName: realw2export:LeftHandMiddle1
+      position: {x: -0.000019576013, y: 0.020295568, z: 6.563994e-11}
+      rotation: {x: 0.021030245, y: 0.00000000442378, z: -0.000000091618816, w: 0.9997788}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: realw2export:LeftHandMiddle3
+      parentName: realw2export:LeftHandMiddle2
+      position: {x: -0.000010288275, y: 0.018969316, z: -7.928321e-11}
+      rotation: {x: 0.04023773, y: 0.00001663535, z: 0.00046443395, w: 0.9991901}
+      scale: {x: 1, y: 1, z: 0.9999998}
+    - name: realw2export:LeftHandMiddle4
+      parentName: realw2export:LeftHandMiddle3
+      position: {x: 0.000029864323, y: 0.017069837, z: -2.9720482e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:LeftHandThumb1
+      parentName: realw2export:LeftHand
+      position: {x: 0.022255743, y: 0.03379654, z: 0.01741434}
+      rotation: {x: 0.07959774, y: -0.02085244, z: -0.41712806, w: 0.90511525}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000001}
+    - name: realw2export:LeftHandThumb2
+      parentName: realw2export:LeftHandThumb1
+      position: {x: -0.003272726, y: 0.035091173, z: -0.000000001324025}
+      rotation: {x: 0.028807407, y: -0.00085416756, z: 0.057038393, w: 0.9979559}
+      scale: {x: 1.0000002, y: 0.9999997, z: 1}
+    - name: realw2export:LeftHandThumb3
+      parentName: realw2export:LeftHandThumb2
+      position: {x: 0.0020538676, y: 0.029941453, z: -9.577583e-11}
+      rotation: {x: -0.04009419, y: -0.0009250538, z: -0.003223146, w: 0.99919033}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000002}
+    - name: realw2export:LeftHandThumb4
+      parentName: realw2export:LeftHandThumb3
+      position: {x: 0.0012188575, y: 0.026433341, z: 6.917311e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:LeftHandIndex1
+      parentName: realw2export:LeftHand
+      position: {x: 0.0334075, y: 0.117429055, z: 0.0006607758}
+      rotation: {x: 0.0028399706, y: -0.00012985102, z: -0.04566698, w: 0.9989527}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: realw2export:LeftHandIndex2
+      parentName: realw2export:LeftHandIndex1
+      position: {x: -0.00008044061, y: 0.02668797, z: -5.994394e-11}
+      rotation: {x: 0.03591834, y: -0.00000006168555, z: 0.000000031450316, w: 0.9993547}
+      scale: {x: 1.0000001, y: 1, z: 1.0000002}
+    - name: realw2export:LeftHandIndex3
+      parentName: realw2export:LeftHandIndex2
+      position: {x: -0.0000036904125, y: 0.024810966, z: -4.872362e-11}
+      rotation: {x: 0.041286558, y: 0.000008151576, z: 0.0001918395, w: 0.9991474}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: realw2export:LeftHandIndex4
+      parentName: realw2export:LeftHandIndex3
+      position: {x: 0.00008413139, y: 0.023996906, z: 3.4179663e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:RightShoulder
+      parentName: realw2export:Spine2
+      position: {x: 0.06601013, y: 0.15150915, z: -0.0010571798}
+      rotation: {x: -0.5422036, y: -0.45220417, z: 0.55107, w: -0.44480175}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000002}
+    - name: realw2export:RightArm
+      parentName: realw2export:RightShoulder
+      position: {x: -7.438837e-11, y: 0.13357238, z: -8.7377455e-10}
+      rotation: {x: -0.081419386, y: 0.00071889156, z: -0.008802115, w: 0.9966408}
+      scale: {x: 0.99999994, y: 1.0000006, z: 1.0000006}
+    - name: realw2export:RightForeArm
+      parentName: realw2export:RightArm
+      position: {x: -1.880852e-10, y: 0.22905906, z: -2.5386157e-10}
+      rotation: {x: 0.0046300436, y: 0.00018895147, z: -0.04079611, w: -0.9991568}
+      scale: {x: 1.0000006, y: 0.9999996, z: 1}
+    - name: realw2export:RightHand
+      parentName: realw2export:RightForeArm
+      position: {x: 1.6230368e-10, y: 0.2353037, z: -1.4028587e-10}
+      rotation: {x: -0.059516173, y: -0.005015487, z: 0.016583785, w: 0.99807703}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000004}
+    - name: realw2export:RightHandRing1
+      parentName: realw2export:RightHand
+      position: {x: 0.009692818, y: 0.13064194, z: -0.0037856407}
+      rotation: {x: -0.057279877, y: 0.00558252, z: 0.018765144, w: -0.9981662}
+      scale: {x: 1, y: 1.0000002, z: 0.9999992}
+    - name: realw2export:RightHandRing2
+      parentName: realw2export:RightHandRing1
+      position: {x: 0.000008715228, y: 0.022048183, z: 1.5081468e-10}
+      rotation: {x: 0.041368376, y: 0.0000012959348, z: -0.0000032187074, w: 0.99914396}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1.0000007}
+    - name: realw2export:RightHandRing3
+      parentName: realw2export:RightHandRing2
+      position: {x: 0.0000064475703, y: 0.020207029, z: 3.119618e-10}
+      rotation: {x: 0.010143236, y: 0.000000038629526, z: 0.0000000016382322, w: 0.99994856}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1}
+    - name: realw2export:RightHandRing4
+      parentName: realw2export:RightHandRing3
+      position: {x: -0.000015162682, y: 0.019424953, z: 6.048452e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:RightHandPinky1
+      parentName: realw2export:RightHand
+      position: {x: 0.033599894, y: 0.11965687, z: 0.001296284}
+      rotation: {x: 0.035818573, y: -0.00065179664, z: -0.018182417, w: 0.9991927}
+      scale: {x: 1, y: 1.0000007, z: 0.99999934}
+    - name: realw2export:RightHandPinky2
+      parentName: realw2export:RightHandPinky1
+      position: {x: 0.00006143934, y: 0.019437155, z: -1.8931131e-11}
+      rotation: {x: -0.0414828, y: -0.00000003440072, z: -0.000000026938771, w: 0.99913925}
+      scale: {x: 1, y: 0.99999934, z: 1.0000007}
+    - name: realw2export:RightHandPinky3
+      parentName: realw2export:RightHandPinky2
+      position: {x: -0.000017212267, y: 0.018188735, z: -5.9207535e-11}
+      rotation: {x: 0.038136344, y: -0.00013735873, z: -0.000633261, w: 0.9992723}
+      scale: {x: 0.99999994, y: 1.0000001, z: 0.99999946}
+    - name: realw2export:RightHandPinky4
+      parentName: realw2export:RightHandPinky3
+      position: {x: -0.000044227, y: 0.0153017705, z: -2.8313706e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:RightHandMiddle1
+      parentName: realw2export:RightHand
+      position: {x: -0.008659356, y: 0.13169648, z: -0.0013277765}
+      rotation: {x: 0.06764269, y: 0.00010232067, z: 0.0015082742, w: 0.9977085}
+      scale: {x: 1, y: 1, z: 0.99999887}
+    - name: realw2export:RightHandMiddle2
+      parentName: realw2export:RightHandMiddle1
+      position: {x: 0.00002829748, y: 0.025049435, z: 4.615032e-11}
+      rotation: {x: 0.039716963, y: 0.0000024721587, z: -0.00052312936, w: 0.99921083}
+      scale: {x: 1.0000001, y: 1, z: 1.000001}
+    - name: realw2export:RightHandMiddle3
+      parentName: realw2export:RightHandMiddle2
+      position: {x: -0.000022883274, y: 0.022936447, z: -1.4389882e-10}
+      rotation: {x: -0.027725898, y: 0.000000050145097, z: 0.00000006472961, w: 0.99961555}
+      scale: {x: 1, y: 1.0000002, z: 0.9999998}
+    - name: realw2export:RightHandMiddle4
+      parentName: realw2export:RightHandMiddle3
+      position: {x: -0.0000054144166, y: 0.022088971, z: 2.7378746e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:RightHandIndex1
+      parentName: realw2export:RightHand
+      position: {x: -0.034633353, y: 0.12154682, z: 0.00078255695}
+      rotation: {x: 0.023743577, y: 0.00019943944, z: 0.008394468, w: 0.9996829}
+      scale: {x: 0.99999994, y: 1.0000004, z: 0.999999}
+    - name: realw2export:RightHandIndex2
+      parentName: realw2export:RightHandIndex1
+      position: {x: -0.000034649616, y: 0.022317998, z: -1.2928496e-10}
+      rotation: {x: 0.023182632, y: -0.000000038387938, z: 0.000000027365775, w: 0.99973124}
+      scale: {x: 1.0000001, y: 0.9999998, z: 1.0000008}
+    - name: realw2export:RightHandIndex3
+      parentName: realw2export:RightHandIndex2
+      position: {x: 0.0000038417575, y: 0.02096045, z: 2.94591e-12}
+      rotation: {x: -0.041432932, y: -0.0000018859139, z: 0.000034981575, w: 0.99914134}
+      scale: {x: 1.0000004, y: 1.0000001, z: 0.99999994}
+    - name: realw2export:RightHandIndex4
+      parentName: realw2export:RightHandIndex3
+      position: {x: 0.000030807216, y: 0.019863775, z: 1.024965e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: realw2export:RightHandThumb1
+      parentName: realw2export:RightHand
+      position: {x: -0.026156513, y: 0.036848117, z: 0.022986058}
+      rotation: {x: 0.09789345, y: 0.004010721, z: 0.3601255, w: 0.9277448}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.9999998}
+    - name: realw2export:RightHandThumb2
+      parentName: realw2export:RightHandThumb1
+      position: {x: -0.0013792361, y: 0.040535007, z: -0.0000000019006592}
+      rotation: {x: 0.030432172, y: -0.000000052154054, z: -0.000000057741985, w: 0.9995369}
+      scale: {x: 1.0000002, y: 1.0000004, z: 0.99999994}
+    - name: realw2export:RightHandThumb3
+      parentName: realw2export:RightHandThumb2
+      position: {x: -0.00015218805, y: 0.025094854, z: 1.0380859e-10}
+      rotation: {x: -0.033461973, y: -0.002253882, z: 0.030277148, w: 0.99897873}
+      scale: {x: 1.0000002, y: 1.0000005, z: 1.0000004}
+    - name: realw2export:RightHandThumb4
+      parentName: realw2export:RightHandThumb3
+      position: {x: 0.0015314267, y: 0.01625475, z: 2.7223165e-10}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: ac1146f8caf0c604e878400528859d56, type: 3}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 2
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
