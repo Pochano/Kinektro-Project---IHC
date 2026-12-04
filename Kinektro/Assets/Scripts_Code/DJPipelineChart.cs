@@ -67,7 +67,7 @@ public static class DJPipelineRules
     }
 
     public static string TeamScore(int djScore, int posesDone, int posesAssigned) =>
-        $"Puntos DJ: {djScore}\nPoses: {posesDone}/{posesAssigned}\nEquipo: {djScore + posesDone * PointsPerPose}";
+        $"Puntos DJ: {djScore}\nPuntos Kinect: {posesDone * PointsPerPose} ({posesDone}/{posesAssigned} poses)\nTotal del equipo: {djScore + posesDone * PointsPerPose}";
 }
 
 public enum PipelineLoopStep { None, In, Out, Exit }

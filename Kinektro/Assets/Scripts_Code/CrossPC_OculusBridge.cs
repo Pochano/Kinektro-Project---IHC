@@ -78,6 +78,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
     private float pipelineCloseStarted;
     public int PosesAssigned { get; private set; }
     public int PosesDone { get; private set; }
+    internal event Action PoseAcertada;
     public bool IsWaitingForPipelineResults => pipelineCloseMessage != null;
     public bool PipelineResultsIncomplete { get; private set; }
 
@@ -108,6 +109,19 @@ public class CrossPC_OculusBridge : MonoBehaviour
     private Text textoAvisoListo;
     private Coroutine avisoListoCoroutine;
     private const float SEGUNDOS_AVISO_LISTO = 5f;
+
+    internal KinektroGameScene RoundFlow { get; set; }
+
+    internal void SendRoundMessage(string message) => SendOnce(message);
+    internal void ResetPlayerReadiness()
+    {
+        peerReady = false;
+        JugadorBListo = false;
+    }
+
+    private bool IsCurrentCalibration(string[] parts) =>
+        RoundFlow == null || (parts.Length == 2 && long.TryParse(parts[1], out long round) &&
+            round == RoundFlow.ReadinessRound);
 
     void Start()
     {
@@ -301,6 +315,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
         if (Time.time >= proximoPingTiempo)
         {
             SendOnce("PING");
+            RoundFlow?.RepeatRoundMessages();
             proximoPingTiempo = Time.time + INTERVALO_PING;
         }
     }
@@ -314,14 +329,25 @@ public class CrossPC_OculusBridge : MonoBehaviour
         ultimoRecibidoTiempo = Time.time;
         ultimoRecibidoMsg = parts[0];
 
+        bool acceptsPerformanceInput = RoundFlow == null || (pipelineSession != 0 && !IsWaitingForPipelineResults);
         switch (parts[0])
         {
             case "PING":
-                if (pairedPeer != null) peerReady = false;
+                if (pairedPeer != null && IsCurrentCalibration(parts)) peerReady = false;
                 break; // solo sirve para confirmar que la PC B sigue conectada
 
             case "PLAYER_READY":
-                peerReady = true;
+                if (IsCurrentCalibration(parts))
+                {
+                    peerReady = true;
+                    if (!JugadorBListo) HandleJugadorBListo();
+                }
+                break;
+
+            case "REMATCH_VOTE":
+            case "REMATCH_ACK":
+            case "SESSION_LEAVE":
+                RoundFlow?.HandleRoundMessage(parts);
                 break;
 
             case "PIPELINE_OPEN_ACK":
@@ -349,19 +375,19 @@ public class CrossPC_OculusBridge : MonoBehaviour
                 break;
 
             case "HAND_RAISED":
-                if (parts.Length >= 2) HandleHandRaised(parts[1]);
+                if (acceptsPerformanceInput && parts.Length >= 2) HandleHandRaised(parts[1]);
                 break;
 
             case "HAND_LOWERED":
-                if (parts.Length >= 2) HandleHandLowered(parts[1]);
+                if (acceptsPerformanceInput && parts.Length >= 2) HandleHandLowered(parts[1]);
                 break;
 
             case "HAND_HEIGHT":
-                if (parts.Length >= 3) HandleHandHeight(parts[1], parts[2]);
+                if (acceptsPerformanceInput && parts.Length >= 3) HandleHandHeight(parts[1], parts[2]);
                 break;
 
             case "SELECT_EFFECT":
-                if (parts.Length >= 3) HandleSelectEffect(parts[1], parts[2]);
+                if (acceptsPerformanceInput && parts.Length >= 3) HandleSelectEffect(parts[1], parts[2]);
                 break;
 
             case "JUGADOR_B_LISTO":
@@ -416,10 +442,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
         Debug.Log($"[CrossPC_OculusBridge] Efecto seleccionado por voz desde PC B: canal={channel} slot={slot}");
     }
 
-    // Se dispara cuando el Jugador B termina su tutorial de poses/calibracion (ver
-    // TutorialCalibracionJugadorB.OnClickJugar en la PC B) y aprieta "JUGAR". Por ahora
-    // solo prende el banner visual de aviso - si mas adelante se quiere BLOQUEAR el inicio
-    // del pipeline hasta que esto pase, DJPipelineEvaluator puede consultar JugadorBListo.
+    // Aviso de que B confirmo la calibracion de esta ronda.
     private void HandleJugadorBListo()
     {
         JugadorBListo = true;
@@ -507,7 +530,11 @@ public class CrossPC_OculusBridge : MonoBehaviour
 
         pipelineOpenAcknowledged = true;
         if (result >= 0) PosesAssigned++;
-        if (result == 1) PosesDone++;
+        if (result == 1)
+        {
+            PosesDone++;
+            PoseAcertada?.Invoke();
+        }
 
         if (!TryCompletePipeline())
             DJPipelineEvaluator.Instance?.ActualizarScoreComboUI();
@@ -517,6 +544,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
     {
         if (!pipelineComplete || pendingPoseMessages.Count != 0) return false;
 
+        RoundFlow?.ShowRoundResult(pipelineSession);
         ResetPipelineTransport();
         DJPipelineEvaluator.Instance?.ActualizarScoreComboUI();
         return true;

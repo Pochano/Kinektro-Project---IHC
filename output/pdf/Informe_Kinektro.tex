@@ -1,0 +1,356 @@
+% Compatible con pdfLaTeX y XeLaTeX. Subir las imágenes a la carpeta Imagenes.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{tgpagella}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyrepagella-regular.otf}[
+    BoldFont=texgyrepagella-bold.otf,
+    ItalicFont=texgyrepagella-italic.otf,
+    BoldItalicFont=texgyrepagella-bolditalic.otf]
+  \setsansfont{lmsans10-regular.otf}[
+    BoldFont=lmsans10-bold.otf,
+    ItalicFont=lmsans10-oblique.otf,
+    BoldItalicFont=lmsans10-boldoblique.otf]
+  \setmonofont{lmmono10-regular.otf}
+\fi
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[unicode,colorlinks=true,linkcolor=kTeal,citecolor=kTeal,urlcolor=kTeal]{hyperref}
+
+\definecolor{kInk}{HTML}{173058}
+\definecolor{kTeal}{HTML}{254B72}
+\definecolor{kSlate}{HTML}{49576D}
+\definecolor{kRule}{HTML}{B9C9DB}
+\hypersetup{pdftitle={Kinektro. Informe técnico y evaluación de usabilidad},pdfauthor={Rodrigo Antonio Silva Murillo y José Miguel Mateo Valdivia Castillo}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.53em}
+\linespread{1.09}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setlist{nosep,leftmargin=*}
+\setlist[enumerate]{itemsep=0.28em,topsep=0.36em}
+\setlist[itemize]{itemsep=0.25em,topsep=0.36em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{kTeal} Kinektro}
+\fancyhead[R]{\small\color{kTeal} Informe del proyecto}
+\fancyfoot[C]{\small\color{kSlate}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{kRule}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\bfseries\Large\color{kInk}}{\thesection.}{0.65em}{}[{\vspace{0.18em}\color{kRule}\titlerule[0.45pt]}]
+\titlespacing*{\section}{0pt}{0pt}{0.65em}
+\captionsetup{font=small,labelfont={sf,bf,color=kTeal},labelsep=period,justification=raggedright,singlelinecheck=false}
+
+\newcommand{\encabezado}[1]{%
+  \par{\sffamily\small\color{kTeal} #1}\par\vspace{0.24em}%
+}
+\newcommand{\captura}[4][0.213\paperheight]{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \IfFileExists{Imagenes/#2}{%
+      \includegraphics[width=0.94\linewidth,height=#1,keepaspectratio]{Imagenes/#2}%
+    }{%
+      \fbox{\parbox[c][#1][c]{0.83\linewidth}{\centering Falta el archivo \texttt{\detokenize{#2}} en \texttt{Imagenes}.}}%
+    }
+    \captionof{figure}{#4}\label{#3}
+  \end{minipage}\par\medskip
+}
+\newcommand{\paginaanexo}[1]{\clearpage\encabezado{ANEXO A}\encabezado{#1}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{16mm}
+\textcolor{kInk}{\rule{\linewidth}{0.85pt}}\par
+\vspace{8mm}
+{\bfseries\fontsize{43}{47}\selectfont\color{kInk} Kinektro\par}
+\vspace{4mm}
+{\sffamily\small\color{kTeal} INFORME TÉCNICO DEL PROYECTO\par}
+\vspace{3mm}
+{\Large\color{kInk} Consola de DJ en realidad virtual\\
+y juego cooperativo con Kinect\par}
+\vspace{6mm}
+\textcolor{kInk}{\rule{\linewidth}{0.55pt}}\par
+\vspace{15mm}
+{\large Universidad Católica San Pablo\par}
+\vspace{6mm}
+\encabezado{CURSO}
+Interacción Humano-Computador\par
+\vspace{9mm}
+\encabezado{INTEGRANTES}
+Rodrigo Antonio Silva Murillo\\
+José Miguel Mateo Valdivia Castillo\par
+\vspace{9mm}
+\encabezado{DOCENTE}
+Manuel Eduardo Loaiza Fernández\par
+\vfill
+{\small\color{kSlate} Semestre 2026-2\\ Arequipa, Perú\\ Noviembre de 2026\par}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+
+\section{Descripción del aplicativo}
+
+Para practicar una mezcla con una consola física se necesita espacio para instalarla, conectar el equipo y tener acceso a los controles. Kinektro lleva esa consola a un espacio virtual. La mesa, los platos y los controles aparecen frente al jugador, que puede usarlos con los mandos de un visor. El proyecto también incorpora un segundo jugador que participa con movimientos del cuerpo. Así, una sesión de mezcla se convierte en un juego de ritmo en equipo.
+
+La primera persona es el DJ. Usa un Meta Quest 2 y sus mandos Touch para cargar una pista, mover los faders, girar las perillas y accionar los botones. La consola tiene dos canales y un mezclador central. Durante la partida, un carril situado encima de la mesa muestra una serie de íconos que se acercan a una zona marcada. Cada ícono avisa qué control debe usar y cuándo. Con esto, alguien que nunca ha mezclado puede seguir una secuencia y escuchar cómo cambian el volumen, el tempo o la ecualización.
+
+La segunda persona juega en una computadora con un Kinect v2. En su pantalla ve a un personaje animado que le enseña una pose. Cuando el DJ acierta una nota, puede aparecer un reto para su compañero. El Kinect toma las posiciones del cuerpo y el juego las compara con la pose esperada. La persona tiene un tiempo breve para responder antes de que aparezca el resultado. Si el DJ resuelve varias notas seguidas, el segundo jugador también tiene que cambiar de pose varias veces.
+
+Cada rol tiene una tarea que se puede aprender por separado. En VR se practica primero cómo reconocer un control y moverlo en el momento indicado. En PC se practica cómo interpretar la figura del personaje y preparar el reconocimiento para el cuerpo de quien va a jugar. La práctica de VR usa la canción \emph{Te gustó} y trabaja sobre el canal 1. La ronda cooperativa usa \emph{Magia}. Los tutoriales salen del mismo menú de inicio y se eligen según el dispositivo que usa cada persona.
+
+Los dos jugadores ven pantallas diferentes porque necesitan información distinta. Al DJ le interesa saber qué nota viene y si ya llegó a la posición correcta del control. Al jugador Kinect le interesa ver qué pose debe hacer, cuánto dura el reto y qué resultado obtuvo. Al terminar, las dos pantallas muestran los puntos de cada rol y la suma del equipo. Esto permite relacionar el resultado de la mezcla con lo que pasó en los retos de movimiento.
+
+\clearpage
+\section{Principales características y tecnologías implementadas}
+
+La consola virtual tiene dos platos y una biblioteca para elegir pistas. Se puede tomar un vinilo de la biblioteca y colocarlo sobre el plato. El punto de encastre ayuda a que quede en la posición adecuada cuando se acerca a la superficie. Con los mandos también se puede señalar un botón a distancia o acercarse a la consola para mover un control. Los botones de los menús VR tienen un colisionador que registra la interacción del mando sobre su superficie.
+
+\begin{itemize}
+  \item Los botones Play y Pause controlan la reproducción. CUE lleva la canción al inicio y la vuelve a reproducir desde allí. Reset Tempo devuelve el tempo a su valor de referencia después de ajustarlo.
+  \item El botón Loop permite repetir un fragmento. La primera pulsación marca la entrada, la segunda fija la salida y pone en marcha la repetición, y la tercera deja que continúe la canción. En el carril aparecen las indicaciones IN, OUT y FIN para distinguir las tres acciones.
+  \item Las perillas sirven para ajustar la ganancia y las bandas de graves, medios y agudos. El mando permite girarlas poco a poco y ver cómo cambia el valor. Si una nota pide un nivel concreto, la posición de la perilla también forma parte de lo que se evalúa.
+  \item Los faders se desplazan sobre una guía. Los de volumen y tempo se mueven dentro de su recorrido. El crossfader regula cuánto se escucha de cada canal. La guía limita el desplazamiento al eje del control, lo que ayuda al jugador a mantener el movimiento cuando agarra el fader.
+  \item Los botones de efectos permiten armar reverb, delay, flanger, distorsión o filtro pasa bajos. La iluminación muestra qué efecto se seleccionó. La intensidad se puede cambiar mediante un gesto cuando el sistema recibe la altura de la mano.
+\end{itemize}
+
+La diferencia entre pulsar un botón y ajustar una perilla se nota al jugar. En un botón importa que la pulsación caiga dentro del tiempo de la nota. En un control continuo también importa dónde queda el control. Por ejemplo, una nota de volumen con nivel 7 pide acercar el fader a ese nivel antes de que termine su ventana. El código usa una escala de 0 a 10 y permite definir un margen por nota. Con un objetivo de 7 y una tolerancia de un nivel, se aceptan las posiciones 6, 7 u 8.
+
+La consola muestra qué está pasando sin que el jugador tenga que leer números todo el tiempo. Cada nota tiene un ícono, y los controles se iluminan al acercarse su turno. En el tutorial se puede probar cómo se siente tomar un fader o girar una perilla antes de que haya varias notas en movimiento. Esa práctica prepara la mano para la tarea que después se hace con la música.
+
+\clearpage
+
+El carril rítmico y la consola se complementan. El carril indica el orden y el momento de las acciones. La consola indica dónde está el control y, si hay que ajustarlo, qué tan cerca quedó del objetivo. Los íconos del canal 1 usan azul y los del canal 2 usan naranja. Una nota cambia a verde cuando se acierta y a rojo cuando falla. El error también produce un cambio de tamaño en el ícono para que sea fácil reconocerlo aunque el carril siga avanzando.
+
+Para las perillas y los faders, el cambio de color ocurre mientras se mueve el control. Si la posición está lejos de lo que pide la nota, el control se ve rojo. A medida que el jugador corrige el movimiento, el color se acerca al verde. Por ejemplo, en una nota de agudos se puede ver primero la perilla en rojo, girarla un poco más y verla pasar a verde. Al acertar en el tiempo adecuado, el ícono del carril confirma el resultado. Las Figuras \ref{figrojo} y \ref{figverde} muestran un ejemplo de esta diferencia.
+
+Cada canción tiene un archivo con las notas que le corresponden. En el proyecto se llama \emph{pipeline} a esa secuencia. Cada nota guarda el momento, el control y el tiempo disponible para la acción. Si el control es continuo, también guarda el nivel que debe alcanzar y el margen que se acepta. Esto permite alternar distintas tareas en una misma canción. Una nota puede pedir subir el volumen y otra puede pedir cambiar el tempo o pulsar Reset Tempo unos compases después.
+
+FMOD Studio 2.03.15 reproduce la música y controla los parámetros de mezcla. El juego consulta la posición de la pista que está sonando para saber cuándo debe presentar y evaluar una nota. Por eso, la música y las notas toman como referencia la misma línea de tiempo. Los archivos de secuencia contienen lo que se espera hacer en cada momento. FMOD aporta el tiempo de referencia y se encarga de que el cambio se escuche cuando el jugador mueve un control.
+
+El gesto de levantar la mano sirve como otra forma de intervenir en el sonido. El sistema calcula la altura de la mano respecto al cuerpo, tomando como referencia la cadera y la cabeza. El resultado se convierte en un valor entre 0 y 1 y se aplica al efecto que está armado en el canal. Una barra luminosa sube o baja con la intensidad. Cuando se cambia de efecto, el gestor de audio pone en cero los parámetros de los efectos que quedaron desarmados. Así se puede escuchar qué produce el gesto sobre el efecto seleccionado.
+
+\clearpage
+
+Las dos computadoras ejecutan Unity 2022.3.62f2. En la computadora del DJ, XR Interaction Toolkit y OpenXR conectan el visor y los mandos con los objetos de la cabina. La aplicación recibe la posición de los mandos para que el usuario pueda señalar un menú o manipular un control. FMOD reproduce el audio en este lado. En la computadora del otro jugador, Unity muestra la interfaz 2D y recibe los datos que salen del Kinect.
+
+El Kinect v2 trabaja con el SDK de Microsoft. Un programa en C\# toma los datos de las articulaciones y los envía a la copia local de Unity. La recepción se realiza en un hilo separado. Cuando llega una muestra, el juego puede usarla para calcular los ángulos del cuerpo o la altura de las manos, según lo que necesite. El reconocedor de poses consulta una fuente común. Durante el desarrollo se puede sustituir el sensor por una simulación de teclado para revisar algunos movimientos de las manos.
+
+La red se usa en tres momentos diferentes.
+
+\begin{itemize}
+  \item El puerto TCP 6007 recibe la solicitud de unión. El usuario de PC escribe la dirección IPv4 que ve el DJ. Cuando la solicitud se acepta, cada aplicación registra la dirección de su compañero.
+  \item El puerto UDP 5005 lleva los datos de las articulaciones desde el programa del Kinect a Unity. Este recorrido ocurre dentro de la computadora que tiene conectada la cámara. El juego puede procesar allí cada muestra que recibe.
+  \item Los puertos UDP 6005 y 6006 permiten que las dos computadoras se comuniquen durante la partida. La PC del visor escucha en el 6005 y la del Kinect en el 6006. Por aquí se envían los estados de preparación, los retos, los resultados y algunas señales de gesto.
+\end{itemize}
+
+Separar estos recorridos ayuda a entender qué datos necesita realmente cada lado. Para mostrar una pose, la computadora de Kinect solo necesita saber qué control acertó el DJ y qué número identifica el reto. Allí mismo se compara el cuerpo del jugador con las poses guardadas. Al volver a la computadora de VR, basta con enviar el resultado del reto. Esto evita enviar por la red de la partida todas las articulaciones en cada muestra.
+
+Los mensajes que identifican acciones importantes pueden confirmarse y reenviarse. Por ejemplo, si una petición de pose llega dos veces, la computadora de Kinect usa el número de reto para saber que corresponde al mismo intento. Si ya lo resolvió, devuelve el resultado que tiene guardado. Esta forma de trabajar protege el orden de los retos cuando se opta por UDP para intercambiar los datos de juego.
+
+\clearpage
+\section{Menú de inicio y tutorial para cada usuario}
+
+En la primera escena se puede elegir Jugar o Tutorial. En modo VR aparece un menú 3D dentro de la cabina. El jugador apunta con el mando y pulsa la opción que quiere abrir. En modo PC aparece un menú 2D que se controla con el mouse. En el Inspector de Unity se puede elegir el modo de forma automática o fijarlo en VR o PC. Con ello, el botón Tutorial abre la guía que corresponde al dispositivo seleccionado. Las Figuras \ref{figmenuvr} y \ref{figmenupc} muestran ambas pantallas.
+
+La opción Jugar funciona de acuerdo con el rol. El jugador VR abre la sala y se queda en una pantalla de espera donde aparece su IPv4. El jugador Kinect ve un cuadro para escribir esa dirección y enviar la solicitud. La pantalla de espera y el formulario son distintos porque uno presenta el dato y el otro lo recibe. Cuando se acepta la solicitud, ambos pasan a la escena de la partida. En una sesión de práctica se puede volver al menú y abrir el tutorial antes de buscar un compañero.
+
+El tutorial de VR se desarrolla en la segunda escena. Al comenzar, un panel de bienvenida explica que se va a practicar la consola y las reglas de las notas. Después señala un ejemplo de perilla, uno de fader y uno de los botones de transporte. Esto permite mirar el control real dentro del escenario mientras se lee qué movimiento hay que hacer. Tras los mensajes de guía, se ilumina en amarillo el botón ubicado a la izquierda de la mesa. La práctica rítmica empieza cuando el usuario lo pulsa.
+
+\begin{enumerate}
+  \item La primera nota enseña a esperar a que el ícono llegue a la zona de impacto. El carril sostiene la nota para dar tiempo de buscar y accionar el control.
+  \item La segunda nota introduce la precisión. El jugador mueve el fader y observa el color para corregir el ajuste. Las dos primeras notas esperan a que se acierte antes de pasar a la tanda siguiente.
+  \item El panel explica las indicaciones de Loop y pide pulsar OK. Luego comienza una secuencia de movimientos con ritmo continuo. En esa parte se mezclan notas más separadas con otras que llegan juntas.
+\end{enumerate}
+
+Al terminar, un mensaje explica cómo regresar al menú para buscar una partida con otra persona. El tutorial dedica tiempo primero a enseñar qué hacer y después a practicar cuándo hacerlo. La guía no requiere jugar toda la canción. El evaluador reserva un tiempo para la práctica activa, mientras que las explicaciones que esperan confirmación se leen al ritmo de cada persona.
+
+\clearpage
+
+El tutorial del jugador Kinect se abre en una pantalla 2D. El menú ofrece iniciar el tutorial, pasar a la práctica o entrar a la herramienta de captura de poses. Esta última opción permite revisar y guardar variantes en la biblioteca. Para una persona que conoce el juego por primera vez, el tutorial presenta los movimientos de uno en uno con el nombre y la animación del personaje.
+
+La guía recorre diez poses. Empieza por una posición neutra y luego propone levantar los dos brazos, levantar un solo brazo, subir una rodilla o combinar movimientos de brazos y piernas. El contador de progreso indica en qué parte va el jugador. La preparación, el tiempo para mantener el movimiento y la confirmación se muestran en momentos distintos.
+
+\begin{itemize}
+  \item Primero, el personaje muestra la posición y aparece una cuenta de preparación. El usuario puede mirar hacia dónde se inclina o qué brazo levanta.
+  \item Después, la pantalla pide mantener la pose. El Kinect recoge muestras durante ese tiempo y el juego intenta calcular un valor promedio para cada ángulo que pudo observar.
+  \item Al cerrar el paso, aparece el mensaje \emph{Captado}. La captura se guarda como una variante cuando se obtuvieron datos válidos. El tutorial muestra el progreso y luego presenta la pose siguiente.
+\end{itemize}
+
+El sistema obtiene los ángulos a partir de las articulaciones. Por ejemplo, puede usar la posición de la cadera, la rodilla y el tobillo para comparar cuánto se flexiona la pierna. Usar ángulos permite describir una forma del cuerpo aunque cambie la distancia a la cámara. Al final, la posición neutra y una pose con los brazos arriba sirven para ajustar el reconocimiento a la persona. El juego compara luego las poses que ve con las referencias que tiene guardadas.
+
+La interfaz también muestra un esqueleto pequeño cuando recibe datos. Ese elemento ayuda a revisar si el sensor está siguiendo el movimiento antes de comenzar. Una persona puede pasar a la práctica independiente y usar la tecla P para ver una secuencia de retos. Las Figuras \ref{figcaltiempo}, \ref{figcalmantener} y \ref{figcalcaptado} muestran la cuenta, la indicación de mantener la pose y el mensaje de cierre de un paso.
+
+En la partida en red, la preparación tiene una función adicional. Después de calibrarse, el jugador de PC pulsa Jugar para enviar el estado de listo. El DJ ve el aviso de espera hasta que llega esa confirmación. Si se abre una revancha, se vuelve a pedir la calibración antes del nuevo inicio.
+
+\clearpage
+\section{Eventos de interacción colaborativos finales}
+
+Una partida comienza cuando las dos computadoras se encuentran en la red local y el jugador Kinect confirma que terminó su preparación. Al recibir ese aviso, el lado VR devuelve los controles a sus valores iniciales. Se restablece la consola para que la nueva ronda empiece con los faders, las perillas y el transporte en las posiciones previstas.
+
+El DJ ve una cuenta regresiva de tres segundos. Al llegar a GO, comienza a sonar \emph{Magia} y aparece la secuencia de notas. La cuenta se muestra en un panel 3D situado por encima del área de trabajo. Tras el inicio, el panel se retira para que quede visible el carril. La Figura \ref{figgo} muestra el momento en que termina la cuenta y empieza la partida.
+
+La secuencia de \emph{Magia} tiene 41 notas y un cierre definido cerca de 1 minuto y 45 segundos en la línea de tiempo. Incluye cambios de volumen y ecualización, ajustes de tempo seguidos por su reinicio y varios pasajes que piden usar Loop. Cuando hay dos controles seguidos, el DJ debe dejar el primero a tiempo para llegar al siguiente. Al alternar notas largas con pulsaciones se cambia lo que tiene que hacer la mano durante la canción.
+
+El vínculo entre los dos jugadores se puede entender siguiendo una nota.
+
+\begin{enumerate}
+  \item El DJ ve que se acerca una nota del fader de volumen del canal 1. Coloca el fader en el nivel indicado dentro del tiempo de la nota. El carril confirma el acierto.
+  \item La computadora de VR envía el identificador de la ronda, el número del reto y el control acertado. El lado Kinect consulta qué pose está asociada a ese control. En este ejemplo, el personaje le pide al jugador B que levante ambos brazos.
+  \item El personaje muestra la pose en el monitor del jugador B. Desde que aparece el reto, el usuario dispone de dos segundos para reproducirla con la configuración actual.
+  \item El reconocedor comprueba el movimiento y muestra el resultado en pantalla. El lado Kinect informa ese resultado a VR para que se pueda sumar al total.
+\end{enumerate}
+
+Otro ejemplo es acertar la perilla de graves del canal 1. En ese caso, el segundo jugador recibe un reto de brazo derecho arriba. El orden de los controles en la canción influye en el orden de las poses. Si una nota se falla, ese fallo del DJ no genera un reto. Por eso, dos partidas con la misma canción pueden producir secuencias distintas para quien juega con el cuerpo.
+
+\clearpage
+
+Cuando llegan varias notas acertadas mientras el jugador Kinect resuelve una pose, las siguientes se guardan en orden. Cada pose empieza a contar su tiempo cuando se muestra. Esto permite recibir una tanda larga sin reducir los segundos disponibles para el reto que está en pantalla. Aun así, el usuario tiene que reaccionar a distintos movimientos uno tras otro. Entre retos puede verse una animación de baile libre, que se oculta cuando aparece una pose evaluada y se retira al terminar la ronda.
+
+Por ejemplo, si llega el mensaje del reto 9 antes que el del reto 8, la computadora de Kinect conserva el 9 y espera el anterior. El puente de VR puede volver a enviar el 8 mientras siga pendiente. Cuando el jugador B termina ese intento, aparece el 9. Si se repite una misma pose y el jugador todavía la está haciendo, la pantalla le pide que la suelte y la repita para contar un intento nuevo.
+
+El puntaje de cada rol sigue una regla diferente. El DJ gana cien puntos multiplicados por el combo que lleva al acertar. El primer acierto da cien puntos y, si la siguiente nota también se resuelve, aporta doscientos. Un fallo corta la racha. Para el jugador Kinect, cada pose lograda suma cien puntos. Al final se suman los dos aportes y también se presenta la cantidad de poses logradas frente a las que se asignaron.
+
+Cuando se acaba la música, el DJ puede ver un mensaje de espera mientras el jugador Kinect termina los retos que todavía tiene pendientes. El cierre comunica cuál fue la última pose de esa ronda. El juego reúne los resultados antes de mostrar el puntaje final. En VR vuelve a aparecer el panel 3D que se usó durante la cuenta regresiva. En la computadora de Kinect se muestra una pantalla 2D con el mismo total. Las Figuras \ref{figresumenvr} y \ref{figresumenk} muestran ejemplos de esos resúmenes.
+
+Después de ver los puntos, cualquiera puede pedir una revancha. La otra persona recibe un aviso y elige si quiere aceptar. Cuando ambos confirmaron, se inicia una nueva preparación del lado Kinect y el DJ vuelve a quedar en espera. Tras calibrar y confirmar, se restablece la consola y se repite la cuenta regresiva. Si alguien elige Volver al menú, se cierra la sesión de los dos.
+
+Cada mensaje de ronda tiene una referencia que lo relaciona con esa partida. Esto sirve para diferenciar una pose nueva de un mensaje repetido y para evitar que se use un aviso de calibración de una ronda anterior. Las computadoras también intercambian mensajes durante las esperas. Si dejan de recibirlos, el juego puede detectar una desconexión. Estos detalles importan porque un retraso o una pérdida de conexión se puede ver como una pose que tarda en llegar o como una partida que se queda esperando resultados.
+
+\clearpage
+\section{Técnicas o estrategias de evaluación aplicadas}
+
+Usamos dos versiones del formulario porque los jugadores participan en la misma partida, pero hacen tareas distintas. El DJ usa el visor y los mandos para seguir notas y manipular la consola. El jugador Kinect mira un personaje y responde con el cuerpo. Pedimos que respondieran después del tutorial y de una partida para que pudieran pensar en acciones que acababan de probar. También preguntamos por su experiencia previa con el dispositivo para tener ese dato al leer sus respuestas.
+
+Las preguntas se eligieron para revisar las partes del juego que cada persona usa durante la partida.
+
+\begin{itemize}
+  \item El tutorial aparece en ambos formularios porque es el primer contacto con el juego. En VR queríamos saber si la guía preparaba al DJ para usar la consola. En Kinect queríamos saber si la persona aprendía a hacer las poses antes de tener que responder a una señal con tiempo limitado.
+  \item En VR preguntamos por los faders y las perillas por separado. Un fader se desplaza y una perilla se gira. Aunque los dos piden alcanzar un nivel, cada movimiento puede ser difícil por un motivo distinto. Separar las preguntas nos ayuda a decidir cuál de los controles revisar y qué ejemplo conviene practicar más en el tutorial.
+  \item En Kinect preguntamos si se entendían las poses del personaje y si el sistema reconocía los movimientos. La primera pregunta se refiere a lo que la persona veía. La segunda se refiere a lo que ocurría al intentar la pose. Así podemos ubicar si conviene aclarar el movimiento de la animación o revisar cómo se registra la pose.
+  \item Los dos formularios preguntan por las señales de acierto y fallo. El DJ debe interpretarlas en la consola y el carril mientras se acerca la siguiente nota. El jugador Kinect debe reconocer el resultado en pantalla antes del siguiente reto. Nos interesaba saber si se entendía el resultado en ese momento, cuando todavía se podía corregir el siguiente intento.
+  \item Preguntamos por la comodidad física porque el visor y los mandos plantean exigencias distintas a levantar los brazos o las rodillas. También preguntamos si cada persona sintió que su participación estaba conectada con la de su compañero. Esa pregunta ayuda a saber si los dos reconocieron la relación entre un acierto del DJ y la pose que aparece en la otra pantalla.
+\end{itemize}
+
+La escala del 1 al 5 permite revisar una misma afirmación entre participantes. La opción No aplica sirve cuando alguna acción no se probó. Dejamos dos preguntas abiertas al final para saber qué parte gustó y qué cambiarían. La primera ayuda a identificar qué conviene conservar. La segunda permite nombrar un control, una pose o un momento concreto de la partida que merezca atención. Los formularios respondidos están en el Anexo \ref{anexoformularios}.
+
+\clearpage
+\section{Síntesis y análisis de los problemas reportados}
+\label{secproblemas}
+
+\clearpage
+\section{Conclusiones}
+
+Kinektro ya cubre lo que planteamos en la definición del proyecto. El DJ puede usar la consola en realidad virtual y seguir las notas de la canción. Sus aciertos activan retos corporales para el jugador Kinect. Cada persona tiene su propio tutorial y al final los dos pueden ver cómo contribuyeron al puntaje del equipo. Con eso ya se puede recorrer la experiencia completa, desde elegir el modo hasta terminar una partida.
+
+Para mejorar la experiencia, vamos a revisar qué información necesita ver cada jugador y cuándo debe aparecer. En VR ajustaremos la visibilidad del carril y el resaltado de los controles para que el DJ encuentre rápido la perilla, el fader o el botón que pide la nota. También revisaremos que el panel de inicio y el resumen queden a una altura cómoda. En Kinect haremos más clara la confirmación de la calibración, el aviso de la siguiente pose y el resultado de cada intento. Las dos pantallas deben comunicar con claridad cuándo se está esperando al compañero y cuándo se puede continuar.
+
+La versión final estará lista el viernes, con los errores detectados corregidos. Antes de cerrar la entrega, volveremos a probar los dos tutoriales y una partida completa, desde la conexión y la calibración hasta el puntaje y la revancha. Esa prueba nos permitirá comprobar que los cambios de interfaz ayudan durante el juego y que las correcciones funcionan en los dos equipos.
+
+\clearpage
+\section{Referencias bibliográficas}
+
+{\small
+\begin{itemize}[itemsep=0.18em,topsep=0.18em]
+  \item Bowman, D., Kruijff, E., LaViola, J. y Poupyrev, I. (2001). An Introduction to 3D User Interface Design. Presence, Teleoperators and Virtual Environments, 10(1), 96--108.
+  \item Bowman, D., Chen, J., Wingrave, C., Lucas, J., Ray, A., Polys, N., Li, Q., Haciahmetoglu, Y., Kim, J.-S., Kim, S., Boehringer, R. y Ni, T. (2006). New Directions in 3D User Interfaces. International Journal of Virtual Reality, 5(2), 1--14.
+  \item Conner, D. B., Snibbe, S. S., Herndon, K. P., Robbins, D. C., Zeleznik, R. C. y van Dam, A. (1992). Three-dimensional widgets. Proceedings of the 1992 Symposium on Interactive 3D Graphics, 183--188.
+  \item Firelight Technologies. (2024). FMOD Studio Documentation. \href{https://www.fmod.com/docs}{Parameter Automation}.
+  \item Firelight Technologies. (2024). \href{https://www.fmod.com/docs/2.03/unity/}{FMOD for Unity Integration Documentation}.
+  \item LaViola, J. J., Kruijff, E., McMahan, R. P., Bowman, D. A. y Poupyrev, I. P. (2017). 3D User Interfaces. Theory and Practice. Segunda edición. Addison-Wesley Professional.
+  \item Microsoft. (2024). \href{https://learn.microsoft.com/en-us/previous-versions/windows/kinect/}{Kinect for Windows SDK Documentation}.
+  \item Microsoft. (2024). System.Net.Sockets. \href{https://learn.microsoft.com/en-us/dotnet/api/system.net.sockets.udpclient}{UdpClient Class}.
+  \item Mine, M. R., Brooks, F. P. y Séquin, C. H. (1997). Moving objects in space. Exploiting proprioception in virtual-environment interaction. Proceedings of SIGGRAPH '97, 19--26.
+  \item Nielsen, J. (1994). Usability Engineering. Morgan Kaufmann Publishers.
+  \item Unity Technologies. (2024). \href{https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@latest}{XR Interaction Toolkit Documentation}.
+\end{itemize}
+}
+
+\clearpage
+\appendix
+\fancyhead[R]{\sffamily\small\color{kSlate} Anexos}
+\counterwithin{figure}{section}
+\section{Capturas del aplicativo}
+
+\encabezado{Menús de ambos jugadores}
+\captura{Menu_VR.png}{figmenuvr}{Menú principal en VR. Los mandos apuntan al panel 3D con las opciones de partida y tutorial.}
+\captura{Menu_Inicial_Kinect.png}{figmenupc}{Menú de escritorio. El jugador Kinect puede entrar a una partida o abrir su tutorial con el mouse.}
+
+\paginaanexo{Conexión a la partida}
+\captura{Menu_VR_Jugar.png}{figespera}{Sala en espera desde el visor. El panel muestra la IPv4 que debe ingresar el jugador de PC.}
+\captura{Menu_Jugar.png}{figip}{Formulario en PC para ingresar la IPv4 del equipo VR y enviar la solicitud.}
+
+\paginaanexo{Entradas a los tutoriales}
+\captura{Menu_Tutorial_Kinect.png}{figmenututk}{Entrada al tutorial independiente de Kinect con opciones para calibrar, iniciar la práctica o capturar poses.}
+\captura{Tutorial_VR_Bienvenida.png}{figbienvenida}{Bienvenida del tutorial VR. El panel presenta la práctica y pide confirmar con OK.}
+
+\paginaanexo{Controles de la consola}
+\captura{Tutorial_VR_Knob.png}{figknob}{Presentación de una perilla. El control de referencia se resalta en verde en la consola.}
+\captura{Tutorial_VR_Fader.png}{figfader}{Presentación de un fader. La instrucción indica que debe desplazarse hacia arriba o hacia abajo.}
+
+\paginaanexo{Lectura del carril rítmico}
+\captura{Tutorial_VR_Notas.png}{fignotas}{Explicación de la zona de impacto. El ícono que se acerca indica la perilla que corresponde accionar.}
+\captura{Tutorial_VR_Pipeline.png}{figpipeline}{Carril con dos notas marcadas como correctas y dos notas de loop que todavía se aproximan.}
+
+\paginaanexo{Retroalimentación de precisión}
+\captura{Tutorial_VR_ColorRojo_Lejos.png}{figrojo}{Perilla High en rojo durante el intento. El color indica distancia respecto al nivel que pide la nota.}
+\captura{Tutorial_VR_ColorVerde_Cerca.png}{figverde}{Perilla High en verde al acercarse al nivel objetivo en el mismo tipo de ejercicio.}
+
+\paginaanexo{Fallos y cierre del tutorial VR}
+\captura{Tutorial_VR_Errores.png}{figerrores}{Las notas IN y OUT del loop se muestran en rojo. La nota FIN y un ajuste aún aparecen en el carril.}
+\captura{Tutorial_VR_Finalización.png}{figfintutorial}{Mensaje de fin del tutorial. El panel indica cómo volver al menú para jugar con un compañero.}
+
+\paginaanexo{Preparación y captura de una pose}
+\captura{Calibración_Tiempo.png}{figcaltiempo}{Contador de preparación para la posición neutra, primera de las diez poses.}
+\captura{Calibración_Mantener_Pose.png}{figcalmantener}{Indicación de mantener los brazos hacia la derecha mientras el sistema toma muestras de calibración.}
+
+\paginaanexo{Confirmación y arranque de la partida}
+\captura{Calibración_Captado.png}{figcalcaptado}{Mensaje de confirmación que la pantalla presenta al cerrar el paso de brazos arriba.}
+\captura{Inicio_Multiplayer.png}{figgo}{Señal GO en el panel de VR. Marca el cierre de la cuenta regresiva con la consola debajo.}
+
+\paginaanexo{Notas en VR y retos en PC}
+\captura{VR_Demo_Multiplayer.png}{figdemovr}{Vista VR durante la partida. El carril muestra una nota resuelta, un indicador en rojo y una próxima acción.}
+\captura{Kinect_Poses.png}{figposebrazo}{Reto de Kinect que pide levantar el brazo derecho. El personaje indica la dirección del movimiento.}
+
+\paginaanexo{Variedad de poses y respuesta al fallo}
+\captura{Kinect_Poses_1.png}{figposerodilla}{Reto de levantar la rodilla derecha, presentado con el personaje y el nombre del movimiento.}
+\captura{Kinect_Poses_2.png}{figposefallo}{Aviso de fallo en rojo tras finalizar el tiempo de un reto sin registrar un acierto.}
+
+\paginaanexo{Resultados en las dos interfaces}
+\captura{VR_Resumen.png}{figresumenvr}{Ejemplo del panel final en VR con los puntos del DJ, los puntos de Kinect, el total y la opción de volver al menú.}
+\captura{Kinect_Resumen.png}{figresumenk}{Ejemplo de resumen 2D del lado Kinect. Se muestran los aportes, la cantidad de poses y el total del equipo.}
+
+\clearpage
+\section{Cuestionarios aplicados en clase}
+\label{anexoformularios}
+
+Se adjuntan tres formularios respondidos en clase. El instrumento de evaluación tenía una versión para cada rol. Las reproducciones sirven como respaldo para completar la Sección \ref{secproblemas}.
+
+\captura[0.43\paperheight]{Formulario_1.jpeg}{figformuno}{Cuestionario 1. Formulario aplicado al jugador Kinect.}
+
+\clearpage
+\encabezado{ANEXO B}
+\captura[0.43\paperheight]{Formulario_2.jpeg}{figformdos}{Cuestionario 2. Formulario aplicado al jugador de realidad virtual.}
+
+\clearpage
+\encabezado{ANEXO B}
+\captura[0.43\paperheight]{Formulario_3.jpeg}{figformtres}{Cuestionario 3. Formulario aplicado al jugador de realidad virtual.}
+
+\end{document}
