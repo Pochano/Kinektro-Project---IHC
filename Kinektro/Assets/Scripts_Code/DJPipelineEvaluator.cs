@@ -796,7 +796,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         currentCombo++;
         currentScore += 100 * currentCombo;
         Debug.Log($"<color=green>[HIT!]</color> Control: {node.targetControl} | Nivel Objetivo: {node.targetLevel} | Alcanzado: {levelReached} | Combo: {currentCombo}");
-        if (!InPractice && bridge != null) bridge.SendPipelineHit(node.targetControl);
+        if (!InPractice && bridge != null) bridge.SendPipelineHit(node.targetControl, node.configuracionLuces);
 
         foreach (var mapeo in mapeoControlAObjeto)
         {

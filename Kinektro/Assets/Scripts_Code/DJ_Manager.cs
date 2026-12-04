@@ -96,6 +96,7 @@ public class DJ_Manager : MonoBehaviour
     {
         ProcessLoop(1, songInstanceCh1, loopStateCh1 == LoopState.Active, loopStartMsCh1, loopEndMsCh1);
         ProcessLoop(2, songInstanceCh2, loopStateCh2 == LoopState.Active, loopStartMsCh2, loopEndMsCh2);
+        RevertirEfectosVencidos();
     }
 
     private void ProcessLoop(int channel, FMOD.Studio.EventInstance instance, bool isLoopActive, int startMs, int endMs)
@@ -526,6 +527,8 @@ public class DJ_Manager : MonoBehaviour
     public void StopSong(int channel)
     {
         if (IsFixedClockChannel(channel)) return;
+        EfectoTemporal efecto = ObtenerEfectoTemporal(channel);
+        if (efecto != null) RestaurarEfectoPorPose(efecto);
 
         FMOD.Studio.EventInstance instance = (channel == 1) ? songInstanceCh1 : songInstanceCh2;
 
@@ -620,6 +623,13 @@ public class DJ_Manager : MonoBehaviour
     // effectIndex: 0 = None, 1 = Reverb, 2 = Delay, 3 = Distortion, 4 = LowPass, 5 = Flanger
     public void SetFXSelect(int channel, int effectIndex)
     {
+        EfectoTemporal temporal = ObtenerEfectoTemporal(channel);
+        if (temporal != null && temporal.Activo)
+        {
+            temporal.SeleccionManual = effectIndex;
+            return;
+        }
+
         FMOD.Studio.EventInstance instance = (channel == 1) ? songInstanceCh1 : songInstanceCh2;
 
         if (!instance.isValid())
@@ -658,14 +668,96 @@ public class DJ_Manager : MonoBehaviour
         if (!instance.isValid()) return;
 
         float scaled = Mathf.Clamp01(value01) * 100f;
-
+        EfectoTemporal temporal = ObtenerEfectoTemporal(channel);
         for (int i = 1; i < fxIntensityParams.Length; i++)
         {
-            string paramName = fxIntensityParams[i];
-            if (paramName == null) continue;
-            instance.setParameterByName(paramName, (i == armedEffectIndex) ? scaled : 0f);
+            float intensidad = i == armedEffectIndex ? scaled : 0f;
+            if (temporal != null && temporal.Activo)
+                temporal.IntensidadManual[i] = intensidad;
+            else
+                instance.setParameterByName(fxIntensityParams[i], intensidad);
         }
     }
+
+    private sealed class EfectoTemporal
+    {
+        internal FMOD.Studio.EventInstance Instancia;
+        internal double Fin;
+        internal float SeleccionManual;
+        internal readonly float[] IntensidadManual = new float[fxIntensityParams.Length];
+        internal int ParametrosDisponibles;
+        internal bool Activo => Instancia.handle != System.IntPtr.Zero;
+    }
+
+    private readonly EfectoTemporal[] efectosPorPose = { new EfectoTemporal(), new EfectoTemporal() };
+
+    internal bool AplicarEfectoPorPose(EfectoPorPose efecto)
+    {
+        EfectoTemporal temporal = ObtenerEfectoTemporal(efecto.Canal);
+        if (temporal == null || efecto.Tipo == EfectoPose.None) return false;
+
+        FMOD.Studio.EventInstance instancia = GetSongInstance(efecto.Canal);
+        if (!instancia.isValid()) return false;
+        if (temporal.Activo && temporal.Instancia.handle != instancia.handle) RestaurarEfectoPorPose(temporal);
+
+        if (!temporal.Activo)
+        {
+            if (instancia.getParameterByName("FX_Select", out temporal.SeleccionManual) != FMOD.RESULT.OK)
+                return false;
+
+            temporal.ParametrosDisponibles = 0;
+            for (int i = 1; i < fxIntensityParams.Length; i++)
+            {
+                if (instancia.getParameterByName(fxIntensityParams[i], out temporal.IntensidadManual[i]) == FMOD.RESULT.OK)
+                    temporal.ParametrosDisponibles |= 1 << i;
+            }
+        }
+
+        int seleccion = (int)efecto.Tipo;
+        if (instancia.setParameterByName("FX_Select", seleccion, true) != FMOD.RESULT.OK) return false;
+        for (int i = 1; i < fxIntensityParams.Length; i++)
+        {
+            if ((temporal.ParametrosDisponibles & (1 << i)) != 0)
+                instancia.setParameterByName(fxIntensityParams[i], i == seleccion ? 65f : 0f, true);
+        }
+
+        temporal.Instancia = instancia;
+        temporal.Fin = Time.unscaledTimeAsDouble + efecto.DuracionMs / 1000d;
+        return true;
+    }
+
+    internal void CancelarEfectosPorPose()
+    {
+        foreach (EfectoTemporal temporal in efectosPorPose)
+            RestaurarEfectoPorPose(temporal);
+    }
+
+    private void RevertirEfectosVencidos()
+    {
+        double ahora = Time.unscaledTimeAsDouble;
+        foreach (EfectoTemporal temporal in efectosPorPose)
+            if (temporal.Activo && ahora >= temporal.Fin) RestaurarEfectoPorPose(temporal);
+    }
+
+    private EfectoTemporal ObtenerEfectoTemporal(int canal) =>
+        canal >= 1 && canal <= efectosPorPose.Length ? efectosPorPose[canal - 1] : null;
+
+    private static void RestaurarEfectoPorPose(EfectoTemporal temporal)
+    {
+        if (!temporal.Activo) return;
+        FMOD.Studio.EventInstance instancia = temporal.Instancia;
+        temporal.Instancia = default;
+        if (!instancia.isValid()) return;
+
+        instancia.setParameterByName("FX_Select", temporal.SeleccionManual, true);
+        for (int i = 1; i < fxIntensityParams.Length; i++)
+        {
+            if ((temporal.ParametrosDisponibles & (1 << i)) != 0)
+                instancia.setParameterByName(fxIntensityParams[i], temporal.IntensidadManual[i], true);
+        }
+    }
+
+    private void OnDisable() => CancelarEfectosPorPose();
 
     private void OnDestroy()
     {

@@ -61,6 +61,7 @@
   <ItemGroup>
     <Compile Include="Assets\KinectUDP\CrossPC_KinectBridge.cs" />
     <Compile Include="Assets\Scripts_Code\SpriteLoopAnimator.cs" />
+    <Compile Include="Assets\Scripts_Code\ControlLucesEscena.cs" />
     <Compile Include="Assets\Scripts_Code\MusicLibraryManager.cs" />
     <Compile Include="Assets\KinectUDP\CalibracionJugador.cs" />
     <Compile Include="Assets\Scripts_Code\BasicTutorialManager.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="Assets\KinectUDP\GestureAudioController.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\RayAttachModifier.cs" />
     <Compile Include="Assets\Scripts_Code\DJ_Manager.cs" />
+    <Compile Include="Assets\Scripts_Code\EfectoPorPose.cs" />
     <Compile Include="Assets\Scripts_Code\DJPipelineEvaluator.cs" />
     <Compile Include="Assets\KinectUDP\IJointDataSource.cs" />
     <Compile Include="Assets\KinectUDP\KinectUdpReceiver.cs" />
@@ -105,6 +107,7 @@
     <Compile Include="Assets\Scripts_Code\DJControlVisualConfig.cs" />
     <Compile Include="Assets\Scripts_Code\CanvasXRButton.cs" />
     <Compile Include="Assets\Scripts_Code\DJPipelineChart.cs" />
+    <Compile Include="Assets\Scripts_Code\ConfiguracionLuces.cs" />
     <Compile Include="Assets\KinectUDP\MockKinectSource.cs" />
     <Compile Include="Assets\Scripts_Code\VinylData.cs" />
     <Compile Include="Assets\Scripts_Code\VR_Knob_Joystick.cs" />
@@ -142,6 +145,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\Data\Luces\Haz.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\VRTemplateAssets\Shaders\Grid.shader" />

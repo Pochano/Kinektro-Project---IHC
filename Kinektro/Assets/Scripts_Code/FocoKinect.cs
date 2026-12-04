@@ -1,104 +1,104 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Light))]
 public sealed class FocoKinect : MonoBehaviour
 {
-    [SerializeField] private CrossPC_OculusBridge puente;
+    [Header("Desplazamientos desde la posición de reposo")]
+    [SerializeField] private Vector2 inclinacion;
+    [SerializeField] private Vector2 barridoLateral;
+    [SerializeField, Min(0.1f)] private float longitudHaz = 5f;
 
-    [Header("Barrido local de la cabeza")]
-    [SerializeField] private float anguloMinimo;
-    [SerializeField] private float anguloMaximo = 45f;
-    [SerializeField] private float anguloReposo;
-
-    [Header("Respuesta al acierto")]
-    [SerializeField] private Color colorAcierto = new Color32(117, 204, 212, 255);
-    [SerializeField, Min(0.05f)] private float duracion = 0.7f;
-    [SerializeField, Min(0f)] private float intensidadExtra = 0.55f;
+    private static readonly int ColorHaz = Shader.PropertyToID("_BeamColor");
 
     private Transform cabeza;
+    private Quaternion reposo;
+    private Vector3 verticalLocal;
     private Light foco;
-    private Quaternion orientacionSinGiro;
-    private Color colorReposo;
     private float intensidadReposo;
-    private float anguloActual;
-    private float anguloInicio;
-    private float anguloDestino;
-    private float instanteAcierto;
-    private bool haciaMaximo;
-    private bool reaccionActiva;
+    private bool encendidoReposo;
+    private Color colorReposo;
+    private Transform haz;
+    private MeshRenderer renderHaz;
+    private MaterialPropertyBlock propiedades;
+    private Vector2 giro;
+    private Vector2 giroInicio;
+    private Color colorInicio;
+    private float brilloActual = 1f;
+    private float brilloInicio = 1f;
 
-    private void Awake()
+    internal void Preparar(Transform escenario, Mesh malla, Material material)
     {
         foco = GetComponent<Light>();
         cabeza = transform.parent;
-        if (cabeza != null) orientacionSinGiro = SinGiroEnX(cabeza.localRotation);
-        colorReposo = foco.color;
+        reposo = cabeza.localRotation;
+        verticalLocal = cabeza.parent.InverseTransformDirection(escenario != null ? escenario.up : Vector3.up);
         intensidadReposo = foco.intensity;
+        encendidoReposo = foco.enabled;
+        colorReposo = foco.color;
+
+        var objetoHaz = new GameObject("Haz");
+        objetoHaz.layer = gameObject.layer;
+        haz = objetoHaz.transform;
+        haz.SetParent(transform, false);
+        objetoHaz.AddComponent<MeshFilter>().sharedMesh = malla;
+        renderHaz = objetoHaz.AddComponent<MeshRenderer>();
+        renderHaz.sharedMaterial = material;
+        renderHaz.shadowCastingMode = ShadowCastingMode.Off;
+        renderHaz.receiveShadows = false;
+        renderHaz.lightProbeUsage = LightProbeUsage.Off;
+        propiedades = new MaterialPropertyBlock();
     }
 
-    private void OnEnable()
+    internal void IniciarCambio()
     {
-        if (puente != null) puente.PoseAcertada += Reaccionar;
-        haciaMaximo = Mathf.Abs(anguloMaximo - anguloReposo) >= Mathf.Abs(anguloMinimo - anguloReposo);
-        Restablecer();
+        giroInicio = giro;
+        colorInicio = foco.color;
+        brilloInicio = brilloActual;
     }
 
-    private void OnDisable()
+    internal void Aplicar(float recorridoX, float recorridoLateral, Color color, float brillo,
+        float transicion, float pesoMovimiento)
     {
-        if (puente != null) puente.PoseAcertada -= Reaccionar;
-        Restablecer();
+        var objetivo = new Vector2(
+            recorridoX < 0f ? 0f : Mathf.Lerp(inclinacion.x, inclinacion.y, recorridoX),
+            recorridoLateral < 0f ? 0f : Mathf.Lerp(barridoLateral.x, barridoLateral.y, recorridoLateral));
+        giro = Vector2.Lerp(giroInicio, objetivo * pesoMovimiento, transicion);
+        cabeza.localRotation = Quaternion.AngleAxis(giro.y, verticalLocal) * reposo *
+            Quaternion.AngleAxis(giro.x, Vector3.right);
+        foco.color = Color.Lerp(colorInicio, color, transicion);
+        brilloActual = Mathf.Lerp(brilloInicio, brillo, transicion);
     }
 
-    [ContextMenu("Probar acierto de Kinect")]
-    private void Reaccionar()
+    internal void Refrescar(float opacidad)
     {
-        if (!Application.isPlaying || !isActiveAndEnabled) return;
+        float brillo = Mathf.Max(0f, brilloActual);
+        foco.enabled = encendidoReposo && brillo > 0.001f;
+        foco.intensity = intensidadReposo * brillo;
+        renderHaz.enabled = foco.enabled && opacidad > 0f;
+        if (!renderHaz.enabled) return;
 
-        anguloInicio = anguloActual;
-        anguloDestino = haciaMaximo ? anguloMaximo : anguloMinimo;
-        if (Mathf.Approximately(anguloDestino, anguloReposo))
-            anguloDestino = haciaMaximo ? anguloMinimo : anguloMaximo;
-        haciaMaximo = !haciaMaximo;
-        instanteAcierto = Time.time;
-        reaccionActiva = true;
+        float longitud = Mathf.Min(longitudHaz, foco.range);
+        float radio = Mathf.Tan(foco.spotAngle * 0.5f * Mathf.Deg2Rad) * longitud;
+        Vector3 escala = transform.lossyScale;
+        haz.localScale = new Vector3(radio / Mathf.Max(0.0001f, Mathf.Abs(escala.x)),
+            radio / Mathf.Max(0.0001f, Mathf.Abs(escala.y)), longitud / Mathf.Max(0.0001f, Mathf.Abs(escala.z)));
+        Color tinte = foco.color;
+        tinte.a = Mathf.Clamp01(opacidad * brillo);
+        propiedades.SetColor(ColorHaz, tinte);
+        renderHaz.SetPropertyBlock(propiedades);
     }
 
-    private void Update()
+    internal void Restaurar()
     {
-        if (!reaccionActiva) return;
-
-        float progreso = (Time.time - instanteAcierto) / Mathf.Max(0.05f, duracion);
-        if (progreso >= 1f)
-        {
-            Restablecer();
-            return;
-        }
-
-        anguloActual = progreso < 0.5f
-            ? Mathf.SmoothStep(anguloInicio, anguloDestino, progreso * 2f)
-            : Mathf.SmoothStep(anguloDestino, anguloReposo, progreso * 2f - 1f);
-        if (cabeza != null)
-            cabeza.localRotation = orientacionSinGiro * Quaternion.AngleAxis(anguloActual, Vector3.right);
-
-        float pulso = Mathf.Sin(progreso * Mathf.PI);
-        foco.color = Color.Lerp(colorReposo, colorAcierto, pulso);
-        foco.intensity = intensidadReposo + intensidadExtra * pulso;
-    }
-
-    private void Restablecer()
-    {
-        reaccionActiva = false;
-        anguloActual = anguloReposo;
-        if (cabeza != null)
-            cabeza.localRotation = orientacionSinGiro * Quaternion.AngleAxis(anguloReposo, Vector3.right);
+        if (foco == null) return;
+        cabeza.localRotation = reposo;
         foco.color = colorReposo;
         foco.intensity = intensidadReposo;
-    }
-
-    private static Quaternion SinGiroEnX(Quaternion rotacion)
-    {
-        float giro = 2f * Mathf.Atan2(rotacion.x, rotacion.w) * Mathf.Rad2Deg;
-        return rotacion * Quaternion.AngleAxis(-giro, Vector3.right);
+        foco.enabled = encendidoReposo;
+        giro = Vector2.zero;
+        brilloActual = 1f;
+        renderHaz.enabled = false;
     }
 }

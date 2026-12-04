@@ -1278,13 +1278,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 60
-  anguloMaximo: 120
-  anguloReposo: 103.68001
-  colorAcierto: {r: 0.9372549, g: 0.7058824, b: 0.5294118, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 30, y: -15}
+  barridoLateral: {x: 4, y: -10}
+  longitudHaz: 5
 --- !u!108 &201214136
 Light:
   m_ObjectHideFlags: 0
@@ -1297,10 +1293,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
+  m_Intensity: 8
   m_Range: 6
-  m_SpotAngle: 38
-  m_InnerSpotAngle: 20.9
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -1657,13 +1653,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -40, y: 5}
+  barridoLateral: {x: 0, y: -35}
+  longitudHaz: 5.5
 --- !u!108 &239321145
 Light:
   m_ObjectHideFlags: 0
@@ -1676,10 +1668,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 1.1
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 50
-  m_InnerSpotAngle: 27.5
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -2378,13 +2370,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -50, y: 5}
+  barridoLateral: {x: -5, y: 10}
+  longitudHaz: 5.5
 --- !u!108 &281309985
 Light:
   m_ObjectHideFlags: 0
@@ -2397,10 +2385,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.6754716, g: 0.6036195, b: 0.16695617, a: 1}
-  m_Intensity: 30
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 25
-  m_InnerSpotAngle: 15
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -3301,13 +3289,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -50, y: 5}
+  barridoLateral: {x: 5, y: -10}
+  longitudHaz: 5.5
 --- !u!108 &352284617
 Light:
   m_ObjectHideFlags: 0
@@ -3320,10 +3304,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 1.1
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 50
-  m_InnerSpotAngle: 27.5
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -3454,13 +3438,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 60
-  anguloMaximo: 80
-  anguloReposo: 66.0189
-  colorAcierto: {r: 0.61960787, g: 0.7254902, b: 0.8862745, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 20, y: -5}
+  barridoLateral: {x: 15, y: -10}
+  longitudHaz: 7
 --- !u!108 &394064304
 Light:
   m_ObjectHideFlags: 0
@@ -3473,10 +3453,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
-  m_Range: 6
-  m_SpotAngle: 42
-  m_InnerSpotAngle: 23.1
+  m_Intensity: 15
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 12
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -4666,7 +4646,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3709940503890648611, guid: 24e049e33ddc2ad4b8b289541b82afc2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.744
+      value: 0.741
       objectReference: {fileID: 0}
     - target: {fileID: 3709940503890648611, guid: 24e049e33ddc2ad4b8b289541b82afc2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5049,13 +5029,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 60
-  anguloMaximo: 120
-  anguloReposo: 103.68001
-  colorAcierto: {r: 0.9372549, g: 0.7058824, b: 0.5294118, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 30, y: -15}
+  barridoLateral: {x: -4, y: 10}
+  longitudHaz: 5
 --- !u!108 &540311929
 Light:
   m_ObjectHideFlags: 0
@@ -5068,10 +5044,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
+  m_Intensity: 8
   m_Range: 6
-  m_SpotAngle: 38
-  m_InnerSpotAngle: 20.9
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -5378,7 +5354,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 771821761274471544, guid: 09ede533a4b0e9d409b288b7c3f28266, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.775
+      value: 0.734
       objectReference: {fileID: 0}
     - target: {fileID: 771821761274471544, guid: 09ede533a4b0e9d409b288b7c3f28266, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6725,6 +6701,7 @@ Transform:
   - {fileID: 501000836}
   - {fileID: 1564826101}
   - {fileID: 1762962929}
+  - {fileID: 8842123002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &684736532
@@ -7910,13 +7887,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -40, y: 5}
+  barridoLateral: {x: 0, y: 35}
+  longitudHaz: 5.5
 --- !u!108 &783505586
 Light:
   m_ObjectHideFlags: 0
@@ -7929,10 +7902,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 1.1
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 50
-  m_InnerSpotAngle: 27.5
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -9144,13 +9117,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -50, y: 5}
+  barridoLateral: {x: -5, y: 10}
+  longitudHaz: 5.5
 --- !u!108 &946466628
 Light:
   m_ObjectHideFlags: 0
@@ -9163,10 +9132,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 1.1
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 50
-  m_InnerSpotAngle: 27.5
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -9848,13 +9817,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -50, y: 5}
+  barridoLateral: {x: 5, y: -10}
+  longitudHaz: 5.5
 --- !u!108 &1008276980
 Light:
   m_ObjectHideFlags: 0
@@ -9867,10 +9832,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.21280874, g: 0.9169811, b: 0.28528658, a: 1}
-  m_Intensity: 30
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 25
-  m_InnerSpotAngle: 12
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -13130,13 +13095,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: -45
-  anguloMaximo: 0
-  anguloReposo: 0
-  colorAcierto: {r: 0.91764706, g: 0.6627451, b: 0.7490196, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 0, y: 80}
+  barridoLateral: {x: 0, y: 0}
+  longitudHaz: 3.5
 --- !u!108 &1272510752
 Light:
   m_ObjectHideFlags: 0
@@ -13149,10 +13110,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
+  m_Intensity: 8
   m_Range: 5
-  m_SpotAngle: 38
-  m_InnerSpotAngle: 20.9
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -14480,13 +14441,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 60
-  anguloMaximo: 80
-  anguloReposo: 66.0189
-  colorAcierto: {r: 0.61960787, g: 0.7254902, b: 0.8862745, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 15, y: -5}
+  barridoLateral: {x: -20, y: 20}
+  longitudHaz: 7
 --- !u!108 &1408748782
 Light:
   m_ObjectHideFlags: 0
@@ -14499,10 +14456,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
-  m_Range: 6
-  m_SpotAngle: 42
-  m_InnerSpotAngle: 23.1
+  m_Intensity: 15
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 12
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -15453,7 +15410,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1937303332926612008, guid: 7979ae2312d8cef4eb54dab3e6a127c2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.788
+      value: 0.745
       objectReference: {fileID: 0}
     - target: {fileID: 1937303332926612008, guid: 7979ae2312d8cef4eb54dab3e6a127c2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -15781,13 +15738,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 0
-  anguloMaximo: 45
-  anguloReposo: 0
-  colorAcierto: {r: 0.91764706, g: 0.6627451, b: 0.7490196, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 0, y: -80}
+  barridoLateral: {x: 0, y: 0}
+  longitudHaz: 3.5
 --- !u!108 &1527431715
 Light:
   m_ObjectHideFlags: 0
@@ -15800,10 +15753,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
+  m_Intensity: 8
   m_Range: 5
-  m_SpotAngle: 38
-  m_InnerSpotAngle: 20.9
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -16685,13 +16638,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: -45
-  anguloMaximo: 0
-  anguloReposo: 0
-  colorAcierto: {r: 0.91764706, g: 0.6627451, b: 0.7490196, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 0, y: 80}
+  barridoLateral: {x: 0, y: 0}
+  longitudHaz: 3.5
 --- !u!108 &1580344656
 Light:
   m_ObjectHideFlags: 0
@@ -16704,10 +16653,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
+  m_Intensity: 8
   m_Range: 5
-  m_SpotAngle: 38
-  m_InnerSpotAngle: 20.9
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -17559,13 +17508,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 60
-  anguloMaximo: 80
-  anguloReposo: 66.0189
-  colorAcierto: {r: 0.61960787, g: 0.7254902, b: 0.8862745, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 15, y: -5}
+  barridoLateral: {x: 20, y: -20}
+  longitudHaz: 7
 --- !u!108 &1612192011
 Light:
   m_ObjectHideFlags: 0
@@ -17578,10 +17523,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
-  m_Range: 6
-  m_SpotAngle: 42
-  m_InnerSpotAngle: 23.1
+  m_Intensity: 15
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 12
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -17833,13 +17778,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 60
-  anguloMaximo: 80
-  anguloReposo: 66.0189
-  colorAcierto: {r: 0.61960787, g: 0.7254902, b: 0.8862745, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 20, y: -5}
+  barridoLateral: {x: -15, y: 10}
+  longitudHaz: 7
 --- !u!108 &1665058865
 Light:
   m_ObjectHideFlags: 0
@@ -17852,10 +17793,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
-  m_Range: 6
-  m_SpotAngle: 42
-  m_InnerSpotAngle: 23.1
+  m_Intensity: 15
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 12
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -19489,13 +19430,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -40, y: 5}
+  barridoLateral: {x: 0, y: -35}
+  longitudHaz: 5.5
 --- !u!108 &1832724791
 Light:
   m_ObjectHideFlags: 0
@@ -19508,10 +19445,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 1.1
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 50
-  m_InnerSpotAngle: 27.5
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -19937,13 +19874,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 0
-  anguloMaximo: 45
-  anguloReposo: 0
-  colorAcierto: {r: 0.91764706, g: 0.6627451, b: 0.7490196, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: 0, y: -80}
+  barridoLateral: {x: 0, y: 0}
+  longitudHaz: 3.5
 --- !u!108 &1867026385
 Light:
   m_ObjectHideFlags: 0
@@ -19956,10 +19889,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 0.88
+  m_Intensity: 8
   m_Range: 5
-  m_SpotAngle: 38
-  m_InnerSpotAngle: 20.9
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -20619,13 +20552,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5d6f96d26e421889ac8d1acebbcdab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  puente: {fileID: 1863385651}
-  anguloMinimo: 45
-  anguloMaximo: 66
-  anguloReposo: 66
-  colorAcierto: {r: 0.45882353, g: 0.8, b: 0.83137256, a: 1}
-  duracion: 0.7
-  intensidadExtra: 0.55
+  inclinacion: {x: -40, y: 5}
+  barridoLateral: {x: 0, y: 35}
+  longitudHaz: 5.5
 --- !u!108 &2002512847
 Light:
   m_ObjectHideFlags: 0
@@ -20638,10 +20567,10 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.89411765, g: 0.92156863, b: 1, a: 1}
-  m_Intensity: 1.1
+  m_Intensity: 8
   m_Range: 8
-  m_SpotAngle: 50
-  m_InnerSpotAngle: 27.5
+  m_SpotAngle: 40
+  m_InnerSpotAngle: 20
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -21592,6 +21521,101 @@ Transform:
   - {fileID: 8211022043750597284}
   m_Father: {fileID: 562129904}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8842123001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8842123002}
+  - component: {fileID: 8842123003}
+  m_Layer: 0
+  m_Name: Control_Luces_Escena
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8842123002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8842123001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 678139914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8842123003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8842123001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da0e431d584c468eac585a0e89553983, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  puente: {fileID: 1863385651}
+  relojFmod: {fileID: 1192471403}
+  escenario: {fileID: 678139914}
+  materialHaz: {fileID: 2100000, guid: 28fd277e0f2c40cba1c994a234d47831, type: 2}
+  opacidadHaz: 0.12
+  bpmSinMusica: 124
+  transicionEnTiempos: 0.5
+  techo:
+  - {fileID: 1832724790}
+  - {fileID: 281309984}
+  - {fileID: 1008276979}
+  - {fileID: 783505585}
+  - {fileID: 2002512846}
+  - {fileID: 352284616}
+  - {fileID: 946466627}
+  - {fileID: 239321144}
+  suelo:
+  - {fileID: 540311928}
+  - {fileID: 201214135}
+  - {fileID: 1867026384}
+  - {fileID: 1527431714}
+  - {fileID: 1272510751}
+  - {fileID: 1580344655}
+  palcos:
+  - {fileID: 394064303}
+  - {fileID: 1665058864}
+  - {fileID: 1612192010}
+  - {fileID: 1408748781}
+  configuraciones:
+  - {fileID: 11400000, guid: e86d27a16afd5c9893891c634ea10780, type: 2}
+  - {fileID: 11400000, guid: 51c3979f31bc5c3fbdc6a8be72453a95, type: 2}
+  - {fileID: 11400000, guid: 690f24108e0554b387d3a7e6ad996038, type: 2}
+  - {fileID: 11400000, guid: 4a172e1ae4aa5a8f8cbb67acb52a2cdf, type: 2}
+  - {fileID: 11400000, guid: bdd56e4e0ecb5e388367e382c2af58b8, type: 2}
+  - {fileID: 11400000, guid: f37324df15055237a61cc77542871925, type: 2}
+  - {fileID: 11400000, guid: bb63c40c441958d3bae8edbaed41125a, type: 2}
+  - {fileID: 11400000, guid: b6475f434bb054e7acf4c4d269aadd31, type: 2}
+  - {fileID: 11400000, guid: a0a24221e1555b60891af220dffac9e0, type: 2}
+  - {fileID: 11400000, guid: 541881a4a39452b18aca9732783700f3, type: 2}
+  - {fileID: 11400000, guid: 1fd3b31e9fe2554e89b9780b9b92426d, type: 2}
+  - {fileID: 11400000, guid: 0a4a4cb697525b5e936a3dda5f85e24b, type: 2}
+  configuracionDePrueba: {fileID: 11400000, guid: e86d27a16afd5c9893891c634ea10780, type: 2}
+  paleta:
+  - {r: 1, g: 0.972549, b: 0.9411765, a: 1}
+  - {r: 0.2039216, g: 0.4627451, b: 1, a: 1}
+  - {r: 0.3960784, g: 0.9490196, b: 0.4666667, a: 1}
+  - {r: 1, g: 0.8509804, b: 0.2980392, a: 1}
+  - {r: 1, g: 0.2823529, b: 0.2666667, a: 1}
+  - {r: 0.6156863, g: 0.3607843, b: 1, a: 1}
+  - {r: 1, g: 0.3921569, b: 0.6901961, a: 1}
+  - {r: 0.2666667, g: 0.8470588, b: 1, a: 1}
 --- !u!23 &42428042444031766
 MeshRenderer:
   m_ObjectHideFlags: 0

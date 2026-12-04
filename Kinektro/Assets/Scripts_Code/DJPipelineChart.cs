@@ -96,6 +96,9 @@ public class PipelineNode
     [Tooltip("Fase de la nota Loop dentro de la secuencia IN, OUT y FIN.")]
     public PipelineLoopStep loopStep;
 
+    [Tooltip("Luces al acertar la pose de esta nota. Vacio usa la rotacion automatica.")]
+    public ConfiguracionLuces configuracionLuces;
+
     [HideInInspector] public bool isSpawned = false;
     [HideInInspector] public bool isEvaluated = false;
 
