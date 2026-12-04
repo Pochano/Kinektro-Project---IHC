@@ -146,7 +146,15 @@ public class CrossPC_KinectBridge : MonoBehaviour
     private readonly Dictionary<string, Sprite[]> cacheCuadrosPose = new Dictionary<string, Sprite[]>();
     private SpriteLoopAnimator animadorIcono;
     private Coroutine baileLibreCoroutine;
+    private Coroutine feedbackPoseLibreCoroutine;
     private bool pipelineVentanaAbierta = false;
+
+    // Las poses "libres" (bailadas durante el baile libre, fuera del pipeline) tambien
+    // suman puntos, pero bastante menos que un paso real del pipeline - son un bonus
+    // oportunista, no el objetivo principal.
+    private const int PuntosPorPoseLibre = DJPipelineRules.PointsPerPose / 4;
+    private int posesLibresDone;
+    private Text textoScoreLive;
 
     // Nombre lindo para mostrar en pantalla segun el nombre interno de la pose (el que
     // esta grabado en PoseMapperUI/poses.json). Si una pose nueva no esta en esta lista,
@@ -542,6 +550,27 @@ public class CrossPC_KinectBridge : MonoBehaviour
         AgregarContorno(promptResultadoText);
         resultGO.SetActive(false);
 
+        // Puntaje en vivo (poses del pipeline + bonus de baile libre), siempre visible
+        // arriba de la pantalla mientras dura la partida - independiente de si hay un
+        // prompt, baile libre, o la pantalla de "esperando" en el medio.
+        var scoreGO = new GameObject("TextoScoreLive", typeof(RectTransform));
+        scoreGO.transform.SetParent(canvasGO.transform, false);
+        var scoreRT = scoreGO.GetComponent<RectTransform>();
+        scoreRT.anchorMin = new Vector2(0.5f, 1f);
+        scoreRT.anchorMax = new Vector2(0.5f, 1f);
+        scoreRT.pivot = new Vector2(0.5f, 1f);
+        scoreRT.anchoredPosition = new Vector2(0f, -36f);
+        scoreRT.sizeDelta = new Vector2(1000f, 60f);
+
+        textoScoreLive = scoreGO.AddComponent<Text>();
+        textoScoreLive.font = ObtenerFuenteUI();
+        textoScoreLive.fontSize = 32;
+        textoScoreLive.fontStyle = FontStyle.Bold;
+        textoScoreLive.alignment = TextAnchor.MiddleCenter;
+        textoScoreLive.color = new Color(1f, 0.95f, 0.3f);
+        textoScoreLive.text = "";
+        AgregarContorno(textoScoreLive);
+
         // Contenedor de confeti, siempre arriba de todo lo demas en este canvas, para que
         // las particulas se vean por encima del icono y los textos cuando se logra la pose.
         var confettiGO = new GameObject("ConfettiContenedor", typeof(RectTransform));
@@ -686,6 +715,11 @@ public class CrossPC_KinectBridge : MonoBehaviour
             StopCoroutine(baileLibreCoroutine);
             baileLibreCoroutine = null;
         }
+        if (feedbackPoseLibreCoroutine != null)
+        {
+            StopCoroutine(feedbackPoseLibreCoroutine);
+            feedbackPoseLibreCoroutine = null;
+        }
     }
 
     private IEnumerator BaileLibreRoutine()
@@ -696,12 +730,14 @@ public class CrossPC_KinectBridge : MonoBehaviour
 
         if (poses.Count == 0 || iconoGestoActual == null) yield break;
 
-        if (promptPoseText != null) promptPoseText.gameObject.SetActive(false);
+        if (poseIdentifier == null) poseIdentifier = FindObjectOfType<PoseIdentifier>();
+
         if (promptResultadoText != null) promptResultadoText.gameObject.SetActive(false);
         if (textoEstado != null) textoEstado.gameObject.SetActive(false);
         iconoGestoActual.gameObject.SetActive(true);
 
         int indice = UnityEngine.Random.Range(0, poses.Count);
+        int lastSample = poseIdentifier != null ? poseIdentifier.SampleVersion : 0;
         while (true)
         {
             string pose = poses[indice % poses.Count];
@@ -711,9 +747,60 @@ public class CrossPC_KinectBridge : MonoBehaviour
                 iconoGestoActual.sprite = cuadros[0];
                 animadorIcono?.SetCuadros(cuadros);
             }
+            // Atenuado apenas (no blanco solido) para que se note que es de relleno/
+            // bonus y no un reto obligatorio - pero ya no tan transparente como para
+            // que cueste verlo. Se restaura a blanco solido en PromptGestoRoutine.
+            iconoGestoActual.color = new Color(1f, 1f, 1f, 0.8f);
+            if (promptPoseText != null)
+            {
+                promptPoseText.gameObject.SetActive(true);
+                promptPoseText.color = new Color(0.55f, 0.85f, 0.95f);
+                string nombreAmigable = NombresAmigablesPose.TryGetValue(pose, out var n) ? n : pose.ToUpperInvariant();
+                promptPoseText.text = $"BONUS (opcional): {nombreAmigable}";
+            }
+
+            bool yaPuntuada = false;
+            float tiempoEnEstaPose = 0f;
+            while (tiempoEnEstaPose < segundosPorPoseBaileLibre)
+            {
+                if (!yaPuntuada && poseIdentifier != null && poseIdentifier.isActiveAndEnabled &&
+                    poseIdentifier.SampleVersion != lastSample)
+                {
+                    lastSample = poseIdentifier.SampleVersion;
+                    if (poseIdentifier.PoseActualReconocida == pose)
+                    {
+                        yaPuntuada = true;
+                        posesLibresDone++;
+                        ActualizarScoreLive();
+                        if (feedbackPoseLibreCoroutine != null) StopCoroutine(feedbackPoseLibreCoroutine);
+                        feedbackPoseLibreCoroutine = StartCoroutine(FeedbackPoseLibreRoutine());
+                    }
+                }
+
+                tiempoEnEstaPose += Time.deltaTime;
+                yield return null;
+            }
+
             indice++;
-            yield return new WaitForSeconds(segundosPorPoseBaileLibre);
         }
+    }
+
+    // Flash chico de "¡BIEN!" cuando se acierta una pose libre durante el baile libre -
+    // mismo espiritu que el feedback de un reto real, pero sin interrumpir el baile
+    // (vuelve solo al texto "BONUS: <pose>" de la pose que este sonando en ese momento).
+    private IEnumerator FeedbackPoseLibreRoutine()
+    {
+        if (confetti != null && iconoGestoActual != null)
+            confetti.Explotar(iconoGestoActual.rectTransform.anchoredPosition);
+
+        if (promptPoseText != null)
+        {
+            promptPoseText.text = $"¡BIEN! +{PuntosPorPoseLibre}";
+            promptPoseText.color = new Color(0.3f, 1f, 0.45f);
+        }
+
+        yield return new WaitForSecondsRealtime(PoseFeedbackSeconds);
+        feedbackPoseLibreCoroutine = null;
     }
 
     // Simula una corrida completa del pipeline SIN que la PC A este corriendo ni haya
@@ -1022,6 +1109,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
             finalDjScore = 0;
             posesAssigned = 0;
             posesDone = 0;
+            posesLibresDone = 0;
             pipelineFinished = false;
             pipelineCancelled = false;
             if (roundActions != null) roundActions.SetActive(false);
@@ -1032,6 +1120,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
             textoEstado.color = Color.white;
             textoEstado.text = "Esperando el primer reto...";
             textoEstado.gameObject.SetActive(true);
+            ActualizarScoreLive();
             IniciarBaileLibre();
         }
 
@@ -1114,7 +1203,23 @@ public class CrossPC_KinectBridge : MonoBehaviour
         nextPoseId++;
         if (result >= 0) posesAssigned++;
         if (result == 1) posesDone++;
+        ActualizarScoreLive();
         SendOnce(respuesta);
+    }
+
+    // Arma el texto del puntaje en vivo a partir de los contadores locales: los pasos
+    // reales del pipeline (posesDone, 100 puntos cada uno) y el bonus de las poses
+    // libres bailadas de pura casualidad (posesLibresDone, un cuarto de eso cada una).
+    // El "Puntos DJ" de la consola (finalDjScore) recien se conoce al final de la
+    // ronda, asi que no entra en este total parcial - ver MostrarResumen para el
+    // puntaje final completo del equipo.
+    private void ActualizarScoreLive()
+    {
+        if (textoScoreLive == null) return;
+        int puntosKinect = posesDone * DJPipelineRules.PointsPerPose + posesLibresDone * PuntosPorPoseLibre;
+        textoScoreLive.text = posesLibresDone > 0
+            ? $"Puntos Kinect: {puntosKinect}  ({posesDone}/{posesAssigned} pipeline + {posesLibresDone} bonus)"
+            : $"Puntos Kinect: {puntosKinect}  ({posesDone}/{posesAssigned})";
     }
 
     private void StopPosePrompt()
@@ -1153,6 +1258,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         if (textoEstado != null) textoEstado.gameObject.SetActive(false);
         promptResultadoText.gameObject.SetActive(false);
         promptPoseText.gameObject.SetActive(true);
+        promptPoseText.color = new Color(1f, 0.95f, 0.3f);
 
         string nombreAmigable = NombresAmigablesPose.TryGetValue(poseEsperada, out var n)
             ? n
@@ -1168,6 +1274,7 @@ public class CrossPC_KinectBridge : MonoBehaviour
         {
             iconoGestoActual.sprite = sprite;
             iconoGestoActual.gameObject.SetActive(sprite != null);
+            iconoGestoActual.color = Color.white;
 
             if (animadorIcono != null)
             {

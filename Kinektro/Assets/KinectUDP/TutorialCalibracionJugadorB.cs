@@ -109,8 +109,17 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     public string poseBotonIzquierdo = "IzquierdaArriba";
     [Tooltip("Cuanto tiempo hay que mantener el brazo levantado para que cuente como seleccion del boton de ese lado.")]
     public float segundosParaSeleccionarConGesto = 1f;
+    [Tooltip("Margen de gracia: si se deja de reconocer la pose por menos que esto, no se reinicia el progreso (el Kinect solo re-identifica cada ~0.3s y puede fallar una vez por ruido). Si pasa mas que esto sin reconocerla, recien ahi se cancela la seleccion.")]
+    public float graciaPerdidaGesto = 0.6f;
+    [Tooltip("Tolerancia (en desvios estandar) para reconocer el gesto de brazo levantado en ESTE menu. Es mas permisiva que la deteccion de poses normal (PoseIdentifier) a proposito: esta pantalla se ve ANTES de que el jugador haga el tutorial, osea antes de que exista cualquier calibracion (CalibracionJugador.Calibrada recien queda en true al terminar el tutorial) - comparar sin calibrar contra la tolerancia estricta de siempre obligaba a levantar el brazo de forma exagerada.")]
+    public float toleranciaGestoMenu = 4.5f;
+    [Tooltip("Cada cuanto se vuelve a leer la pose actual para este gesto (no hace falta que sea cada frame).")]
+    public float intervaloMuestraGesto = 0.15f;
 
     private Coroutine seleccionGestoCoroutine;
+    private PoseMatching.PerfilPose perfilGestoDerecho;
+    private PoseMatching.PerfilPose perfilGestoIzquierdo;
+    private PoseMatching.PerfilPose perfilGestoNeutro;
 
     void Awake()
     {
@@ -341,6 +350,15 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     private void IniciarSeleccionPorGesto(Button izquierdo, Button derecho)
     {
         DetenerSeleccionPorGesto();
+
+        if (perfilGestoDerecho == null || perfilGestoIzquierdo == null || perfilGestoNeutro == null)
+        {
+            var perfiles = PoseMatching.ConstruirPerfiles(PoseLibrary.Cargar());
+            perfilGestoDerecho = perfiles.FirstOrDefault(p => p.nombre == poseBotonDerecho);
+            perfilGestoIzquierdo = perfiles.FirstOrDefault(p => p.nombre == poseBotonIzquierdo);
+            perfilGestoNeutro = perfiles.FirstOrDefault(p => p.nombre == nombrePoseCalibNeutral);
+        }
+
         seleccionGestoCoroutine = StartCoroutine(SeleccionPorGestoRoutine(izquierdo, derecho));
     }
 
@@ -360,20 +378,77 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         Color colorBaseIzquierdo = izquierdo != null ? izquierdo.GetComponent<Image>().color : Color.white;
         Color colorBaseDerecho = derecho != null ? derecho.GetComponent<Image>().color : Color.white;
         float retenido = 0f;
+        float tiempoSinDeteccion = 0f;
+        bool ladoDerecho = false;
+        bool sosteniendo = false;
+        float temporizadorMuestra = 0f;
+        bool apuntaDerecho = false;
+        bool apuntaIzquierdo = false;
 
         while (true)
         {
-            string poseActual = poseIdentifier != null ? poseIdentifier.PoseActualReconocida : null;
+            temporizadorMuestra += Time.unscaledDeltaTime;
+            if (temporizadorMuestra >= intervaloMuestraGesto)
+            {
+                temporizadorMuestra = 0f;
+                var angulos = dataSource != null ? JointAngleCalculator.CalcularAngulos(dataSource) : null;
 
-            bool apuntaDerecho = poseActual == poseBotonDerecho && derecho != null && derecho.gameObject.activeInHierarchy && derecho.interactable;
-            bool apuntaIzquierdo = poseActual == poseBotonIzquierdo && izquierdo != null && izquierdo.gameObject.activeInHierarchy && izquierdo.interactable;
+                float zNeutro = angulos != null && perfilGestoNeutro != null
+                    ? PoseMatching.DistanciaNormalizadaMaxima(angulos, perfilGestoNeutro)
+                    : float.MaxValue;
+                float zDerecho = angulos != null && perfilGestoDerecho != null
+                    ? PoseMatching.DistanciaNormalizadaMaxima(angulos, perfilGestoDerecho)
+                    : float.MaxValue;
+                float zIzquierdo = angulos != null && perfilGestoIzquierdo != null
+                    ? PoseMatching.DistanciaNormalizadaMaxima(angulos, perfilGestoIzquierdo)
+                    : float.MaxValue;
+
+                // No alcanza con estar "cerca" de la pose del boton en terminos
+                // absolutos: tambien tiene que estar mas cerca de esa pose que de
+                // neutro, para no confundir estar parado normal con el brazo levantado.
+                apuntaDerecho = zDerecho <= toleranciaGestoMenu && zDerecho < zNeutro &&
+                    derecho != null && derecho.gameObject.activeInHierarchy && derecho.interactable;
+
+                apuntaIzquierdo = zIzquierdo <= toleranciaGestoMenu && zIzquierdo < zNeutro &&
+                    izquierdo != null && izquierdo.gameObject.activeInHierarchy && izquierdo.interactable;
+            }
 
             if (apuntaDerecho || apuntaIzquierdo)
             {
+                bool ahoraDerecho = apuntaDerecho;
+                if (!sosteniendo || ahoraDerecho != ladoDerecho)
+                {
+                    // Recien se empieza a sostener este lado (primera deteccion, o se
+                    // cambio de brazo): arranca el conteo de cero.
+                    retenido = 0f;
+                    ladoDerecho = ahoraDerecho;
+                    sosteniendo = true;
+                }
                 retenido += Time.unscaledDeltaTime;
-                Button objetivo = apuntaDerecho ? derecho : izquierdo;
+                tiempoSinDeteccion = 0f;
+            }
+            else if (sosteniendo)
+            {
+                // No se reconocio la pose en este instante, pero no cancelamos todavia:
+                // esperamos graciaPerdidaGesto por si fue solo un fallo puntual del
+                // reconocimiento y el brazo en realidad sigue levantado.
+                tiempoSinDeteccion += Time.unscaledDeltaTime;
+                if (tiempoSinDeteccion >= graciaPerdidaGesto)
+                {
+                    sosteniendo = false;
+                    retenido = 0f;
+                    tiempoSinDeteccion = 0f;
+                }
+            }
+
+            Button objetivo = sosteniendo ? (ladoDerecho ? derecho : izquierdo) : null;
+
+            if (objetivo != null)
+            {
+                Button otro = ladoDerecho ? izquierdo : derecho;
                 float progreso = Mathf.Clamp01(retenido / Mathf.Max(0.05f, segundosParaSeleccionarConGesto));
-                objetivo.GetComponent<Image>().color = Color.Lerp(apuntaDerecho ? colorBaseDerecho : colorBaseIzquierdo, Color.white, progreso * 0.6f);
+                objetivo.GetComponent<Image>().color = Color.Lerp(ladoDerecho ? colorBaseDerecho : colorBaseIzquierdo, Color.white, progreso * 0.6f);
+                if (otro != null) otro.GetComponent<Image>().color = ladoDerecho ? colorBaseIzquierdo : colorBaseDerecho;
 
                 if (retenido >= segundosParaSeleccionarConGesto)
                 {
@@ -386,7 +461,6 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
             }
             else
             {
-                retenido = 0f;
                 if (izquierdo != null) izquierdo.GetComponent<Image>().color = colorBaseIzquierdo;
                 if (derecho != null) derecho.GetComponent<Image>().color = colorBaseDerecho;
             }
@@ -423,11 +497,23 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         }
     }
 
-    // Llamado por PoseMapperUI (boton "VOLVER AL MENU") al salir de la pantalla de
-    // captura/edicion de poses: vuelve a mostrar el menu inicial de este jugador, sin
-    // repetir el tutorial ni avisarle nada a la PC A.
+    // Vuelve a mostrar el menu inicial de este jugador, sin repetir el tutorial ni
+    // avisarle nada a la PC A. Se usa desde dos lugares: PoseMapperUI (boton "VOLVER AL
+    // MENU" al salir de la pantalla de captura/edicion de poses) y el boton flotante
+    // "VOLVER AL MENU" de este mismo script, que puede tocarse en medio del tutorial -
+    // por eso corta cualquier coroutine en curso (tutorial paso a paso, seleccion por
+    // gesto) y oculta el panel final/los elementos del tutorial antes de volver.
     public void VolverAMenu()
     {
+        StopAllCoroutines();
+        seleccionGestoCoroutine = null;
+
+        panelFinal.SetActive(false);
+        textoProgreso.gameObject.SetActive(false);
+        textoTitulo.gameObject.SetActive(false);
+        textoInstruccion.gameObject.SetActive(false);
+        iconoPose.gameObject.SetActive(false);
+
         if (canvasGO != null) canvasGO.SetActive(true);
         MostrarMenuInicial();
     }
@@ -598,7 +684,7 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         {
             var back = CrearBoton(canvasRT, "Volver al menu", "VOLVER AL MENÚ", new Vector2(1f, 1f),
                 new Vector2(-210f, -105f), new Vector2(340f, 65f), new Color(0.19f, 0.31f, 0.55f));
-            back.onClick.AddListener(flow.LeaveRound);
+            back.onClick.AddListener(VolverAMenu);
         }
 
         // Los elementos del ciclo de poses arrancan ocultos: no se tienen que ver detras
