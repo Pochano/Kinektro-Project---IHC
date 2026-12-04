@@ -83,6 +83,7 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     private SpriteLoopAnimator animadorIcono;
     private GameObject panelFinal;
     private Button botonJugar;
+    private Button botonVolverFinal;
     private GameObject panelMenuInicial;
     private Button botonIniciarTutorial;
     private Button botonStart;
@@ -99,9 +100,21 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     private CrossPC_KinectBridge kinectBridge;
     private PoseMapperUI mapperUI;
     private PoseIdentifier poseIdentifier;
+    private KinektroGameScene flow;
+
+    [Header("Seleccion por gesto (brazo levantado)")]
+    [Tooltip("Pose reconocida para seleccionar el boton de la derecha (brazo derecho levantado).")]
+    public string poseBotonDerecho = "DerechaArriba";
+    [Tooltip("Pose reconocida para seleccionar el boton de la izquierda (brazo izquierdo levantado).")]
+    public string poseBotonIzquierdo = "IzquierdaArriba";
+    [Tooltip("Cuanto tiempo hay que mantener el brazo levantado para que cuente como seleccion del boton de ese lado.")]
+    public float segundosParaSeleccionarConGesto = 1f;
+
+    private Coroutine seleccionGestoCoroutine;
 
     void Awake()
     {
+        flow = FindObjectOfType<KinektroGameScene>();
         ConstruirUI();
     }
 
@@ -126,20 +139,16 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         MostrarMenuInicial();
     }
 
-    // En multijugador se exige una calibracion nueva antes de habilitar Jugar.
     private void MostrarMenuInicial()
     {
-        if (KinektroSession.Role == KinektroRole.GamePc)
-        {
-            botonIniciarTutorial.GetComponentInChildren<Text>().text = "CALIBRAR";
-            botonStart.gameObject.SetActive(CalibracionJugador.Calibrada);
-        }
         panelMenuInicial.SetActive(true);
+        IniciarSeleccionPorGesto(botonIniciarTutorial, botonStart);
     }
 
     // Llamado por el boton "INICIAR TUTORIAL" del menu inicial.
     private void OnClickIniciarTutorial()
     {
+        DetenerSeleccionPorGesto();
         panelMenuInicial.SetActive(false);
         panelFinal.SetActive(false);
 
@@ -281,18 +290,18 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         subtituloFinal.text = retry
             ? "Comprueba que Kinect vea tu cuerpo entero."
             : "Ya aprendiste todas las poses y quedaste calibrado.";
-        botonJugar.GetComponentInChildren<Text>().text = retry ? "REINTENTAR" : "JUGAR";
+        botonJugar.GetComponentInChildren<Text>().text = retry ? "REINTENTAR" : "EMPEZAR JUEGO";
+        botonJugar.onClick.RemoveAllListeners();
+        botonJugar.onClick.AddListener(retry ? OnClickIniciarTutorial : OnClickJugar);
+
         panelFinal.SetActive(true);
+        IniciarSeleccionPorGesto(botonVolverFinal, botonJugar);
     }
 
     private void OnClickJugar()
     {
+        DetenerSeleccionPorGesto();
         bool online = KinektroSession.Role == KinektroRole.GamePc;
-        if (online && !CalibracionJugador.Calibrada)
-        {
-            OnClickIniciarTutorial();
-            return;
-        }
 
         if (kinectBridge == null)
         {
@@ -303,6 +312,82 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         if (canvasGO != null) canvasGO.SetActive(false);
         kinectBridge.MostrarPantallaJuego();
         if (online) kinectBridge.SetPlayerCalibrated(true);
+    }
+
+    // Llamado por el boton de la izquierda del panel final: sale de la ronda y vuelve
+    // al menu principal del juego (Escena_1), igual que el boton flotante "VOLVER AL MENU".
+    private void OnClickVolverPrincipal()
+    {
+        DetenerSeleccionPorGesto();
+        if (flow != null)
+        {
+            if (canvasGO != null) canvasGO.SetActive(false);
+            flow.LeaveRound();
+        }
+        else
+        {
+            Debug.LogWarning("[TutorialCalibracionJugadorB] No se encontro KinektroGameScene en la escena.");
+            VolverAMenu();
+        }
+    }
+
+    // --- Seleccion de botones por gesto (brazo levantado), ademas del click normal ---
+
+    private void IniciarSeleccionPorGesto(Button izquierdo, Button derecho)
+    {
+        DetenerSeleccionPorGesto();
+        seleccionGestoCoroutine = StartCoroutine(SeleccionPorGestoRoutine(izquierdo, derecho));
+    }
+
+    private void DetenerSeleccionPorGesto()
+    {
+        if (seleccionGestoCoroutine != null) StopCoroutine(seleccionGestoCoroutine);
+        seleccionGestoCoroutine = null;
+    }
+
+    // Mientras el panel de botones este activo, si el jugador levanta el brazo derecho
+    // (pose "DerechaArriba") selecciona el boton de la derecha, y si levanta el izquierdo
+    // (pose "IzquierdaArriba") selecciona el de la izquierda - sin soltar el click normal,
+    // que sigue funcionando igual. Hay que sostener la pose unos segundos para confirmar
+    // (ver segundosParaSeleccionarConGesto), para no disparar el boton por accidente.
+    private IEnumerator SeleccionPorGestoRoutine(Button izquierdo, Button derecho)
+    {
+        Color colorBaseIzquierdo = izquierdo != null ? izquierdo.GetComponent<Image>().color : Color.white;
+        Color colorBaseDerecho = derecho != null ? derecho.GetComponent<Image>().color : Color.white;
+        float retenido = 0f;
+
+        while (true)
+        {
+            string poseActual = poseIdentifier != null ? poseIdentifier.PoseActualReconocida : null;
+
+            bool apuntaDerecho = poseActual == poseBotonDerecho && derecho != null && derecho.gameObject.activeInHierarchy && derecho.interactable;
+            bool apuntaIzquierdo = poseActual == poseBotonIzquierdo && izquierdo != null && izquierdo.gameObject.activeInHierarchy && izquierdo.interactable;
+
+            if (apuntaDerecho || apuntaIzquierdo)
+            {
+                retenido += Time.unscaledDeltaTime;
+                Button objetivo = apuntaDerecho ? derecho : izquierdo;
+                float progreso = Mathf.Clamp01(retenido / Mathf.Max(0.05f, segundosParaSeleccionarConGesto));
+                objetivo.GetComponent<Image>().color = Color.Lerp(apuntaDerecho ? colorBaseDerecho : colorBaseIzquierdo, Color.white, progreso * 0.6f);
+
+                if (retenido >= segundosParaSeleccionarConGesto)
+                {
+                    if (izquierdo != null) izquierdo.GetComponent<Image>().color = colorBaseIzquierdo;
+                    if (derecho != null) derecho.GetComponent<Image>().color = colorBaseDerecho;
+                    seleccionGestoCoroutine = null;
+                    objetivo.onClick.Invoke();
+                    yield break;
+                }
+            }
+            else
+            {
+                retenido = 0f;
+                if (izquierdo != null) izquierdo.GetComponent<Image>().color = colorBaseIzquierdo;
+                if (derecho != null) derecho.GetComponent<Image>().color = colorBaseDerecho;
+            }
+
+            yield return null;
+        }
     }
 
     internal void OpenCalibrationForRematch()
@@ -318,6 +403,7 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     // PoseMapperUI tiene su propio boton "VOLVER AL MENU" para volver aca (VolverAMenu()).
     private void OnClickCapturarPoses()
     {
+        DetenerSeleccionPorGesto();
         if (canvasGO != null) canvasGO.SetActive(false);
         if (kinectBridge != null) kinectBridge.OcultarPantallaJuego();
 
@@ -461,8 +547,13 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         subtituloFinal = CrearTexto(panelFinalRT, "SubtituloFinal", "Ya aprendiste todas las poses y quedaste calibrado.", 30, FontStyle.Italic, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(1500f, 60f), new Color(0.75f, 0.8f, 0.9f));
 
-        botonJugar = CrearBoton(panelFinalRT, "BotonJugar", "JUGAR", new Vector2(0.5f, 0.5f), new Vector2(0f, -100f), new Vector2(480f, 100f), new Color(0.2f, 0.65f, 0.3f));
-        botonJugar.onClick.AddListener(OnClickJugar);
+        CrearTexto(panelFinalRT, "HintGestoFinal", "Toca un boton, o levanta el brazo izquierdo o derecho para elegirlo.", 22, FontStyle.Italic, TextAnchor.MiddleCenter,
+            new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(1500f, 50f), new Color(0.55f, 0.6f, 0.65f));
+
+        botonVolverFinal = CrearBoton(panelFinalRT, "BotonVolverFinal", "VOLVER A PANTALLA PRINCIPAL", new Vector2(0.5f, 0.5f), new Vector2(-260f, -100f), new Vector2(460f, 100f), new Color(0.55f, 0.25f, 0.25f));
+        botonVolverFinal.onClick.AddListener(OnClickVolverPrincipal);
+
+        botonJugar = CrearBoton(panelFinalRT, "BotonJugar", "JUGAR", new Vector2(0.5f, 0.5f), new Vector2(260f, -100f), new Vector2(460f, 100f), new Color(0.2f, 0.65f, 0.3f));
 
         panelFinal.SetActive(false);
 
@@ -482,6 +573,9 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         CrearTexto(panelMenuRT, "SubtituloMenu", "¿Queres hacer el tutorial de calibracion antes de jugar?", 30, FontStyle.Italic, TextAnchor.MiddleCenter,
             new Vector2(0.5f, 0.5f), new Vector2(0f, 70f), new Vector2(1500f, 60f), new Color(0.75f, 0.8f, 0.9f));
 
+        CrearTexto(panelMenuRT, "HintGestoMenu", "Toca un boton, o levanta el brazo izquierdo o derecho para elegirlo.", 22, FontStyle.Italic, TextAnchor.MiddleCenter,
+            new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(1500f, 50f), new Color(0.55f, 0.6f, 0.65f));
+
         botonIniciarTutorial = CrearBoton(panelMenuRT, "BotonIniciarTutorial", "INICIAR TUTORIAL", new Vector2(0.5f, 0.5f), new Vector2(-260f, -80f), new Vector2(460f, 100f), new Color(0.2f, 0.65f, 0.3f));
         botonIniciarTutorial.onClick.AddListener(OnClickIniciarTutorial);
 
@@ -492,10 +586,9 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
         // Boton extra, para el desarrollador: abre la pantalla vieja de captura/edicion
         // de poses (PoseMapperUI) en vez de arrancar a jugar. No es para el jugador final,
         // pero no hay forma de distinguir usuarios asi que queda a la vista en el menu.
-        botonCapturarPoses = CrearBoton(panelMenuRT, "BotonCapturarPoses", "CAPTURAR POSES", new Vector2(0.5f, 0.5f), new Vector2(0f, -220f), new Vector2(460f, 80f), new Color(0.45f, 0.45f, 0.5f));
+        botonCapturarPoses = CrearBoton(panelMenuRT, "BotonCapturarPoses", "CAPTURAR POSES", new Vector2(0.5f, 0.5f), new Vector2(0f, -230f), new Vector2(340f, 55f), new Color(0.3f, 0.3f, 0.35f));
         botonCapturarPoses.onClick.AddListener(OnClickCapturarPoses);
 
-        var flow = FindObjectOfType<KinektroGameScene>();
         if (flow != null)
         {
             var back = CrearBoton(canvasRT, "Volver al menu", "VOLVER AL MENÚ", new Vector2(1f, 1f),

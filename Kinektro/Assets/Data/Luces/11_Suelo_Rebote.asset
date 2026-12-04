@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22f8cc3f40845adb523b6c352deb2ea, type: 3}
+  m_Name: 11_Suelo_Rebote
+  m_EditorClassIdentifier:
+  clave: luces_suelo_rebote
+  set: 1
+  pistas:
+  - grupo: Frente al escenario
+    focos:
+    - 1
+    - 2
+    movimiento: 2
+    cicloMovimiento: 8
+    retraso: 0
+    recorridoInverso: 0
+    colores:
+    - 3
+    - 0
+    - 7
+    tiemposPorColor: 6
+    duracionesDeColor: []
+    pulso: 1
+    intervaloPulso: 6
+    desfasePulso: 0
+    duracionPulso: 0.5
+  - grupo: Lado izquierdo
+    focos:
+    - 3
+    - 4
+    movimiento: 1
+    cicloMovimiento: 4
+    retraso: 2
+    recorridoInverso: 0
+    colores:
+    - 2
+    - 1
+    - 5
+    tiemposPorColor: 6
+    duracionesDeColor: []
+    pulso: 1
+    intervaloPulso: 6
+    desfasePulso: 0
+    duracionPulso: 0.5
+  - grupo: Lado derecho
+    focos:
+    - 5
+    - 6
+    movimiento: 1
+    cicloMovimiento: 4
+    retraso: 4
+    recorridoInverso: 0
+    colores:
+    - 6
+    - 4
+    - 3
+    tiemposPorColor: 6
+    duracionesDeColor: []
+    pulso: 1
+    intervaloPulso: 6
+    desfasePulso: 0
+    duracionPulso: 0.5

@@ -39,6 +39,16 @@ public static class DJPipelineRules
 {
     public const int MaxControlLevel = 10;
     public const int PointsPerPose = 100;
+    internal const int PointsPerComboStep = 100;
+
+    internal static bool SuperaUmbralDeResultado(int puntosDj, int notas, int posesLogradas, int posesAsignadas)
+    {
+        long maximoDj = PointsPerComboStep * (long)notas * (notas + 1L) / 2;
+        long maximo = maximoDj + PointsPerPose * (long)posesAsignadas;
+        long total = puntosDj + PointsPerPose * (long)posesLogradas;
+        // Comparación exacta con 45 %, sin redondear el resultado mostrado.
+        return maximo > 0 && total * 100 > maximo * 45;
+    }
 
     public static int ControlLevel(float normalizedValue) =>
         Mathf.RoundToInt(Mathf.Clamp01(normalizedValue) * MaxControlLevel);
@@ -95,6 +105,9 @@ public class PipelineNode
     [FormerlySerializedAs("tutorialLoopStep")]
     [Tooltip("Fase de la nota Loop dentro de la secuencia IN, OUT y FIN.")]
     public PipelineLoopStep loopStep;
+
+    [Tooltip("Luces al acertar la pose de esta nota. Vacio usa la rotacion automatica.")]
+    public ConfiguracionLuces configuracionLuces;
 
     [HideInInspector] public bool isSpawned = false;
     [HideInInspector] public bool isEvaluated = false;

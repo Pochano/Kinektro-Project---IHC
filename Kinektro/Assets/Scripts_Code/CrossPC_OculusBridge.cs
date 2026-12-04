@@ -34,6 +34,7 @@ using UnityEngine.UI;
 ///             PIPELINE_WINDOW_CLOSE|partida|cantidadRetos|puntosDJ
 ///     B -> A: PIPELINE_OPEN_ACK|partida, PIPELINE_RESULT|partida|reto|resultado,
 ///             PIPELINE_COMPLETE|partida o PIPELINE_CANCELLED|partida
+///     El resultado admite el sufijo opcional |efecto|canal|duracionMs sin cambiar el formato base.
 ///
 ///   PC B -> PC A, tutorial/calibracion (ver TutorialCalibracionJugadorB en la PC B):
 ///     JUGADOR_B_LISTO                 (el jugador B termino su tutorial de poses/calibracion y aprieto "JUGAR")
@@ -68,6 +69,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
     private const float PipelineRetrySeconds = 1f;
     private const float PipelineOpenTimeoutSeconds = 5f;
     private readonly Dictionary<int, string> pendingPoseMessages = new Dictionary<int, string>();
+    private readonly Dictionary<int, ConfiguracionLuces> lucesPorPose = new Dictionary<int, ConfiguracionLuces>();
     private long pipelineSession;
     private long lastPipelineSession;
     private int lastPoseId;
@@ -78,7 +80,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
     private float pipelineCloseStarted;
     public int PosesAssigned { get; private set; }
     public int PosesDone { get; private set; }
-    internal event Action PoseAcertada;
+    internal event Action<ConfiguracionLuces> PoseAcertada;
     public bool IsWaitingForPipelineResults => pipelineCloseMessage != null;
     public bool PipelineResultsIncomplete { get; private set; }
 
@@ -356,9 +358,9 @@ public class CrossPC_OculusBridge : MonoBehaviour
                 break;
 
             case "PIPELINE_RESULT":
-                if (IsCurrentPipeline(parts) && parts.Length == 4 &&
+                if ((parts.Length == 4 || parts.Length == 7) && IsCurrentPipeline(parts) &&
                     int.TryParse(parts[2], out int poseId) && int.TryParse(parts[3], out int result))
-                    HandlePipelineResult(poseId, result);
+                    HandlePipelineResult(poseId, result, EfectoPorPose.Leer(parts));
                 break;
 
             case "PIPELINE_COMPLETE":
@@ -484,6 +486,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
     public void StartPipelineSession()
     {
         ResetPipelineTransport();
+        djManager?.CancelarEfectosPorPose();
         PosesAssigned = 0;
         PosesDone = 0;
         PipelineResultsIncomplete = false;
@@ -495,13 +498,14 @@ public class CrossPC_OculusBridge : MonoBehaviour
         SendReliable($"PIPELINE_WINDOW_OPEN|{pipelineSession}");
     }
 
-    public void SendPipelineHit(DJControlTarget control)
+    public void SendPipelineHit(DJControlTarget control, ConfiguracionLuces luces = null)
     {
         if (pipelineSession == 0 || IsWaitingForPipelineResults) return;
 
         int poseId = ++lastPoseId;
         string message = $"PIPELINE_HIT|{pipelineSession}|{poseId}|{control}";
         pendingPoseMessages.Add(poseId, message);
+        if (luces != null) lucesPorPose.Add(poseId, luces);
         SendReliable(message);
     }
 
@@ -518,22 +522,26 @@ public class CrossPC_OculusBridge : MonoBehaviour
     {
         PipelineResultsIncomplete = IsWaitingForPipelineResults;
         ResetPipelineTransport();
+        djManager?.CancelarEfectosPorPose();
     }
 
     private bool IsCurrentPipeline(string[] parts) =>
         pipelineSession != 0 && parts.Length >= 2 && long.TryParse(parts[1], out long session) &&
         session == pipelineSession;
 
-    private void HandlePipelineResult(int poseId, int result)
+    private void HandlePipelineResult(int poseId, int result, EfectoPorPose efecto)
     {
         if (result < -1 || result > 1 || !pendingPoseMessages.Remove(poseId)) return;
 
+        lucesPorPose.Remove(poseId, out ConfiguracionLuces luces);
         pipelineOpenAcknowledged = true;
         if (result >= 0) PosesAssigned++;
+        if (result == 0) SonidosPartida.ReproducirFalla();
         if (result == 1)
         {
             PosesDone++;
-            PoseAcertada?.Invoke();
+            PoseAcertada?.Invoke(luces);
+            if (efecto.Tipo != EfectoPose.None) djManager?.AplicarEfectoPorPose(efecto);
         }
 
         if (!TryCompletePipeline())
@@ -581,6 +589,7 @@ public class CrossPC_OculusBridge : MonoBehaviour
         pipelineComplete = false;
         pipelineCloseMessage = null;
         pendingPoseMessages.Clear();
+        lucesPorPose.Clear();
     }
 
     private void SendReliable(string message)

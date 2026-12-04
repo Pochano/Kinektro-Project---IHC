@@ -18,8 +18,6 @@ public class KinektroGameScene : MonoBehaviour
     [SerializeField] private GameObject consoleTutorial;
     [SerializeField] private GameObject consoleTutorialCanvas;
     [SerializeField] private DJPipelineChart cooperativeChart;
-    [SerializeField] private LightPipelineController lightController;
-    [SerializeField] private LightPipelineChart cooperativeLightChart;
 
     private Action<string> send;
     private bool isVrHost;
@@ -72,7 +70,6 @@ public class KinektroGameScene : MonoBehaviour
                 vrBridge.RoundFlow = this;
                 send = vrBridge.SendRoundMessage;
                 if (cooperativeChart != null) evaluator.activeChart = cooperativeChart;
-                if (lightController != null && cooperativeLightChart != null) lightController.ActivarChart(cooperativeLightChart);
                 ConfigureInput(true);
             }
         }

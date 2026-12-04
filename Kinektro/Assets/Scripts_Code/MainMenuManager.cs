@@ -110,6 +110,7 @@ public class MainMenuManager : MonoBehaviour
         status = AddText(hostAddress != null
             ? $"IPv4 que debe ingresar el jugador 2\n{hostAddress}"
             : "Conecta esta PC a la red local para mostrar su IPv4.", 53, 26);
+        AddButton("Jugar solo", -35, () => Load(KinektroRole.Unselected, "Escena_3"));
         AddButton("Volver", -105, ShowHome);
         matchCancellation = new CancellationTokenSource();
         matchRole = KinektroRole.GameVr;
@@ -173,6 +174,8 @@ public class MainMenuManager : MonoBehaviour
     private void SetMenuMode(bool vr)
     {
         usingVrControllers = vr;
+        if (vr) SonidosPartida.IniciarBateria();
+        else SonidosPartida.DetenerBateria();
         menuCanvas.enabled = vr;
         if (!vr && desktopCanvas == null)
         {
@@ -207,6 +210,7 @@ public class MainMenuManager : MonoBehaviour
     private void Load(KinektroRole role, string scene, IPAddress peer = null)
     {
         CancelMatch();
+        SonidosPartida.DetenerBateria();
         KinektroSession.Select(role, peer);
         SceneManager.LoadScene(scene);
     }

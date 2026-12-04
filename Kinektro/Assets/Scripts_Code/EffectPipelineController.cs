@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// Hace lo mismo que LightPipelineController pero con los efectos de audio que ya existen
+// Version para efectos de audio del mismo concepto que ControlLucesEscena aplica a las luces
 // en la consola (FXSelector: 1=Reverb, 2=Delay, 3=Distortion, 4=LowPass, 5=Flanger). Cada
 // vez que el Jugador B acierta una pose del Kinect (mismo evento PoseAcertada que ya usan
 // las luces), se arma y activa un efecto al azar en el canal que realmente se esta
@@ -29,15 +29,17 @@ public sealed class EffectPipelineController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (puente != null) puente.PoseAcertada += DispararEfectoAleatorio;
+        if (puente != null) puente.PoseAcertada += AlAcertarPose;
     }
 
     private void OnDisable()
     {
-        if (puente != null) puente.PoseAcertada -= DispararEfectoAleatorio;
+        if (puente != null) puente.PoseAcertada -= AlAcertarPose;
     }
 
-    private void DispararEfectoAleatorio()
+    // El parametro ConfiguracionLuces (del nuevo sistema de luces, ControlLucesEscena) no se
+    // usa aqui: el efecto de audio reacciona igual sin importar que configuracion de luces se haya mandado.
+    private void AlAcertarPose(ConfiguracionLuces configuracionLuces)
     {
         if (puente == null || Random.value > probabilidad) return;
 
