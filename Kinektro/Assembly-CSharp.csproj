@@ -139,6 +139,7 @@
     <Compile Include="Assets\Scripts_Code\DJPracticeTutorial.cs" />
     <Compile Include="Assets\Scripts_Code\VinylDataImporter.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\AnchorVisuals.cs" />
+    <Compile Include="Assets\Scripts_Code\EffectPipelineController.cs" />
     <Compile Include="Assets\KinectUDP\PoseRecorder.cs" />
   </ItemGroup>
   <ItemGroup>
