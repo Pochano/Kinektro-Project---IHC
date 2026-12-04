@@ -673,7 +673,7 @@ public class DJPipelineEvaluator : MonoBehaviour
             if (songTimer > node.targetTime + node.timeWindow)
             {
                 node.isEvaluated = true;
-                ApplyChartAction(node, hit: false);
+                ApplyChartAction(node, hit: false, actionTime: songTimer);
                 OnNodeMissed(node);
             }
             else if (songTimer >= (UsaVinilosOficiales && DJPipelineRules.EsVinilo(node.targetControl)
@@ -714,7 +714,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         ActualizarColorPorValorActual(note);
     }
 
-    private void ApplyChartAction(PipelineNode note, bool hit)
+    private void ApplyChartAction(PipelineNode note, bool hit, float actionTime)
     {
         if (UsaVinilosOficiales)
         {
@@ -723,12 +723,21 @@ public class DJPipelineEvaluator : MonoBehaviour
                 vinilosOficiales.Forzar(note);
                 vinilosOficiales.ActualizarAudio(songTimer);
             }
+            int canal = DJPipelineRules.Canal(note.targetControl);
             if ((note.targetControl == DJControlTarget.LoopToggle_Ch1 || note.targetControl == DJControlTarget.LoopToggle_Ch2) &&
                 (hit || note.loopStep == PipelineLoopStep.Exit))
-                djManager.AplicarLoopOficial(DJPipelineRules.Canal(note.targetControl), note.loopStep);
-            if (!hit && note.targetControl == DJControlTarget.ResetTempo_Ch2 &&
-                FindMappedControl(DJControlTarget.TempoFader_Ch2) is VR_Fader tempoCh2)
-                tempoCh2.ResetFaderToDefault();
+            {
+                float marcador = note.loopStep == PipelineLoopStep.Exit ? actionTime : note.targetTime;
+                djManager.AplicarLoopOficial(canal, note.loopStep, vinilosOficiales.PosicionPrevistaMs(canal, marcador));
+            }
+            if (note.targetControl == DJControlTarget.ResetTempo_Ch1 || note.targetControl == DJControlTarget.ResetTempo_Ch2)
+            {
+                DJControlTarget controlTempo = canal == 1 ? DJControlTarget.TempoFader_Ch1 : DJControlTarget.TempoFader_Ch2;
+                if (!hit && FindMappedControl(controlTempo) is VR_Fader fader)
+                    fader.ResetFaderToDefault();
+                djManager.SincronizarViniloOficial(canal, vinilosOficiales.PosicionPrevistaMs(canal, actionTime));
+            }
+            return;
         }
         if (note.targetControl == DJControlTarget.LoopToggle_Ch1 && note.loopStep != PipelineLoopStep.None &&
             (InPractice || hit || note.loopStep == PipelineLoopStep.Exit))
@@ -749,7 +758,8 @@ public class DJPipelineEvaluator : MonoBehaviour
         {
             if (node.isEvaluated) continue;
             node.isEvaluated = true;
-            if (UsaVinilosOficiales && DJPipelineRules.EsVinilo(node.targetControl)) ApplyChartAction(node, hit: false);
+            if (UsaVinilosOficiales && DJPipelineRules.EsVinilo(node.targetControl))
+                ApplyChartAction(node, hit: false, actionTime: songTimer);
             OnNodeMissed(node);
         }
         CheckChartFinished(force: true);
@@ -858,7 +868,7 @@ public class DJPipelineEvaluator : MonoBehaviour
                 if (timeValid && levelValid)
                 {
                     node.isEvaluated = true;
-                    ApplyChartAction(node, hit: true);
+                    ApplyChartAction(node, hit: true, actionTime: inputTime);
                     OnNodeHit(node, playerLevel);
                     return;
                 }
