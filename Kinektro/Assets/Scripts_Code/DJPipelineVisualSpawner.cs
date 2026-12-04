@@ -53,15 +53,17 @@ public class DJPipelineVisualSpawner : MonoBehaviour
         {
             PipelineNode node = nodes[i];
 
-            if (!node.isSpawned && !node.isEvaluated && evaluator.CanShowNote(node) && currentTime >= node.targetTime - leadTime)
+            float anticipacion = evaluator.AnticipacionVisual(node, leadTime);
+            if (!node.isSpawned && !node.isEvaluated && evaluator.CanShowNote(node) &&
+                currentTime >= evaluator.InicioVentana(node) - anticipacion)
             {
                 node.isSpawned = true;
-                SpawnNodeVisual(node);
+                SpawnNodeVisual(node, anticipacion);
             }
         }
     }
 
-    private void SpawnNodeVisual(PipelineNode node)
+    private void SpawnNodeVisual(PipelineNode node, float anticipacion)
     {
         if (laneNotePrefab == null || notesContainer == null) return;
 
@@ -70,7 +72,7 @@ public class DJPipelineVisualSpawner : MonoBehaviour
         PipelineLaneNoteUI noteObj = Instantiate(laneNotePrefab, notesContainer);
         Vector2 startPos = laneSpawnPoint != null ? laneSpawnPoint.anchoredPosition : new Vector2(400f, 0f);
 
-        noteObj.Initialize(node, visual, leadTime, startPos, laneHitZone);
+        noteObj.Initialize(node, visual, anticipacion, startPos, laneHitZone);
         activeLaneNotes.Add(noteObj);
     }
 

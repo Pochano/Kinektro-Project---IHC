@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class ShelfManager : MonoBehaviour
 {
@@ -52,8 +53,50 @@ public class ShelfManager : MonoBehaviour
         AutoSpawnNextVinyl(metadataIndex);
     }
 
+    internal bool PuedePrepararViniloPipeline => vinylPrefab != null && socketTriggers.Length > 2 && socketTriggers[2] != null;
+
+    internal VinylData CrearViniloPipeline(VinylMetadata metadata, bool enBase)
+    {
+        if (!PuedePrepararViniloPipeline || metadata == null) return null;
+        ShelfSocketTrigger baseTres = socketTriggers[2];
+        if (enBase && baseTres.currentVinylInSocket != null)
+        {
+            var discoAnterior = baseTres.currentVinylInSocket.GetComponent<VinylData>();
+            if (discoAnterior != null) RetirarViniloPipeline(discoAnterior);
+        }
+
+        var disco = Instantiate(vinylPrefab).GetComponent<VinylData>();
+        disco.metadata = metadata;
+        disco.trackID = vinylMetadatas != null ? System.Array.IndexOf(vinylMetadatas, metadata) + 1 : 0;
+        disco.ApplyCoverArt();
+        if (vinylReferenceTransform != null) disco.transform.localScale = vinylReferenceTransform.lossyScale;
+        if (enBase) baseTres.SnapVinylToSocket(disco.gameObject, disco);
+        return disco;
+    }
+
+    internal void DesocuparBasePipeline(VinylData disco)
+    {
+        foreach (ShelfSocketTrigger socket in socketTriggers)
+        {
+            if (socket == null || socket.currentVinylInSocket != disco.gameObject) continue;
+            socket.currentVinylInSocket = null;
+            socket.lastPlacedTime = 0f;
+        }
+    }
+
+    internal void RetirarViniloPipeline(VinylData disco)
+    {
+        if (disco == null) return;
+        DesocuparBasePipeline(disco);
+        if (disco.TryGetComponent(out XRGrabInteractable agarre) && agarre.isSelected)
+            agarre.interactionManager?.CancelInteractableSelection((IXRSelectInteractable)agarre);
+        disco.gameObject.SetActive(false);
+        Destroy(disco.gameObject);
+    }
+
     private void AutoSpawnNextVinyl(int metadataIndex)
     {
+        if (DJPipelineEvaluator.Instance?.UsaVinilosOficiales == true) return;
         int targetSocketIndex = -1;
 
         // 1. Buscar socket vacío

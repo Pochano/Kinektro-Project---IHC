@@ -15,6 +15,7 @@ public class PipelineLaneNoteUI : MonoBehaviour
     private RectTransform containerRect;
     private Vector2 spawnPos;
     private Vector2 hitZoneRightEdge;
+    private Vector2 hitZoneCenter;
     private Vector2 hitZoneLeftEdge;
     private float fastApproachSpeed;
     private float leftExitBoundary;
@@ -46,7 +47,8 @@ public class PipelineLaneNoteUI : MonoBehaviour
                 PipelineLoopStep.In => "IN",
                 PipelineLoopStep.Out => "OUT",
                 PipelineLoopStep.Exit => "FIN",
-                _ => DJPipelineRules.IsDiscrete(node.targetControl) ? "ACT" : node.targetLevel.ToString()
+                _ => DJPipelineRules.EsVinilo(node.targetControl) ? "VINILO" :
+                    DJPipelineRules.IsDiscrete(node.targetControl) ? "ACT" : node.targetLevel.ToString()
             };
         }
 
@@ -54,6 +56,7 @@ public class PipelineLaneNoteUI : MonoBehaviour
         float zoneHalfWidth = hitZoneRect != null ? (hitZoneRect.rect.width * 0.5f) : 50f;
         float noteHalfWidth = rectTransform != null ? (rectTransform.rect.width * 0.5f) : 25f;
 
+        hitZoneCenter = hitCenter;
         hitZoneRightEdge = new Vector2(hitCenter.x + zoneHalfWidth + noteHalfWidth, hitCenter.y);
         hitZoneLeftEdge = new Vector2(hitCenter.x - zoneHalfWidth - noteHalfWidth, hitCenter.y);
 
@@ -71,19 +74,26 @@ public class PipelineLaneNoteUI : MonoBehaviour
         if (DJPipelineEvaluator.Instance == null) return;
 
         float currentTime = DJPipelineEvaluator.Instance.CurrentSongTime;
-        float windowStart = node.targetTime;
-        float windowEnd = node.targetTime + node.timeWindow;
+        float windowStart = DJPipelineEvaluator.Instance.InicioVentana(node);
+        float windowEnd = node.FinVentana;
 
         if (!isResolved && currentTime < windowStart)
         {
             float timeRemaining = windowStart - currentTime;
-            float progress = 1f - Mathf.Clamp01(timeRemaining / leadTime);
+            float progress = 1f - Mathf.Clamp01(timeRemaining / Mathf.Max(0.001f, leadTime));
             rectTransform.anchoredPosition = Vector2.Lerp(spawnPos, hitZoneRightEdge, progress);
         }
-        else if (!isResolved && currentTime <= windowEnd && node.timeWindow > 0f)
+        else if (!isResolved && currentTime <= windowEnd)
         {
-            float windowProgress = (currentTime - windowStart) / node.timeWindow;
-            rectTransform.anchoredPosition = Vector2.Lerp(hitZoneRightEdge, hitZoneLeftEdge, windowProgress);
+            if (DJPipelineEvaluator.Instance.UsaVinilosOficiales)
+            {
+                rectTransform.anchoredPosition = currentTime < node.targetTime
+                    ? Vector2.Lerp(hitZoneRightEdge, hitZoneCenter, Mathf.InverseLerp(windowStart, node.targetTime, currentTime))
+                    : Vector2.Lerp(hitZoneCenter, hitZoneLeftEdge, Mathf.InverseLerp(node.targetTime, windowEnd, currentTime));
+            }
+            else
+                rectTransform.anchoredPosition = Vector2.Lerp(hitZoneRightEdge, hitZoneLeftEdge,
+                    Mathf.InverseLerp(windowStart, windowEnd, currentTime));
         }
         else
         {

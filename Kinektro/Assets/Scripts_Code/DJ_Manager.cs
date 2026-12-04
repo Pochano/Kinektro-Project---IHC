@@ -52,6 +52,7 @@ public class DJ_Manager : MonoBehaviour
     private bool fixedPipelineClock;
     private bool allowPipelineTempo;
     private int pipelineLoopOffsetMs;
+    private bool detenerTrasEfectos;
 
     private bool IsFixedClockChannel(int channel) => fixedPipelineClock && channel == pipelineReferenceChannel;
 
@@ -60,6 +61,8 @@ public class DJ_Manager : MonoBehaviour
 
     internal void ResetConsoleForCoopRound()
     {
+        detenerTrasEfectos = false;
+        CancelarEfectosPorPose();
         EndPipelineReference();
         StopSong(1);
         StopSong(2);
@@ -97,7 +100,15 @@ public class DJ_Manager : MonoBehaviour
         ProcessLoop(1, songInstanceCh1, loopStateCh1 == LoopState.Active, loopStartMsCh1, loopEndMsCh1);
         ProcessLoop(2, songInstanceCh2, loopStateCh2 == LoopState.Active, loopStartMsCh2, loopEndMsCh2);
         RevertirEfectosVencidos();
+        if (detenerTrasEfectos && !efectosPorPose[0].Activo && !efectosPorPose[1].Activo)
+        {
+            detenerTrasEfectos = false;
+            StopSong(1);
+            StopSong(2);
+        }
     }
+
+    internal void CerrarAudioOficial() => detenerTrasEfectos = true;
 
     private void ProcessLoop(int channel, FMOD.Studio.EventInstance instance, bool isLoopActive, int startMs, int endMs)
     {
@@ -160,6 +171,40 @@ public class DJ_Manager : MonoBehaviour
         if (songInstanceCh1.setTimelinePosition(chartPositionMs) != FMOD.RESULT.OK) return;
         RuntimeManager.StudioSystem.flushCommands();
         pipelineLoopOffsetMs = 0;
+    }
+
+    internal void AplicarLoopOficial(int canal, PipelineLoopStep paso)
+    {
+        var plato = canal == 1 ? deckChannel1 : deckChannel2;
+        if (paso == PipelineLoopStep.None)
+        {
+            plato?.deckController?.UpdateLoopButtonVisual(HandleLoopButton(canal));
+            return;
+        }
+        if (paso == PipelineLoopStep.Exit)
+        {
+            ClearLoop(canal);
+            plato?.deckController?.UpdateLoopButtonVisual(LoopState.Off);
+            return;
+        }
+
+        var instancia = GetSongInstance(canal);
+        if (!instancia.isValid() || instancia.getTimelinePosition(out int posicion) != FMOD.RESULT.OK) return;
+        ref LoopState estado = ref (canal == 1 ? ref loopStateCh1 : ref loopStateCh2);
+        ref int inicio = ref (canal == 1 ? ref loopStartMsCh1 : ref loopStartMsCh2);
+        ref int fin = ref (canal == 1 ? ref loopEndMsCh1 : ref loopEndMsCh2);
+        if (paso == PipelineLoopStep.In)
+        {
+            inicio = posicion;
+            fin = -1;
+            estado = LoopState.RecordingIn;
+        }
+        else if (estado == LoopState.RecordingIn && posicion > inicio)
+        {
+            fin = posicion;
+            estado = LoopState.Active;
+        }
+        plato?.deckController?.UpdateLoopButtonVisual(estado);
     }
 
     public LoopState HandleLoopButton(int channel)
@@ -412,7 +457,40 @@ public class DJ_Manager : MonoBehaviour
         if (!IsFixedClockChannel(channel)) PlaySong(channel, songIndex, restart: false);
     }
 
-    private void PlaySong(int channel, int songIndex, bool restart, EventReference track = default)
+    internal bool HayViniloSonandoPipeline(int canal) => GetSongInstance(canal).isValid();
+
+    internal void ReanudarViniloPipeline(int canal)
+    {
+        var instancia = GetSongInstance(canal);
+        if (instancia.isValid()) instancia.setPaused(false);
+    }
+
+    internal void ReproducirViniloPipeline(int canal, int indice, EventReference pista, float origen, float retraso)
+    {
+        float velocidad = canal == 1 ? currentCh1Pitch : currentCh2Pitch;
+        int posicion = Mathf.RoundToInt((origen + retraso * velocidad) * 1000f);
+        PlaySong(canal, indice, restart: true, track: pista, posicionInicialMs: posicion, reiniciarPerillas: false);
+        var plato = canal == 1 ? deckChannel1 : deckChannel2;
+        plato?.deckController?.NotifyPipelinePlaybackStarted();
+        EfectoPorPose pendiente = efectosEnEsperaDeVinilo[canal - 1];
+        efectosEnEsperaDeVinilo[canal - 1] = default;
+        if (pendiente.Tipo != EfectoPose.None) AplicarEfectoPorPose(pendiente);
+    }
+
+    private static void ComenzarPista(FMOD.Studio.EventInstance instancia, int posicionInicialMs)
+    {
+        if (posicionInicialMs > 0)
+        {
+            if (instancia.getDescription(out var evento) == FMOD.RESULT.OK &&
+                evento.getLength(out int duracion) == FMOD.RESULT.OK && duracion > 0)
+                posicionInicialMs = Mathf.Min(posicionInicialMs, duracion - 1);
+            instancia.setTimelinePosition(posicionInicialMs);
+        }
+        instancia.start();
+    }
+
+    private void PlaySong(int channel, int songIndex, bool restart, EventReference track = default,
+        int posicionInicialMs = 0, bool reiniciarPerillas = true)
     {
         if (track.IsNull)
         {
@@ -441,8 +519,8 @@ public class DJ_Manager : MonoBehaviour
             currentSongIndexCh1 = songIndex;
             songInstanceCh1 = RuntimeManager.CreateInstance(track);
             songInstanceCh1.setPitch(currentCh1Pitch);
-            songInstanceCh1.start();
-            ResetAllKnobs();
+            ComenzarPista(songInstanceCh1, posicionInicialMs);
+            if (reiniciarPerillas) ResetAllKnobs();
         }
         else if (channel == 2)
         {
@@ -456,7 +534,7 @@ public class DJ_Manager : MonoBehaviour
             currentSongIndexCh2 = songIndex;
             songInstanceCh2 = RuntimeManager.CreateInstance(track);
             songInstanceCh2.setPitch(currentCh2Pitch);
-            songInstanceCh2.start();
+            ComenzarPista(songInstanceCh2, posicionInicialMs);
         }
 
         UpdateAudioOutputVolumes();
@@ -691,6 +769,16 @@ public class DJ_Manager : MonoBehaviour
 
     private readonly EfectoTemporal[] efectosPorPose = { new EfectoTemporal(), new EfectoTemporal() };
 
+    private readonly EfectoPorPose[] efectosEnEsperaDeVinilo = new EfectoPorPose[2];
+
+    internal void RecibirEfectoOficial(EfectoPorPose efecto)
+    {
+        if (DJPipelineEvaluator.Instance?.EsperaViniloProgramado(efecto.Canal) == true)
+            efectosEnEsperaDeVinilo[efecto.Canal - 1] = efecto;
+        else
+            AplicarEfectoPorPose(efecto);
+    }
+
     internal bool AplicarEfectoPorPose(EfectoPorPose efecto)
     {
         EfectoTemporal temporal = ObtenerEfectoTemporal(efecto.Canal);
@@ -728,6 +816,7 @@ public class DJ_Manager : MonoBehaviour
 
     internal void CancelarEfectosPorPose()
     {
+        System.Array.Clear(efectosEnEsperaDeVinilo, 0, efectosEnEsperaDeVinilo.Length);
         foreach (EfectoTemporal temporal in efectosPorPose)
             RestaurarEfectoPorPose(temporal);
     }

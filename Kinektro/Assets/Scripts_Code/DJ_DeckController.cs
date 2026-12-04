@@ -71,7 +71,10 @@ public class DJ_DeckController : MonoBehaviour
 
         if (!isPlaying)
         {
-            djManager.PlaySong(channelNumber, songToPlay);
+            if (DJPipelineEvaluator.Instance?.UsaVinilosOficiales == true)
+                djManager.ReanudarViniloPipeline(channelNumber);
+            else
+                djManager.PlaySong(channelNumber, songToPlay);
             isPlaying = true;
         }
         else
@@ -108,7 +111,8 @@ public class DJ_DeckController : MonoBehaviour
     public void OnLoopButtonPressed()
     {
         // A locked chart drives the loop from its IN, OUT and FIN notes.
-        if (djManager == null || DJPipelineEvaluator.Instance?.InPractice == true || TransportControlsLocked()) return;
+        if (djManager == null || DJPipelineEvaluator.Instance?.InPractice == true ||
+            DJPipelineEvaluator.Instance?.UsaVinilosOficiales == true || TransportControlsLocked()) return;
 
         DJ_Manager.LoopState currentLoopState = djManager.HandleLoopButton(channelNumber);
         UpdateLoopButtonVisual(currentLoopState);
@@ -123,13 +127,15 @@ public class DJ_DeckController : MonoBehaviour
     private bool TransportControlsLocked()
     {
         var evaluator = DJPipelineEvaluator.Instance;
+        if (evaluator?.UsaVinilosOficiales == true &&
+            (!djManager.HayViniloSonandoPipeline(channelNumber) || evaluator.EsperaViniloProgramado(channelNumber))) return true;
         if (djManager.IsChartReferenceTransportLocked(channelNumber) || evaluator?.CoopCountdownPending == true)
             return true;
         return evaluator != null && evaluator.InPractice &&
             (evaluator.PracticeControlsLocked || channelNumber != evaluator.activeChart.referenceChannel);
     }
 
-    private void UpdateLoopButtonVisual(DJ_Manager.LoopState state)
+    internal void UpdateLoopButtonVisual(DJ_Manager.LoopState state)
     {
         if (loopButtonRenderer == null) return;
 

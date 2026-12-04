@@ -3567,7 +3567,7 @@ MonoBehaviour:
   xrRig: {fileID: 399900001}
   consoleTutorial: {fileID: 531509603}
   consoleTutorialCanvas: {fileID: 0}
-  cooperativeChart: {fileID: 11400000, guid: 46715222f87a4bcb81577ceed977f08e, type: 2}
+  gameplayChart: {fileID: 11400000, guid: 63299dbddb2c50b9861f9d2218a95821, type: 2}
 --- !u!1 &399900020
 GameObject:
   m_ObjectHideFlags: 0
@@ -3651,6 +3651,21 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 2
   m_PresetInfoIsWorld: 1
+--- !u!114 &428519922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863385650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb5e2a1d2d8f48f3a65aad86c14f82ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  puente: {fileID: 0}
+  duracionEfecto: 2.5
+  probabilidad: 0.5
 --- !u!1001 &441087506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6858,7 +6873,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &710207609
 Transform:
   m_ObjectHideFlags: 0
@@ -10042,7 +10057,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1033463352
 Transform:
   m_ObjectHideFlags: 0
@@ -10227,8 +10242,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   djManager: {fileID: 751242120}
-  activeChart: {fileID: 11400000, guid: 46715222f87a4bcb81577ceed977f08e, type: 2}
+  activeChart: {fileID: 11400000, guid: 63299dbddb2c50b9861f9d2218a95821, type: 2}
   bridge: {fileID: 1863385651}
+  bibliotecaPipeline: {fileID: 2112029342}
   mapeoControlAObjeto:
   - control: 1
     objetoControl: {fileID: 6663213866967774200}
@@ -14859,6 +14875,9 @@ MonoBehaviour:
   segundosDeConfirmacion: 0.8
   nombrePoseCalibNeutral: neutro
   nombrePoseCalibExtrema: BrazosArriba
+  poseBotonDerecho: DerechaArriba
+  poseBotonIzquierdo: IzquierdaArriba
+  segundosParaSeleccionarConGesto: 1
 --- !u!4 &1453734078
 Transform:
   m_ObjectHideFlags: 0
@@ -15355,13 +15374,14 @@ MonoBehaviour:
   buttonMesh: {fileID: 277742014}
   pushAxis: 0
   pushDistance: 0.005
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 277742012}
   offColor: {r: 1, g: 1, b: 1, a: 1}
   inColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   activeColor: {r: 0, g: 1, b: 0, a: 1}
   avisoColor: {r: 1, g: 0.08, b: 0.08, a: 1}
   resaltadoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   pipelineTarget: 0
+  roundStartEvaluator: {fileID: 1068681987}
 --- !u!4 &1491314046
 Transform:
   m_ObjectHideFlags: 0
@@ -19802,7 +19822,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1863385650}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59887f77505f769418b51f2f4142bcf2, type: 3}
   m_Name: 
@@ -22027,7 +22047,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -1.4847598, y: 0.6968981, z: 1.3125}
-  m_LocalScale: {x: 125, y: 130, z: 130}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1385619889}
@@ -22318,7 +22338,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: 0, y: 0.6968981, z: 2.21212}
-  m_LocalScale: {x: 120, y: 115, z: 120}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1086021789}
@@ -24218,7 +24238,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: 1.4847599, y: 0.6968979, z: 1.3125}
-  m_LocalScale: {x: 125, y: 130, z: 130}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1236456703}
@@ -24381,7 +24401,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -0.472458, y: 0.6968981, z: 1.4976196}
-  m_LocalScale: {x: 115, y: 120, z: 120}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 33566455}
@@ -24636,7 +24656,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: 0.472458, y: 0.6968981, z: 1.4976196}
-  m_LocalScale: {x: 115, y: 120, z: 120}
+  m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2028090193}
@@ -28092,18 +28112,3 @@ SceneRoots:
   - {fileID: 515248057}
   - {fileID: 197687784}
   - {fileID: 315305594}
---- !u!114 &428519922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863385650}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb5e2a1d2d8f48f3a65aad86c14f82ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  puente: {fileID: 0}
-  duracionEfecto: 2.5
-  probabilidad: 0.5

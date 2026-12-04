@@ -1,0 +1,917 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c795e00d0b1b7149ad5e8487b38bb5a, type: 3}
+  m_Name: Pipeline_Juego_Oficial
+  m_EditorClassIdentifier: 
+  trackName: Pipeline Juego Oficial
+  pipelineOficial: 1
+  referenceEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  referenceChannel: 1
+  lockReferenceTransport: 0
+  allowReferenceTempo: 1
+  roundEndTime: 217.083
+  nodes:
+  - targetTime: 3
+    targetControl: 11
+    targetLevel: 0
+    levelTolerance: 0
+    timeWindow: 2
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0
+    vinilo:
+      cancion: {fileID: 11400000, guid: 5b6daa272e17aff4a8e67c4c0273f5b8, type: 2}
+      anticipacion: 3
+      entradaEnMezcla: 5
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0
+      ventana: 2
+      luzAlAcertar: {fileID: 11400000, guid: 541881a4a39452b18aca9732783700f3, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 8.58
+    targetControl: 3
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 14.87
+    targetControl: 3
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 22.13
+    targetControl: 4
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: DerechaArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: e86d27a16afd5c9893891c634ea10780, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 26
+    targetControl: 4
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 33.74
+    targetControl: 5
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 37.61
+    targetControl: 5
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: IzquierdaArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: bb63c40c441958d3bae8edbaed41125a, type: 2}
+      efectoAlAcertar: 1
+      canalEfecto: 1
+      duracionEfecto: 1.15
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 43.9
+    targetControl: 6
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 47.77
+    targetControl: 6
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 51.64
+    targetControl: 5
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 54.38
+    targetControl: 5
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 56.32
+    targetControl: 1
+    targetLevel: 6
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: 1fd3b31e9fe2554e89b9780b9b92426d, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 58.74
+    targetControl: 1
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 68
+    targetControl: 22
+    targetLevel: 0
+    levelTolerance: 0
+    timeWindow: 2
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0
+    vinilo:
+      cancion: {fileID: 11400000, guid: 00cca38b3b36cc4449c1d43080170dbc, type: 2}
+      anticipacion: 4
+      entradaEnMezcla: 70
+      inicioEnCancion: 45
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0.5
+      ventana: 2
+      luzAlAcertar: {fileID: 11400000, guid: b6475f434bb054e7acf4c4d269aadd31, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 72
+    targetControl: 23
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 2
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0
+    vinilo:
+      cancion: {fileID: 11400000, guid: b986f19011c93e444a49dad406fe37aa, type: 2}
+      anticipacion: 4
+      entradaEnMezcla: 130
+      inicioEnCancion: 179
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 76.23
+    targetControl: 14
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 79.5
+    targetControl: 14
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 84.74
+    targetControl: 16
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: IzquierdaArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: 690f24108e0554b387d3a7e6ad996038, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 2
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 89.95
+    targetControl: 16
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 95.19
+    targetControl: 12
+    targetLevel: 6
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 98.42
+    targetControl: 12
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 103
+    targetControl: 17
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: DerechaArriba
+      esperaAntes: 0.35
+      ventana: 2.4
+      luzAlAcertar: {fileID: 11400000, guid: f37324df15055237a61cc77542871925, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 2
+      duracionEfecto: 0.25
+    - pose: IzquierdaArriba
+      esperaAntes: 0.55
+      ventana: 2.4
+      luzAlAcertar: {fileID: 11400000, guid: 0a4a4cb697525b5e936a3dda5f85e24b, type: 2}
+      efectoAlAcertar: 5
+      canalEfecto: 2
+      duracionEfecto: 1.15
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 106.91
+    targetControl: 17
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 110.18
+    targetControl: 15
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 113.42
+    targetControl: 15
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 119.94
+    targetControl: 12
+    targetLevel: 6
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 0}
+      efectoAlAcertar: 2
+      canalEfecto: 2
+      duracionEfecto: 1.1
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 122.55
+    targetControl: 12
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 128
+    targetControl: 11
+    targetLevel: 0
+    levelTolerance: 0
+    timeWindow: 2
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0
+    vinilo:
+      cancion: {fileID: 11400000, guid: b986f19011c93e444a49dad406fe37aa, type: 2}
+      anticipacion: 4
+      entradaEnMezcla: 130
+      inicioEnCancion: 179
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0.5
+      ventana: 2
+      luzAlAcertar: {fileID: 11400000, guid: 4a172e1ae4aa5a8f8cbb67acb52a2cdf, type: 2}
+      efectoAlAcertar: 1
+      canalEfecto: 1
+      duracionEfecto: 2.5
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 132
+    targetControl: 23
+    targetLevel: 0
+    levelTolerance: 0
+    timeWindow: 2
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0
+    vinilo:
+      cancion: {fileID: 11400000, guid: b986f19011c93e444a49dad406fe37aa, type: 2}
+      anticipacion: 4
+      entradaEnMezcla: 130
+      inicioEnCancion: 179
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 136.38
+    targetControl: 4
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 139.53
+    targetControl: 4
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: DerechaArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: 51c3979f31bc5c3fbdc6a8be72453a95, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 142.69
+    targetControl: 3
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 147.74
+    targetControl: 3
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 150.26
+    targetControl: 6
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: BrazosArribaDerecha
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: bb63c40c441958d3bae8edbaed41125a, type: 2}
+      efectoAlAcertar: 1
+      canalEfecto: 1
+      duracionEfecto: 1.2
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 153.42
+    targetControl: 6
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 161.64
+    targetControl: 6
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 166.69
+    targetControl: 6
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 178.06
+    targetControl: 4
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: b6475f434bb054e7acf4c4d269aadd31, type: 2}
+      efectoAlAcertar: 1
+      canalEfecto: 1
+      duracionEfecto: 1.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 181.85
+    targetControl: 4
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 183.74
+    targetControl: 1
+    targetLevel: 6
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 187.53
+    targetControl: 1
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 191.32
+    targetControl: 5
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: RodillaIzquierdaArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: bdd56e4e0ecb5e388367e382c2af58b8, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 193.85
+    targetControl: 5
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 196.37
+    targetControl: 6
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 199.53
+    targetControl: 6
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 202.69
+    targetControl: 4
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 204.58
+    targetControl: 4
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 207.75
+    targetControl: 1
+    targetLevel: 6
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect:
+    - pose: BrazosArriba
+      esperaAntes: 0.35
+      ventana: 2.3
+      luzAlAcertar: {fileID: 11400000, guid: a0a24221e1555b60891af220dffac9e0, type: 2}
+      efectoAlAcertar: 0
+      canalEfecto: 1
+      duracionEfecto: 0.25
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 213.43
+    targetControl: 1
+    targetLevel: 5
+    levelTolerance: 0
+    timeWindow: 0.8
+    loopStep: 0
+    configuracionLuces: {fileID: 0}
+    toleranciaAntes: 0.22
+    vinilo:
+      cancion: {fileID: 0}
+      anticipacion: 3
+      entradaEnMezcla: 0
+      inicioEnCancion: 0
+    pasosKinect: []
+    isSpawned: 0
+    isEvaluated: 0

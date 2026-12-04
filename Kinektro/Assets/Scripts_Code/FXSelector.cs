@@ -26,6 +26,7 @@ public class FXSelector : MonoBehaviour
 
     public void ToggleFXChannel()
     {
+        if (DJPipelineEvaluator.Instance?.activeChart?.pipelineOficial == true) return;
         isActive = !isActive;
 
         if (isActive)
@@ -75,6 +76,7 @@ public class FXSelector : MonoBehaviour
 
     public void SelectEffect(int buttonSlot)
     {
+        if (DJPipelineEvaluator.Instance?.activeChart?.pipelineOficial == true) return;
         if (fxButtons != null)
         {
             for (int i = 0; i < fxButtons.Length; i++)
@@ -109,6 +111,7 @@ public class FXSelector : MonoBehaviour
 
     public void ActivateSelected()
     {
+        if (DJPipelineEvaluator.Instance?.activeChart?.pipelineOficial == true) return;
         isActive = true;
         ApplyArmedEffect();
         UpdateVisualColor();

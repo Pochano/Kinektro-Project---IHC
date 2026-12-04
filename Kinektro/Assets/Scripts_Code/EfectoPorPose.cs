@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-internal enum EfectoPose { None, Reverb, Delay, Distortion, LowPass, Flanger }
+public enum EfectoPose { None, Reverb, Delay, Distortion, LowPass, Flanger }
 
 internal readonly struct EfectoPorPose
 {
@@ -18,7 +18,7 @@ internal readonly struct EfectoPorPose
 
     internal static EfectoPorPose Leer(string[] partes)
     {
-        if (partes.Length != 7 || !Enum.TryParse(partes[4], true, out EfectoPose tipo) ||
+        if ((partes.Length != 7 && partes.Length != 8) || !Enum.TryParse(partes[4], true, out EfectoPose tipo) ||
             tipo < EfectoPose.Reverb || tipo > EfectoPose.Flanger ||
             !string.Equals(partes[4], tipo.ToString(), StringComparison.OrdinalIgnoreCase) ||
             !int.TryParse(partes[5], NumberStyles.None, CultureInfo.InvariantCulture, out int canal) ||

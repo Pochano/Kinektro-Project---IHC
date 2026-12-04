@@ -15,6 +15,18 @@ public class DJPipelineEvaluator : MonoBehaviour
     public DJPipelineChart activeChart;
     [Tooltip("Puente UDP de esta PC (A) hacia la PC B. Se usa para avisarle cuando arranca/termina la ventana del pipeline y cada vez que el jugador A acierta una interaccion (para que B sepa cuando hacer un gesto).")]
     public CrossPC_OculusBridge bridge;
+    [SerializeField] private ShelfManager bibliotecaPipeline;
+    private VinilosPipelineOficial vinilosOficiales;
+    private FMOD.ChannelGroup grupoReloj;
+    private int frecuenciaReloj;
+    private ulong muestraReloj;
+    private double tiempoOficial;
+
+    internal bool UsaVinilosOficiales => isRunning && activeChart != null && activeChart.pipelineOficial;
+    internal bool EsperaViniloProgramado(int canal) => vinilosOficiales?.EsperaEntrada(canal) == true;
+    internal float InicioVentana(PipelineNode nota) => InPractice || activeChart.pipelineOficial ? nota.InicioVentanaOficial : nota.targetTime;
+    internal float AnticipacionVisual(PipelineNode nota, float anticipacion) =>
+        activeChart.pipelineOficial && DJPipelineRules.EsVinilo(nota.targetControl) ? 0f : anticipacion;
 
     [System.Serializable]
     public struct MapeoControlObjeto
@@ -220,6 +232,7 @@ public class DJPipelineEvaluator : MonoBehaviour
             (bridge == null || (!bridge.IsWaitingForPipelineResults && !bridge.PipelineResultsIncomplete)))
         {
             sonidoFinalReproducido = true;
+            if (activeChart.pipelineOficial) djManager.CerrarAudioOficial();
             SonidosPartida.ReproducirFinal(DJPipelineRules.SuperaUmbralDeResultado(
                 currentScore, activeChart.nodes.Count, bridge != null ? bridge.PosesDone : 0,
                 bridge != null ? bridge.PosesAssigned : 0));
@@ -284,6 +297,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         if (HeadsetSuspended == suspended) return;
         HeadsetSuspended = suspended;
         if (suspended) practiceHoldStart.Clear();
+        if (UsaVinilosOficiales) grupoReloj.getDSPClock(out muestraReloj, out _);
         if (djManager != null) djManager.SetHeadsetPaused(suspended);
     }
 
@@ -321,7 +335,6 @@ public class DJPipelineEvaluator : MonoBehaviour
         if (isRunning || isCountingDown || HeadsetSuspended || KinektroSession.Role == KinektroRole.GameVr ||
             (InPractice && (!practiceArmed || (chartFinished && GuidedPhaseComplete)))) return;
 
-        practiceTimeRemaining = PracticeTimeLimit;
         StartCoroutine(CountdownRoutine(cooperative: KinektroSession.Role == KinektroRole.GameVr));
     }
 
@@ -363,7 +376,7 @@ public class DJPipelineEvaluator : MonoBehaviour
 
             if (resetConsole)
             {
-                PrepareCoopConsole();
+                PrepareConsole();
                 if (menuButton != null) menuButton.gameObject.SetActive(false);
                 resetConsole = false;
             }
@@ -384,7 +397,12 @@ public class DJPipelineEvaluator : MonoBehaviour
         StartPipelineFromCountdown();
         if (countdownText == null || InPractice) yield break;
 
-        countdownText.SetText(isRunning ? "GO!" : "Pista no disponible");
+        if (!isRunning && activeChart?.pipelineOficial != true) countdownText.SetText("Pista no disponible");
+        if (isRunning)
+        {
+            countdownText.SetText("GO!");
+            countdownText.gameObject.SetActive(true);
+        }
         if (!isRunning)
         {
             if (menuButton != null) menuButton.gameObject.SetActive(true);
@@ -422,8 +440,13 @@ public class DJPipelineEvaluator : MonoBehaviour
             (!InPractice && bridge != null && bridge.IsWaitingForPipelineResults))
             return;
 
-        if (InPractice && djManager != null) PreparePracticeDecks();
-        else if (KinektroSession.Role == KinektroRole.GameVr) PrepareCoopConsole();
+        if (activeChart != null && activeChart.pipelineOficial)
+        {
+            IniciarRondaOficial();
+            return;
+        }
+
+        if (InPractice || KinektroSession.Role == KinektroRole.GameVr) PrepareConsole();
 
         if (activeChart == null || djManager == null ||
             !djManager.TryStartPipelineReference(activeChart.referenceChannel, out referenceTrack,
@@ -434,16 +457,63 @@ public class DJPipelineEvaluator : MonoBehaviour
             return;
         }
 
-        if (InPractice && practiceTimeRemaining <= 0f) practiceTimeRemaining = PracticeTimeLimit - 3f;
         ResetRound();
         if (!InPractice && bridge != null) bridge.StartPipelineSession();
         ActualizarScoreComboUI();
         OnPipelineStarted?.Invoke();
     }
 
+    private void IniciarRondaOficial()
+    {
+        string error = activeChart.ValidarOficial();
+        if (error == null && (bibliotecaPipeline == null || !bibliotecaPipeline.PuedePrepararViniloPipeline ||
+            djManager == null || djManager.deckChannel1?.deckController == null || djManager.deckChannel2?.deckController == null))
+            error = "Asigna Base_3 y los dos platos del DJ.";
+        if (error == null)
+        {
+            var fmod = FMODUnity.RuntimeManager.CoreSystem;
+            if (fmod.getSoftwareFormat(out frecuenciaReloj, out _, out _) != FMOD.RESULT.OK || frecuenciaReloj <= 0 ||
+                fmod.getMasterChannelGroup(out grupoReloj) != FMOD.RESULT.OK ||
+                grupoReloj.getDSPClock(out muestraReloj, out _) != FMOD.RESULT.OK)
+                error = "No hay un reloj de audio FMOD disponible.";
+        }
+        if (countdownText != null) countdownText.gameObject.SetActive(error != null);
+        if (error != null)
+        {
+            Debug.LogWarning($"[Pipeline oficial] {error}", this);
+            if (countdownText != null) countdownText.text = error;
+            return;
+        }
+
+        PrepareConsole();
+        vinilosOficiales?.Cancelar();
+        djManager.deckChannel1.VaciarPlatoPipeline(bibliotecaPipeline);
+        djManager.deckChannel2.VaciarPlatoPipeline(bibliotecaPipeline);
+        vinilosOficiales = new VinilosPipelineOficial(bibliotecaPipeline, djManager);
+        ResetRound();
+        tiempoOficial = 0d;
+        grupoReloj.getDSPClock(out muestraReloj, out _);
+        referenceStarted = true;
+        if (bridge != null) bridge.StartPipelineSession();
+        vinilosOficiales.Preparar(activeChart.nodes, 0f);
+        ActualizarScoreComboUI();
+        OnPipelineStarted?.Invoke();
+    }
+
+    internal void IntentarColocarVinilo(TurntableDeck plato, VinylData disco)
+    {
+        if (!UsaVinilosOficiales || !TryReadSongTime(out float tiempo)) return;
+        PipelineNode nota = vinilosOficiales.Colocar(plato, disco, tiempo);
+        if (nota == null) return;
+        nota.isEvaluated = true;
+        vinilosOficiales.ActualizarAudio(tiempo);
+        OnNodeHit(nota, DJPipelineRules.MaxControlLevel);
+    }
+
     private void ResetRound()
     {
         songTimer = 0f;
+        practiceTimeRemaining = PracticeTimeLimit;
         practiceHoldStart.Clear();
         guidedNote = null;
         waitingForPracticeConfirmation = false;
@@ -469,7 +539,6 @@ public class DJPipelineEvaluator : MonoBehaviour
     {
         if (!InPractice || !isRunning || activeChart.referenceChannel != channel) return;
 
-        practiceTimeRemaining = PracticeTimeLimit - 3f;
         ResetRound();
         OnPipelineStarted?.Invoke();
     }
@@ -482,7 +551,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         return index >= 0 && index < GuidedStepCount;
     }
 
-    private void PrepareCoopConsole()
+    private void PrepareConsole()
     {
         if (djManager == null) return;
 
@@ -505,30 +574,17 @@ public class DJPipelineEvaluator : MonoBehaviour
             if (selector.djManager == djManager) selector.ResetForRound();
     }
 
-    private void PreparePracticeDecks()
-    {
-        djManager.StopSong(1);
-        djManager.StopSong(2);
-        if (djManager.deckChannel1 != null && djManager.deckChannel1.deckController != null)
-            djManager.deckChannel1.deckController.ResetTransport();
-        if (djManager.deckChannel2 != null && djManager.deckChannel2.deckController != null)
-            djManager.deckChannel2.deckController.ResetTransport();
-        djManager.ResetAllKnobs();
-        if (FindMappedControl(DJControlTarget.VolFader_Ch1) is VR_Fader fader)
-            fader.ResetFaderToDefault();
-        if (FindMappedControl(DJControlTarget.EqHigh_Ch1) is VR_Knob_Joystick knob)
-            knob.ResetKnobToDefault();
-        djManager.SetVolumeCh1(0.5f);
-        djManager.SetVolumeCh2(0.2f);
-        djManager.SetCrossfader(activeChart.referenceChannel == 1 ? 0f : 1f);
-    }
-
     public void AbortarPipeline()
     {
         if (InPractice) return;
         if (bridge != null) bridge.CancelPipelineSession();
         if (isRunning)
         {
+            if (UsaVinilosOficiales)
+            {
+                vinilosOficiales.Cancelar();
+                djManager.CerrarAudioOficial();
+            }
             isRunning = false;
             djManager.EndPipelineReference();
 
@@ -548,10 +604,10 @@ public class DJPipelineEvaluator : MonoBehaviour
     {
         if (HeadsetSuspended || waitingForPracticeConfirmation) return;
 
-        if (InPractice && guidedNote == null && (isCountingDown || isRunning))
+        if (InPractice && isRunning && GuidedPhaseComplete)
         {
             practiceTimeRemaining -= Time.unscaledDeltaTime;
-            if (isRunning && GuidedPhaseComplete && practiceTimeRemaining <= 0f)
+            if (practiceTimeRemaining <= 0f)
             {
                 CompleteUnresolvedNotes();
                 return;
@@ -560,17 +616,20 @@ public class DJPipelineEvaluator : MonoBehaviour
 
         if (!isRunning) return;
 
-        if (!djManager.IsPipelineReference(referenceTrack) ||
-            referenceTrack.getPlaybackState(out var playbackState) != FMOD.RESULT.OK ||
-            playbackState == FMOD.Studio.PLAYBACK_STATE.STOPPED ||
-            playbackState == FMOD.Studio.PLAYBACK_STATE.STOPPING)
+        if (!UsaVinilosOficiales)
         {
-            CompleteUnresolvedNotes();
-            return;
-        }
+            if (!djManager.IsPipelineReference(referenceTrack) ||
+                referenceTrack.getPlaybackState(out var playbackState) != FMOD.RESULT.OK ||
+                playbackState == FMOD.Studio.PLAYBACK_STATE.STOPPED ||
+                playbackState == FMOD.Studio.PLAYBACK_STATE.STOPPING)
+            {
+                CompleteUnresolvedNotes();
+                return;
+            }
 
-        if (playbackState == FMOD.Studio.PLAYBACK_STATE.STARTING) return;
-        referenceStarted = true;
+            if (playbackState == FMOD.Studio.PLAYBACK_STATE.STARTING) return;
+            referenceStarted = true;
+        }
         if (!TryReadSongTime(out float currentTime)) return;
         HoldGuidedNote(ref currentTime);
 
@@ -586,6 +645,11 @@ public class DJPipelineEvaluator : MonoBehaviour
         }
 
         songTimer = currentTime;
+        if (UsaVinilosOficiales)
+        {
+            vinilosOficiales.ActualizarAudio(songTimer);
+            vinilosOficiales.Preparar(activeChart.nodes, songTimer);
+        }
         if (activeChart.roundEndTime > 0f && songTimer >= activeChart.roundEndTime)
         {
             CompleteUnresolvedNotes();
@@ -612,10 +676,11 @@ public class DJPipelineEvaluator : MonoBehaviour
                 ApplyChartAction(node, hit: false);
                 OnNodeMissed(node);
             }
-            else if (songTimer >= node.targetTime - anticipacionResaltado)
+            else if (songTimer >= (UsaVinilosOficiales && DJPipelineRules.EsVinilo(node.targetControl)
+                ? node.InicioVentanaOficial : node.targetTime - anticipacionResaltado))
             {
                 Highlight(node);
-                if (InPractice && songTimer >= node.targetTime && !DJPipelineRules.IsDiscrete(node.targetControl))
+                if (InPractice && songTimer >= InicioVentana(node) && !DJPipelineRules.IsDiscrete(node.targetControl))
                     EvaluatePracticeAnalog(node);
             }
         }
@@ -651,6 +716,20 @@ public class DJPipelineEvaluator : MonoBehaviour
 
     private void ApplyChartAction(PipelineNode note, bool hit)
     {
+        if (UsaVinilosOficiales)
+        {
+            if (DJPipelineRules.EsVinilo(note.targetControl) && !hit)
+            {
+                vinilosOficiales.Forzar(note);
+                vinilosOficiales.ActualizarAudio(songTimer);
+            }
+            if ((note.targetControl == DJControlTarget.LoopToggle_Ch1 || note.targetControl == DJControlTarget.LoopToggle_Ch2) &&
+                (hit || note.loopStep == PipelineLoopStep.Exit))
+                djManager.AplicarLoopOficial(DJPipelineRules.Canal(note.targetControl), note.loopStep);
+            if (!hit && note.targetControl == DJControlTarget.ResetTempo_Ch2 &&
+                FindMappedControl(DJControlTarget.TempoFader_Ch2) is VR_Fader tempoCh2)
+                tempoCh2.ResetFaderToDefault();
+        }
         if (note.targetControl == DJControlTarget.LoopToggle_Ch1 && note.loopStep != PipelineLoopStep.None &&
             (InPractice || hit || note.loopStep == PipelineLoopStep.Exit))
         {
@@ -670,6 +749,7 @@ public class DJPipelineEvaluator : MonoBehaviour
         {
             if (node.isEvaluated) continue;
             node.isEvaluated = true;
+            if (UsaVinilosOficiales && DJPipelineRules.EsVinilo(node.targetControl)) ApplyChartAction(node, hit: false);
             OnNodeMissed(node);
         }
         CheckChartFinished(force: true);
@@ -699,6 +779,14 @@ public class DJPipelineEvaluator : MonoBehaviour
     {
         currentTime = songTimer;
         if (HeadsetSuspended || waitingForPracticeConfirmation) return false;
+        if (UsaVinilosOficiales)
+        {
+            if (grupoReloj.getDSPClock(out ulong actual, out _) != FMOD.RESULT.OK) return false;
+            if (actual >= muestraReloj) tiempoOficial += (actual - muestraReloj) / (double)frecuenciaReloj;
+            muestraReloj = actual;
+            currentTime = (float)tiempoOficial;
+            return true;
+        }
         if (guidedNote != null) return true;
         if (referenceTrack.getPaused(out bool paused) != FMOD.RESULT.OK || paused ||
             !djManager.TryGetPipelinePositionMs(referenceTrack, out int positionMs))
@@ -711,6 +799,7 @@ public class DJPipelineEvaluator : MonoBehaviour
     private void CheckChartFinished(bool force = false)
     {
         if (!force && activeChart.roundEndTime > songTimer) return;
+        if (UsaVinilosOficiales && vinilosOficiales.HayEntradasPendientes) return;
 
         foreach (var node in activeChart.nodes)
         {
@@ -720,8 +809,11 @@ public class DJPipelineEvaluator : MonoBehaviour
         isRunning = false;
         chartFinished = true;
         guidedNote = null;
-        if (activeChart.roundEndTime > 0f) djManager.StopPipelineReference();
-        else djManager.EndPipelineReference();
+        if (!activeChart.pipelineOficial)
+        {
+            if (activeChart.roundEndTime > 0f) djManager.StopPipelineReference();
+            else djManager.EndPipelineReference();
+        }
 
         if (InPractice)
         {
@@ -737,11 +829,13 @@ public class DJPipelineEvaluator : MonoBehaviour
     public void SubmitInput(DJControlTarget control, float rawNormalizedValue)
     {
         if (!isRunning || !referenceStarted || control == DJControlTarget.None ||
+            (UsaVinilosOficiales && DJPipelineRules.EsVinilo(control)) ||
             !TryReadSongTime(out float inputTime))
             return;
 
         int playerLevel = DJPipelineRules.ControlLevel(rawNormalizedValue);
         bool discrete = DJPipelineRules.IsDiscrete(control);
+        if (UsaVinilosOficiales && DJPipelineRules.EsVinilo(control)) return;
         if (InPractice && !discrete) return;
 
         for (int i = 0; i < activeChart.nodes.Count; i++)
@@ -757,7 +851,7 @@ public class DJPipelineEvaluator : MonoBehaviour
                     BuscarResaltable(control)?.SetProximidadColor(DJPipelineRules.ControlProximity(playerLevel, node.targetLevel));
                 }
 
-                float windowStart = InPractice ? node.targetTime : node.targetTime - 0.15f;
+                float windowStart = InPractice || UsaVinilosOficiales ? InicioVentana(node) : node.targetTime - 0.15f;
                 bool timeValid = inputTime >= windowStart && inputTime <= node.targetTime + node.timeWindow;
                 bool levelValid = discrete || (Mathf.Abs(playerLevel - node.targetLevel) <= node.levelTolerance);
 
@@ -808,7 +902,11 @@ public class DJPipelineEvaluator : MonoBehaviour
         currentCombo++;
         currentScore += DJPipelineRules.PointsPerComboStep * currentCombo;
         Debug.Log($"<color=green>[HIT!]</color> Control: {node.targetControl} | Nivel Objetivo: {node.targetLevel} | Alcanzado: {levelReached} | Combo: {currentCombo}");
-        if (!InPractice && bridge != null) bridge.SendPipelineHit(node.targetControl, node.configuracionLuces);
+        if (!InPractice && bridge != null)
+        {
+            if (UsaVinilosOficiales) bridge.EnviarPasosOficiales(node.pasosKinect);
+            else bridge.SendPipelineHit(node.targetControl, node.configuracionLuces);
+        }
 
         foreach (var mapeo in mapeoControlAObjeto)
         {

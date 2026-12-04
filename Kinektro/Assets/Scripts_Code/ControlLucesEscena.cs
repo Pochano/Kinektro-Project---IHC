@@ -55,12 +55,18 @@ public sealed class ControlLucesEscena : MonoBehaviour
 
     private void OnEnable()
     {
-        if (puente != null) puente.PoseAcertada += AlAcertarPose;
+        if (puente == null) return;
+        puente.PoseAcertada += AlAcertarPose;
+        puente.LuzOficialAcertada += ActivarConfiguracion;
     }
 
     private void OnDisable()
     {
-        if (puente != null) puente.PoseAcertada -= AlAcertarPose;
+        if (puente != null)
+        {
+            puente.PoseAcertada -= AlAcertarPose;
+            puente.LuzOficialAcertada -= ActivarConfiguracion;
+        }
         foreach (EstadoSet set in activos) set.configuracion = null;
         if (focosPorSet == null) return;
         foreach (FocoKinect[] focos in focosPorSet)

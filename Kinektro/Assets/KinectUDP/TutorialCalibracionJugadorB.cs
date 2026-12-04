@@ -302,6 +302,11 @@ public class TutorialCalibracionJugadorB : MonoBehaviour
     {
         DetenerSeleccionPorGesto();
         bool online = KinektroSession.Role == KinektroRole.GamePc;
+        if (online && !CalibracionJugador.Calibrada)
+        {
+            OnClickIniciarTutorial();
+            return;
+        }
 
         if (kinectBridge == null)
         {

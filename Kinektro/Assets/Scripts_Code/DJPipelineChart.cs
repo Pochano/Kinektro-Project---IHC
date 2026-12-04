@@ -56,6 +56,12 @@ public static class DJPipelineRules
     public static float ControlProximity(int currentLevel, int targetLevel) =>
         1f - Mathf.Clamp01(Mathf.Abs(currentLevel - targetLevel) / (float)MaxControlLevel);
 
+    internal static bool EsVinilo(DJControlTarget control) =>
+        control == DJControlTarget.LoadVinyl_Ch1 || control == DJControlTarget.LoadVinyl_Ch2;
+
+    internal static int Canal(DJControlTarget control) =>
+        control >= DJControlTarget.VolFader_Ch2 && control <= DJControlTarget.LoadVinyl_Ch2 ? 2 : 1;
+
     public static bool IsDiscrete(DJControlTarget control)
     {
         switch (control)
@@ -109,6 +115,15 @@ public class PipelineNode
     [Tooltip("Luces al acertar la pose de esta nota. Vacio usa la rotacion automatica.")]
     public ConfiguracionLuces configuracionLuces;
 
+    [Header("Pipeline oficial")]
+    [Min(0f)] public float toleranciaAntes = 0.15f;
+    public CargaViniloPipeline vinilo;
+    public List<PasoKinectPipeline> pasosKinect = new List<PasoKinectPipeline>();
+
+    internal float InicioVentanaOficial => Mathf.Max(0f, targetTime -
+        (DJPipelineRules.EsVinilo(targetControl) && vinilo != null ? vinilo.anticipacion : toleranciaAntes));
+    internal float FinVentana => targetTime + timeWindow;
+
     [HideInInspector] public bool isSpawned = false;
     [HideInInspector] public bool isEvaluated = false;
 
@@ -121,6 +136,9 @@ public class PipelineNode
 public class DJPipelineChart : ScriptableObject
 {
     public string trackName;
+
+    [Tooltip("Usa la línea de tiempo continua, la carga programada de vinilos y los pasos Kinect por nota.")]
+    public bool pipelineOficial;
 
     [Tooltip("Evento FMOD de la pista para la que se hizo el chart. Se puede dejar vacio para usar la pista del deck.")]
     public FMODUnity.EventReference referenceEvent;
@@ -138,4 +156,48 @@ public class DJPipelineChart : ScriptableObject
     [Min(0f)] public float roundEndTime;
 
     public List<PipelineNode> nodes = new List<PipelineNode>();
+
+    public string ValidarOficial()
+    {
+        if (nodes == null || nodes.Count == 0) return "Añade la primera nota de colocar vinilo.";
+        if (nodes[0] == null || !DJPipelineRules.EsVinilo(nodes[0].targetControl))
+            return "La primera nota debe ser Colocar vinilo en uno de los canales.";
+
+        float tiempoAnterior = 0f;
+        float finViniloAnterior = -1f;
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            PipelineNode nota = nodes[i];
+            string aviso = $"Nota {i + 1}";
+            if (nota == null || nota.targetControl == DJControlTarget.None) return $"{aviso}. Selecciona un control.";
+            if (nota.targetTime < tiempoAnterior || nota.timeWindow <= 0f ||
+                (roundEndTime > 0f && nota.FinVentana > roundEndTime))
+                return $"{aviso}. Revisa el orden, la ventana y el final de la ronda.";
+            tiempoAnterior = nota.targetTime;
+
+            if (DJPipelineRules.EsVinilo(nota.targetControl))
+            {
+                if (nota.vinilo?.cancion == null || nota.vinilo.cancion.fmodAudioEvent.IsNull)
+                    return $"{aviso}. Selecciona un vinilo con evento FMOD.";
+                if (nota.InicioVentanaOficial < finViniloAnterior)
+                    return $"{aviso}. Dos notas de vinilo usan Base_3 al mismo tiempo.";
+                if (roundEndTime > 0f && nota.vinilo.entradaEnMezcla >= roundEndTime)
+                    return $"{aviso}. La entrada debe ocurrir antes del final de la ronda.";
+                finViniloAnterior = nota.FinVentana;
+            }
+
+            if (nota.pasosKinect == null) continue;
+            foreach (PasoKinectPipeline paso in nota.pasosKinect)
+            {
+                if (paso == null || !PasoKinectPipeline.CampoValido(paso.pose) ||
+                    paso.esperaAntes < 0f || paso.esperaAntes > 30f || paso.ventana < 0.25f || paso.ventana > 30f ||
+                    (paso.luzAlAcertar != null && !PasoKinectPipeline.CampoValido(paso.luzAlAcertar.clave)) ||
+                    (paso.efectoAlAcertar != EfectoPose.None && (paso.canalEfecto < 1 || paso.canalEfecto > 2 ||
+                        paso.duracionEfecto < 0.25f || paso.duracionEfecto > 10f)))
+                    return $"{aviso}. Revisa la pose, sus tiempos y el retorno.";
+            }
+        }
+
+        return null;
+    }
 }

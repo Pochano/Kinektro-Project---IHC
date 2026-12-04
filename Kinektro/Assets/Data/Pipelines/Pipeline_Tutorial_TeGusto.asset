@@ -21,12 +21,14 @@ MonoBehaviour:
       Data4: -474332482
     Path: "event:/Te gustó"
   referenceChannel: 1
+  roundEndTime: 37
   nodes:
   - targetTime: 3.54
     targetControl: 6
     targetLevel: 7
     levelTolerance: 1
     timeWindow: 2.25
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 7.74
@@ -34,78 +36,89 @@ MonoBehaviour:
     targetLevel: 3
     levelTolerance: 1
     timeWindow: 2.25
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 11.34
-    targetControl: 5
-    targetLevel: 6
-    levelTolerance: 1
-    timeWindow: 2.2
-    isSpawned: 0
-    isEvaluated: 0
-  - targetTime: 14.34
-    targetControl: 4
-    targetLevel: 4
-    levelTolerance: 1
-    timeWindow: 2.2
-    isSpawned: 0
-    isEvaluated: 0
-  - targetTime: 17.34
-    targetControl: 3
+    targetControl: 12
     targetLevel: 7
     levelTolerance: 1
     timeWindow: 2.2
+    toleranciaAntes: 0.20
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 14.34
+    targetControl: 2
+    targetLevel: 7
+    levelTolerance: 1
+    timeWindow: 2.2
+    toleranciaAntes: 0.20
+    isSpawned: 0
+    isEvaluated: 0
+  - targetTime: 17.34
+    targetControl: 10
+    targetLevel: 10
+    levelTolerance: 0
+    timeWindow: 2.2
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 20.34
     targetControl: 9
     targetLevel: 10
     levelTolerance: 0
-    timeWindow: 1.65
+    timeWindow: 1.45
     tutorialLoopStep: 1
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 22.14
     targetControl: 9
     targetLevel: 10
     levelTolerance: 0
-    timeWindow: 1.65
+    timeWindow: 1.45
     tutorialLoopStep: 2
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 24.54
     targetControl: 9
     targetLevel: 10
     levelTolerance: 0
-    timeWindow: 1.65
+    timeWindow: 1.45
     tutorialLoopStep: 3
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 27.54
-    targetControl: 1
+    targetControl: 3
     targetLevel: 7
     levelTolerance: 1
     timeWindow: 2.2
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 29.94
-    targetControl: 6
-    targetLevel: 4
+    targetControl: 17
+    targetLevel: 7
     levelTolerance: 1
     timeWindow: 2.05
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 32.34
-    targetControl: 5
-    targetLevel: 3
+    targetControl: 4
+    targetLevel: 7
     levelTolerance: 1
     timeWindow: 2
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
   - targetTime: 34.74
-    targetControl: 3
-    targetLevel: 5
+    targetControl: 23
+    targetLevel: 3
     levelTolerance: 1
     timeWindow: 1.8
+    toleranciaAntes: 0.20
     isSpawned: 0
     isEvaluated: 0
